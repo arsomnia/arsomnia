@@ -58,6 +58,13 @@ const strokes = inkStrokes();
 		visibility: hidden;
 	}
 
+	/* Windows high contrast: the ink takes the system's text colour (the canvas does the same). */
+	@media (forced-colors: active) {
+		.sketch-svg g {
+			stroke: CanvasText;
+		}
+	}
+
 	/* One column (the hero stacks below 900px): the drawing fills its own box. */
 	@media (max-width: 899px) {
 		.sketch-stage {
