@@ -1,6 +1,6 @@
 ---
 // El hilo dorado de la página, ligado al scroll (y reversible):
-//   1. nace del ojo del cadavre exquis (≈3 s),
+//   1. la bola aparece al dejar atrás el hero (nunca encima de los dibujos, que ahora se derriten),
 //   2. cae serpenteando mientras se baja (los ojos del retrato la siguen),
 //   3. al cruzar «Cómo funciona» ([data-thread-burst]) revienta y salpica manchas de pintura, por detrás,
 //      (después de los proyectos: nunca hay manchas detrás de las tarjetas de proyecto),
@@ -66,8 +66,6 @@
 		const GOLD = '211, 175, 55'; // el dorado del favicon (#D3AF37)
 		const GOLD_DEEP = '168, 134, 34';
 		const GOLD_LIGHT = '240, 216, 120';
-		const INTRO_START = 1250; // ms: la bola empieza a nacer cuando el dibujo ya casi está
-		const INTRO_MS = 1650; // …y termina antes de los 3 s
 		const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 		const clamp = (v: number, a = 0, b = 1) => Math.max(a, Math.min(b, v));
@@ -93,7 +91,8 @@
 		let vw = 0;
 		let vh = 0;
 		let dpr = 1;
-		let eye = { x: 0, y: 0, r: 8 }; // en coordenadas de documento
+		let eye = { x: 0, y: 0, r: 8 }; // de donde parte la trayectoria, en coordenadas de documento
+		let heroEnd = 0; // dónde acaba el hero (documento): la bola solo se ve por debajo
 		let s1 = 1; // scroll en el que la bola cruza el lema y revienta
 		let s2 = 2; // scroll en el que las manchas empiezan a deshacerse
 		let qSpan = 1;
@@ -372,6 +371,9 @@
 				eye = { x: vw * 0.7, y: vh * 0.3, r: 8 };
 			}
 
+			const hero = document.querySelector('.hero') ?? stage;
+			heroEnd = hero ? hero.getBoundingClientRect().bottom + sy : 0;
+
 			const projects = document.getElementById('work');
 			const contact = document.getElementById('contact');
 			const maxScroll = Math.max(1, document.documentElement.scrollHeight - vh);
@@ -384,8 +386,8 @@
 			s2 = Math.max(s1 + vh * 0.5, Math.min(yc - vh * 0.75, maxScroll - vh * 0.9));
 			qSpan = Math.max(120, Math.min(vh * 0.75, maxScroll - 8 - s2));
 
-			// el lienzo de la bola: lo justo para ella, su estela elástica y las gotas del nacimiento
-			frontHalf = Math.ceil(Math.max(ballR * 2.2, eye.r * 1.9 + ballR * 1.5) + 6);
+			// el lienzo de la bola: lo justo para ella y su estela elástica
+			frontHalf = Math.ceil(ballR * 2.2 + 6);
 			const fpx = Math.floor(frontHalf * 2 * dpr);
 			if (front!.width !== fpx) {
 				front!.width = fpx;
@@ -499,14 +501,16 @@
 		}
 
 		function drawFront(now: number, m: number) {
-			const intro = reduceMotion ? 1 : clamp((now - start - INTRO_START) / INTRO_MS);
-			const show = m <= 0 && intro > 0;
+			// La bola no se ve sobre los dibujos del hero: aparece cuando ya va por debajo de él.
+			// (Sin movimiento no hay bola: antes se quedaba quieta en el ojo del dibujo.)
+			const pos = ballAt(ss);
+			const reveal = reduceMotion ? 0 : smooth(0, 70, pos.y - ballR - (heroEnd - ss));
+			const show = m <= 0 && reveal > 0;
 			if (show !== frontShown) {
 				frontShown = show;
 				front!.style.visibility = show ? 'visible' : 'hidden';
 			}
 			if (m > 0) return null;
-			const pos = reduceMotion ? { x: eye.x, y: eye.y - window.scrollY } : ballAt(ss);
 			if (!show) return pos;
 
 			const time = (now - start) / 1000;
@@ -515,24 +519,9 @@
 			fctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
 			fctx!.clearRect(0, 0, h * 2, h * 2);
 
-			const grow = intro < 1 ? Math.max(0, easeOutBack(intro)) : 1;
-			const r = ballR * grow;
-			const wobble = 0.035 + 0.3 * Math.pow(1 - intro, 1.5);
-			if (intro < 1) {
-				// gotas doradas que salen del anillo del ojo y se funden en la bola
-				const beads = 6;
-				for (let i = 0; i < beads; i++) {
-					const a = (i / beads) * Math.PI * 2 + intro * 3.2 + i;
-					const d = (eye.r * 1.9 + ballR) * Math.pow(1 - intro, 1.6) * (0.7 + 0.3 * Math.sin(i * 2.4));
-					const br = ballR * 0.26 * Math.sin(Math.PI * Math.min(1, intro * 1.25));
-					if (br <= 0.2) continue;
-					fctx!.beginPath();
-					fctx!.arc(h + Math.cos(a) * d, h + Math.sin(a) * d, br, 0, Math.PI * 2);
-					fctx!.fillStyle = `rgba(${GOLD}, 0.95)`;
-					fctx!.fill();
-				}
-			}
-			drawBall(fctx!, h, h, r, time, wobble);
+			const r = ballR * (0.55 + 0.45 * reveal);
+			const wobble = 0.035 + 0.25 * Math.pow(1 - reveal, 1.5);
+			drawBall(fctx!, h, h, r, time, wobble, reveal);
 			return pos;
 		}
 
@@ -738,7 +727,7 @@
 			backWasBusy = busy;
 			dirty = false;
 
-			lookAt(m < 1 ? where : null, dt);
+			lookAt(m < 1 && (m > 0 || frontShown) ? where : null, dt);
 			requestAnimationFrame(frame);
 		}
 
