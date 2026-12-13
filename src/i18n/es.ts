@@ -9,7 +9,7 @@ export const es = {
     contact: 'Contacto',
     services: 'Servicios',
     artists: 'Artistas',
-    book: 'Reservar una llamada',
+    book: 'Hablemos',
     work: 'Proyectos',
     menu: 'Menú',
   },
@@ -89,9 +89,9 @@ export const es = {
   },
   home: {
     meta: {
-      title: 'Webs con alma',
+      title: 'Del cuaderno a la pantalla',
       description:
-        'Orlando, diseñador y desarrollador en Toulouse. Webs para restaurantes, eventos, actividades al aire libre y artistas. Desde {price}, online en 2 a 4 semanas.',
+        'Estudio independiente en Toulouse. Webs, herramientas, juegos y experiencias interactivas para espacios, eventos y artistas. En francés, inglés y español.',
     },
     hero: {
       eyebrow: 'Estudio independiente · Toulouse',

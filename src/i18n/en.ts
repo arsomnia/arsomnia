@@ -9,8 +9,8 @@ export const en = {
     contact: 'Contact',
     services: 'Services',
     artists: 'Artists',
-    book: 'Book a free call',
-    work: 'Work',
+    book: "Let's talk",
+    work: 'Projects',
     menu: 'Menu',
   },
   hero: {
@@ -89,9 +89,9 @@ export const en = {
   },
   home: {
     meta: {
-      title: 'Websites with soul',
+      title: 'From notebook to screen',
       description:
-        'Orlando, designer and developer in Toulouse. Websites for restaurants, events, outdoor experiences and artists. From {price}, live in 2 to 4 weeks.',
+        'Independent studio in Toulouse. Websites, tools, games and interactive experiences for venues, events and artists. In French, English and Spanish.',
     },
     hero: {
       eyebrow: 'Independent studio · Toulouse',

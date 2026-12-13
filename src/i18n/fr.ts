@@ -9,8 +9,8 @@ export const fr = {
     contact: 'Contact',
     services: 'Offres',
     artists: 'Artistes',
-    book: 'Réserver un appel',
-    work: 'Réalisations',
+    book: 'Parlons-en',
+    work: 'Projets',
     menu: 'Menu',
   },
   hero: {
@@ -89,9 +89,9 @@ export const fr = {
   },
   home: {
     meta: {
-      title: 'Des sites avec une âme',
+      title: 'Du carnet à l’écran',
       description:
-        'Orlando, designer et développeur à Toulouse. Sites pour restaurants, événements, activités de plein air et artistes. Dès {price}, en ligne en 2 à 4 semaines.',
+        'Studio indépendant à Toulouse. Sites, outils, jeux et expériences interactives pour lieux, événements et artistes. En français, anglais et espagnol.',
     },
     hero: {
       eyebrow: 'Studio indépendant · Toulouse',

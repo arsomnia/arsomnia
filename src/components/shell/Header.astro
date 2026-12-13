@@ -3,7 +3,6 @@ import { Image } from 'astro:assets';
 import logo from '../../assets/arsomnia-logo.png';
 import Button from '../ui/Button.astro';
 import LangSwitch from './LangSwitch.astro';
-import { site } from '../../config';
 import { localizePath, stripLocale, useTranslations, type Lang } from '../../i18n/utils';
 
 type Props = { lang: Lang };
@@ -43,7 +42,7 @@ const isCurrent = (path: string) => here === path || here.startsWith(`${path}/`)
 
 		<LangSwitch lang={lang} class="lang-desktop" />
 
-		<Button href={site.bookingUrl} size="sm" class="header-book">{t('nav.book')}</Button>
+		<Button href={`${localizePath('/', lang)}#contact`} size="sm" class="header-book">{t('nav.book')}</Button>
 
 		<button class="menu-btn" type="button" popovertarget="site-menu" aria-label={t('nav.menu')}>
 			<svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">

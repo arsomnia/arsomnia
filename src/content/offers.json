@@ -139,29 +139,32 @@
       "quoted": true
     },
     "en": {
-      "name": "Experience",
-      "audience": "Cultural projects, brands, festivals",
+      "name": "Custom: tools, games, experiences",
+      "audience": "Cultural projects, brands, festivals, businesses with a specific need",
       "includes": [
-        "Interactive or immersive site",
-        "Web app"
+        "Web app or internal tool",
+        "Browser game",
+        "Interactive or immersive experience (like Vagari)"
       ],
       "timeline": "6+ weeks"
     },
     "fr": {
-      "name": "Experience",
-      "audience": "Projets culturels, marques, festivals",
+      "name": "Sur mesure : outils, jeux, expériences",
+      "audience": "Projets culturels, marques, festivals, entreprises avec un besoin précis",
       "includes": [
-        "Site interactif ou immersif",
-        "Application web"
+        "Application web ou outil interne",
+        "Jeu dans le navigateur",
+        "Expérience interactive ou immersive (comme Vagari)"
       ],
       "timeline": "6 semaines ou plus"
     },
     "es": {
-      "name": "Experience",
-      "audience": "Proyectos culturales, marcas, festivales",
+      "name": "A medida: herramientas, juegos, experiencias",
+      "audience": "Proyectos culturales, marcas, festivales, negocios con una necesidad concreta",
       "includes": [
-        "Web interactiva o inmersiva",
-        "Aplicación web"
+        "Aplicación web o herramienta interna",
+        "Juego en el navegador",
+        "Experiencia interactiva o inmersiva (como Vagari)"
       ],
       "timeline": "6 semanas o más"
     }
