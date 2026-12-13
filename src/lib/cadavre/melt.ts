@@ -1,11 +1,12 @@
 // One drawing as ink that can melt: every point of every line knows whether it is dry,
-// running down, in the puddle, or coming back. No canvas here, only the ink itself.
+// running down, in the puddle, or climbing back out of it. No canvas here, only the ink itself.
 import type { Art, Box, Drawing, Drip } from './drawings';
 
 export const DRY = 0;
-export const WET = 1; // released: waits a beat, then runs down
-export const LANDED = 2; // in the puddle
-export const RETURNING = 3; // in the puddle, about to be redrawn
+export const WET = 1; // released: runs down
+export const RISING = 2; // climbing out of the puddle, back to its place
+export const LANDED = 3; // in the puddle
+export const RETURNING = 4; // in the puddle, about to climb out
 
 export type Line = {
 	a: number; // first point
@@ -19,7 +20,7 @@ export type Line = {
 	sway: boolean;
 	drip: Drip | null;
 	late: boolean; // a drop that falls half a period later
-	wet: number; // points running down
+	wet: number; // points on the move: running down or climbing back
 	gone: number; // points in the puddle
 };
 
@@ -46,14 +47,19 @@ export class Body {
 	readonly X: Float32Array; // where the point was drawn
 	readonly Y: Float32Array;
 	readonly CUM: Float32Array; // length along its line
-	readonly DY: Float32Array; // how far it has run down
+	readonly DY: Float32Array; // how far below its place it is
+	readonly DX: Float32Array; // …and how far to the side (drips gather, streams fan out)
 	readonly STATE: Uint8Array;
 	readonly SWX: Float32Array; // sway: how far, and which way
 	readonly SWY: Float32Array;
 	readonly SWK: Float32Array; // sway: where in the wave
-	readonly CX: Float32Array; // the drip it gathers into: melting ink drifts to this x
-	readonly VY: Float32Array; // how fast it is running down
-	private readonly T: Float64Array; // when it starts to fall, or to come back
+	readonly VY: Float32Array; // how fast it is running down (negative: climbing)
+	private readonly CX: Float32Array; // the drip it gathers into: melting ink drifts to this x
+	private readonly T: Float64Array; // when it starts to fall, or to climb back
+	private readonly D: Float32Array; // how long its climb takes (ms)
+	private readonly DX0: Float32Array; // where its climb starts, next to its place
+	private readonly DY0: Float32Array;
+	private readonly OFF: Float32Array; // 0…1, shared by the points of one drip
 	private readonly RATE: Float32Array; // the middle of a drip runs faster than its sides
 	private readonly LAG: Float32Array; // …and lets go sooner (ms)
 	private readonly SHARE: Float32Array; // its part of all the ink
@@ -68,10 +74,16 @@ export class Body {
 	wetCount = 0;
 	landedCount = 0;
 	returning = 0;
+	risingCount = 0;
+	/** A drawing born from the puddle: how much of its ink is still down there, 1…0. */
+	puddled = 0;
 	private hurry = false;
 
-	/** `rise`: lines are traced from the ground up (a drawing growing out of the puddle). */
-	constructor(art: Art, def: Drawing, rise: boolean) {
+	/**
+	 * `rise`: the drawing starts as ink in a puddle and climbs out of it. `x` is the middle
+	 * of the puddle and `half` its half-width, in the units of this drawing.
+	 */
+	constructor(art: Art, def: Drawing, rise?: { at: number; x: number; half: number }) {
 		this.w = art.w;
 		this.h = art.h;
 		const xs: number[] = [];
@@ -82,7 +94,7 @@ export class Body {
 
 		art.paths.forEach((raw, index) => {
 			const count = (raw.length - 1) / 2;
-			let pts: number[] = [];
+			const pts: number[] = [];
 			for (let i = 0; i < count; i++) {
 				const x = raw[1 + i * 2];
 				const y = raw[2 + i * 2];
@@ -94,11 +106,6 @@ export class Body {
 					for (let k = 1; k < parts; k++) pts.push(px + ((x - px) * k) / parts, py + ((y - py) * k) / parts);
 				}
 				pts.push(x, y);
-			}
-			if (rise && pts[1] < pts[pts.length - 1]) {
-				const flipped: number[] = [];
-				for (let i = pts.length - 2; i >= 0; i -= 2) flipped.push(pts[i], pts[i + 1]);
-				pts = flipped;
 			}
 			const n = pts.length / 2;
 			const a = xs.length;
@@ -128,7 +135,7 @@ export class Body {
 				a, n, len,
 				w: raw[0],
 				lw: 1,
-				start: ((rise ? art.h - maxY : minY) / art.h) * 0.7 + jitter * 0.05,
+				start: (minY / art.h) * 0.7 + jitter * 0.05,
 				dur: Math.max(0.04, Math.min(0.25, len / 900)),
 				seed: index * 131,
 				sway: false,
@@ -158,6 +165,11 @@ export class Body {
 		this.CUM = Float32Array.from(cum);
 		this.OWNER = Int32Array.from(owner);
 		this.DY = new Float32Array(total);
+		this.DX = new Float32Array(total);
+		this.D = new Float32Array(total);
+		this.DX0 = new Float32Array(total);
+		this.DY0 = new Float32Array(total);
+		this.OFF = new Float32Array(total);
 		this.VY = new Float32Array(total);
 		this.T = new Float64Array(total).fill(Infinity);
 		this.STATE = new Uint8Array(total);
@@ -193,6 +205,7 @@ export class Body {
 				const f = j < a + n - 1 ? (mid - this.CUM[j]) / (this.CUM[j + 1] - this.CUM[j] || 1) : 0;
 				const midX = this.X[j] + (j < a + n - 1 ? (this.X[j + 1] - this.X[j]) * f : 0);
 				const vigour = 0.6 + (hash(line.seed * 0.37 + d * 5.1) + 0.5) * 0.8;
+				const off = hash(line.seed * 0.91 + d * 3.3) + 0.5;
 				for (let i = a; i < a + n; i++) {
 					const t = (this.CUM[i] - mid) / (stretch / 2);
 					if (t < -1 || t > 1.0001) continue;
@@ -200,6 +213,7 @@ export class Body {
 					this.RATE[i] = 0.4 + 1.15 * centre * vigour;
 					this.LAG[i] = 45 * t * t;
 					this.CX[i] = midX + hash(i * 2.11) * line.w * 0.7;
+					this.OFF[i] = off;
 				}
 			}
 			if (line.drip) continue;
@@ -241,6 +255,31 @@ export class Body {
 		this.cellItems = new Int32Array(total);
 		const fill = this.cellStart.slice(0, -1);
 		for (let i = 0; i < total; i++) this.cellItems[fill[cellOf(i)]++] = i;
+
+		// Born from the puddle: every point waits down there, squeezed to the puddle's
+		// width, and leaves from the ground up, so streams of ink climb and fan out.
+		if (rise) {
+			const squeeze = Math.min(1, rise.half / (art.w / 2));
+			for (const line of this.lines) line.gone = line.n;
+			for (let i = 0; i < total; i++) {
+				const up = Math.max(0, art.h - 2 - this.Y[i]);
+				const from = rise.x + (this.X[i] - art.w / 2) * squeeze + (this.CX[i] - this.X[i]);
+				this.wait(i, rise.at + (up / art.h) * 950 + this.LAG[i] * 2 + this.OFF[i] * 150, from - this.X[i], 420 + 520 * (up / art.h) + this.OFF[i] * 90);
+			}
+			this.released = 1;
+			this.puddled = 1;
+		}
+	}
+
+	// A point in the puddle, due to climb back to its place at `at`.
+	private wait(i: number, at: number, dx: number, ms: number) {
+		this.STATE[i] = RETURNING;
+		this.T[i] = at;
+		this.D[i] = ms;
+		this.DX[i] = this.DX0[i] = dx;
+		this.DY[i] = this.DY0[i] = Math.max(0, this.h - 2 - this.Y[i]);
+		this.VY[i] = 0;
+		this.returning++;
 	}
 
 	private release(i: number, at: number) {
@@ -286,6 +325,13 @@ export class Body {
 				this.STATE[i] = LANDED;
 				this.returning--;
 				this.landedCount++;
+			} else if (this.STATE[i] === RISING) {
+				// caught on its way up: it falls again from where it is
+				this.STATE[i] = WET;
+				this.T[i] = now;
+				this.VY[i] = 0;
+				this.risingCount--;
+				this.wetCount++;
 			}
 			if (this.STATE[i] !== DRY) continue;
 			const d = Math.hypot(this.X[i] - x, this.Y[i] - y);
@@ -310,7 +356,7 @@ export class Body {
 		}
 	}
 
-	/** The ink in the puddle is drawn back, from the ground up. */
+	/** The ink in the puddle climbs back to where it was, from the ground up. */
 	heal(now: number) {
 		let top = Infinity;
 		let bottom = -Infinity;
@@ -321,14 +367,13 @@ export class Body {
 		}
 		for (let i = 0; i < this.STATE.length; i++) {
 			if (this.STATE[i] !== LANDED) continue;
-			this.STATE[i] = RETURNING;
-			this.T[i] = now + ((bottom - this.Y[i]) / (bottom - top + 1)) * 900 + (hash(i * 1.37) + 0.5) * 140;
+			const up = Math.max(0, this.h - 2 - this.Y[i]);
+			this.wait(i, now + ((bottom - this.Y[i]) / (bottom - top + 1)) * 600 + this.LAG[i] * 2 + this.OFF[i] * 120, this.CX[i] - this.X[i], 320 + 420 * (up / this.h));
 			this.landedCount--;
-			this.returning++;
 		}
 	}
 
-	/** One step of running ink. Returns true if a point landed or came back. */
+	/** One step of moving ink. Returns true if a point landed, left the puddle or got home. */
 	step(dt: number, now: number, onLand: (x: number, share: number) => void, onReturn: (x: number, share: number) => void) {
 		let changed = false;
 		// it lets go at once and runs fast; the longer it runs, the faster
@@ -343,6 +388,9 @@ export class Body {
 					const rate = (this.hurry ? Math.max(0.9, this.RATE[i]) : this.RATE[i]) + (now - this.T[i]) * 0.0006;
 					this.VY[i] += (pull * rate - drag * this.VY[i]) * dt;
 					this.DY[i] += this.VY[i] * dt;
+					// as it runs it gathers into its drip
+					const g = Math.min(1, this.DY[i] / 46);
+					this.DX[i] += ((this.CX[i] - this.X[i]) * g * g * (3 - 2 * g) - this.DX[i]) * Math.min(1, dt * 14);
 					if (this.Y[i] + this.DY[i] >= floor) {
 						this.land(i, line, onLand);
 						changed = true;
@@ -350,23 +398,46 @@ export class Body {
 				}
 			}
 		}
-		if (this.returning > 0) {
+		if (this.returning > 0 || this.risingCount > 0) {
 			for (const line of this.lines) {
-				if (!line.gone) continue;
+				if (!line.gone && !line.wet) continue;
 				for (let i = line.a; i < line.a + line.n; i++) {
-					if (this.STATE[i] !== RETURNING || now < this.T[i]) continue;
-					this.STATE[i] = DRY;
-					this.DY[i] = 0;
-					this.VY[i] = 0;
-					this.T[i] = Infinity;
-					line.gone--;
-					this.returning--;
-					this.released -= this.SHARE[i];
-					onReturn(this.X[i], this.SHARE[i]);
-					changed = true;
+					if (this.STATE[i] === RETURNING) {
+						if (now < this.T[i]) continue;
+						// it leaves the puddle
+						this.STATE[i] = RISING;
+						line.gone--;
+						line.wet++;
+						this.returning--;
+						this.risingCount++;
+						this.puddled -= this.SHARE[i];
+						onReturn(this.X[i], this.SHARE[i]);
+						changed = true;
+					} else if (this.STATE[i] !== RISING) {
+						continue;
+					}
+					const u = (now - this.T[i]) / this.D[i];
+					if (u >= 1) {
+						// home
+						this.STATE[i] = DRY;
+						this.DX[i] = this.DY[i] = this.VY[i] = 0;
+						this.T[i] = Infinity;
+						line.wet--;
+						this.risingCount--;
+						this.released -= this.SHARE[i];
+						changed = true;
+						continue;
+					}
+					// a fall played backwards: it shoots up, slows down, and settles;
+					// it climbs first and only spreads to its place near the end
+					const e = 1 - Math.pow(1 - u, 2.4);
+					const dy = this.DY0[i] * (1 - e);
+					this.VY[i] = dt > 0 ? (dy - this.DY[i]) / dt : 0;
+					this.DY[i] = dy;
+					this.DX[i] = this.DX0[i] * (1 - e * e);
 				}
 			}
-			if (!this.returning && !this.wetCount && !this.landedCount) this.released = 0;
+			if (!this.returning && !this.risingCount && !this.wetCount && !this.landedCount) this.released = this.puddled = 0;
 		}
 		return changed;
 	}

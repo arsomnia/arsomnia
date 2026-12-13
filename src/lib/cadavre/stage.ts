@@ -4,12 +4,12 @@
 //   alive    the line trembles, hair waves, drops fall; the pointer melts what it touches
 //   collapse enough is melted: all of it runs down
 //   pool     the ink rests on the ground
-//   rise     the next drawing grows out of the puddle, then is alive again
+//   rise     the ink climbs out of the puddle in streams and settles into the next drawing
 //
 // Three canvases, stacked: the puddle (a strip at the ground), the lines that only
 // tremble (repainted every 150 ms), and on top whatever really moves at 60 fps.
 import { DRAWINGS, FLOOR, firstArt, type Art, type Drawing } from './drawings';
-import { Body, DRY, LANDED, WET, hash, type Line } from './melt';
+import { Body, DRY, LANDED, RISING, WET, hash, type Line } from './melt';
 import { Pool } from './pool';
 
 const INK = '#161513';
@@ -60,7 +60,7 @@ export function mountCadavre(stage: HTMLElement, canvas: HTMLCanvasElement) {
 	const loading: boolean[] = [];
 	let index = 0;
 	let def: Drawing = DRAWINGS[0];
-	let body = new Body(firstArt, def, false);
+	let body = new Body(firstArt, def);
 	// The pen of the first drawing is the pen of all of them.
 	const firstPen = body.typical;
 	const pool = new Pool();
@@ -176,7 +176,7 @@ export function mountCadavre(stage: HTMLElement, canvas: HTMLCanvasElement) {
 
 	function draw(now: number) {
 		if (width < 2) return;
-		const { X, Y, CUM, DY, VY, CX, STATE, SWX, SWY, SWK } = body;
+		const { X, Y, CUM, DY, DX, VY, STATE, SWX, SWY, SWK } = body;
 		const elapsed = now - t0;
 		const build = Math.min(1, elapsed / BUILD_MS);
 		const time = elapsed / 1000;
@@ -252,10 +252,17 @@ export function mountCadavre(stage: HTMLElement, canvas: HTMLCanvasElement) {
 			const uy = down ? ay : by;
 			const lx = down ? bx : ax;
 			const ly = down ? by : ay;
+			const thin = Math.max(0.36, Math.min(1, 1.3 / Math.sqrt(stretch)));
+			if (Math.abs(lx - ux) < 1.5) {
+				// straight down: nothing to bend, two pieces are enough for the taper
+				const my = (uy + ly) / 2;
+				seg(lw * (thin + (1 - thin) * 0.45), ux, uy, (ux + lx) / 2, my);
+				seg(lw * thin, (ux + lx) / 2, my, lx, ly);
+				return;
+			}
 			const kx = ux + (lx - ux) * 0.92; // the bend
 			const ky = uy + (ly - uy) * 0.08;
-			const thin = Math.max(0.36, Math.min(1, 1.3 / Math.sqrt(stretch)));
-			const parts = Math.max(3, Math.min(9, Math.ceil((Math.abs(lx - ux) + ly - uy) / 5)));
+			const parts = Math.max(3, Math.min(7, Math.ceil((Math.abs(lx - ux) + ly - uy) / 6)));
 			let qx = ux;
 			let qy = uy;
 			for (let p = 1; p <= parts; p++) {
@@ -269,10 +276,12 @@ export function mountCadavre(stage: HTMLElement, canvas: HTMLCanvasElement) {
 				qy = ny;
 			}
 		};
-		// A point on its own: a dot, or a falling drop with a short tail above it.
+		// A point on its own: a dot, or a drop with a short tail behind it
+		// (above when it falls, below when it climbs).
 		const drop = (lw: number, i: number, x: number, y: number) => {
-			const tail = STATE[i] === WET ? Math.min(26, VY[i] * 0.018) * scale : 0;
-			if (tail < 1.5) {
+			const moving = STATE[i] === WET || STATE[i] === RISING;
+			const tail = moving ? Math.min(26, Math.abs(VY[i]) * 0.018) * scale * (VY[i] < 0 ? -1 : 1) : 0;
+			if (Math.abs(tail) < 1.5) {
 				seg(lw, x, y, x + 0.01, y);
 				return;
 			}
@@ -306,9 +315,8 @@ export function mountCadavre(stage: HTMLElement, canvas: HTMLCanvasElement) {
 							x += SWX[i] * s;
 							y += SWY[i] * s;
 						}
-					} else if (DY[i] > 0) {
-						const g = Math.min(1, DY[i] / 46);
-						x += (CX[i] - X[i]) * g * g * (3 - 2 * g);
+					} else {
+						x += DX[i];
 					}
 					cx = offX + x * scale;
 					cy = offY + (y + DY[i]) * scale;
@@ -320,11 +328,13 @@ export function mountCadavre(stage: HTMLElement, canvas: HTMLCanvasElement) {
 							tied = true;
 						}
 					}
-					// lower than its neighbours on the line: the tip of a drip
+					// ahead of its neighbours on the line: the tip of a drip (the lowest point
+					// when it falls, the highest when it climbs)
+					const way = st === WET ? 1 : -1;
 					if (
-						st === WET && DY[i] > 5 &&
-						(j === 0 || STATE[i - 1] >= LANDED || DY[i] >= DY[i - 1]) &&
-						(j === n - 1 || STATE[i + 1] >= LANDED || DY[i] > DY[i + 1])
+						st !== DRY && DY[i] > 5 &&
+						(j === 0 || STATE[i - 1] >= LANDED || (DY[i] - DY[i - 1]) * way >= 0) &&
+						(j === n - 1 || STATE[i + 1] >= LANDED || (DY[i] - DY[i + 1]) * way > 0)
 					) {
 						seg(line.lw * 1.75, cx, cy, cx + 0.01, cy);
 					}
@@ -359,7 +369,7 @@ export function mountCadavre(stage: HTMLElement, canvas: HTMLCanvasElement) {
 		}
 
 		// the top canvas: hair, drops and running ink
-		const running = body.wetCount > 0;
+		const running = body.wetCount > 0 || body.risingCount > 0;
 		if (!split || running || topDirty) {
 			ctx!.clearRect(0, 0, width, height);
 			split = true;
@@ -459,27 +469,25 @@ export function mountCadavre(stage: HTMLElement, canvas: HTMLCanvasElement) {
 	window.addEventListener('touchmove', finger, { passive: true });
 
 	// ---------- time ----------
-	const easeInOut = (t: number) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
 	const onLand = (x: number, share: number) => pool.add((offX + x * scale) / width, share);
-	const onReturn = (x: number, share: number) => pool.take((offX + x * scale) / width, share);
+	const onReturn = (x: number, share: number) => {
+		// (in a rise the whole puddle is drunk at once, see `pool.level` below)
+		if (state !== 'rise') pool.take((offX + x * scale) / width, share);
+	};
 	let collapseAt = 0;
 	let restUntil = 0;
 
 	function advance(now: number, dt: number) {
-		if (state === 'build' || state === 'rise') {
-			const p = (now - t0) / BUILD_MS;
-			if (p >= 1) {
-				if (state === 'rise') pool.clear();
-				state = 'alive';
-				lastWet = now;
-				puddleFrame = -1;
-				fetchArt((index + 1) % DRAWINGS.length);
-			} else if (state === 'rise') {
-				pool.level = 1 - easeInOut(p);
-			}
-		}
-		if (state === 'alive' || state === 'collapse') {
+		if (state !== 'build' && state !== 'pool') {
 			if (body.step(dt, now, onLand, onReturn)) layerDirty = true;
+		}
+		if (state === 'rise') pool.level = Math.max(0, body.puddled); // the puddle is drunk as the ink leaves it
+		if (state === 'build' ? now - t0 >= BUILD_MS : state === 'rise' && !body.returning && !body.risingCount) {
+			if (state === 'rise') pool.clear();
+			state = 'alive';
+			lastWet = now;
+			puddleFrame = -1;
+			fetchArt((index + 1) % DRAWINGS.length);
 		}
 		if (state === 'alive') {
 			if (body.released >= MELT_ALL_AT) {
@@ -488,7 +496,7 @@ export function mountCadavre(stage: HTMLElement, canvas: HTMLCanvasElement) {
 				collapseAt = now;
 				layerDirty = true;
 				fetchArt((index + 1) % DRAWINGS.length);
-			} else if (HEAL_AFTER_MS && body.landedCount && !body.wetCount && !body.returning && now - lastWet > HEAL_AFTER_MS) {
+			} else if (HEAL_AFTER_MS && body.landedCount && !body.wetCount && !body.returning && !body.risingCount && now - lastWet > HEAL_AFTER_MS) {
 				body.heal(now);
 			}
 		}
@@ -506,12 +514,19 @@ export function mountCadavre(stage: HTMLElement, canvas: HTMLCanvasElement) {
 			if (art) {
 				index = next;
 				def = DRAWINGS[index];
-				body = new Body(art, def, true);
+				// where the puddle is, in the units of the new drawing: its ink starts there
+				const fitted = Math.min(width / art.w, (height * FLOOR) / art.h);
+				const puddleAt = pool.shape();
+				body = new Body(art, def, {
+					at: now,
+					x: (puddleAt.x * width - (width - art.w * fitted) / 2) / fitted,
+					half: (puddleAt.half * width) / fitted,
+				});
 				lastTouch = { x: body.w / 2, y: body.h / 2 };
 				last = null;
 				fit();
 				lctx!.clearRect(0, 0, width, height);
-				t0 = now;
+				t0 = now - BUILD_MS; // nothing to trace: the ink finds its own way up
 				state = 'rise';
 			}
 		}
