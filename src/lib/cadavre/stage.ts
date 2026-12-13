@@ -91,11 +91,11 @@ export function mountCadavre(stage: HTMLElement, canvas: HTMLCanvasElement) {
 		offX = (width - body.w * scale) / 2;
 		offY = ground - body.h * scale;
 		// Line weight: a usual line is as thick on screen as a usual line of the first
-		// drawing at this size, whatever the scale of the drawing being shown. Finer lines
+		// drawing at this size (times the drawing's own `pen`), whatever its scale. Finer lines
 		// keep their proportion; fatter strokes and filled areas only gain what the pen
 		// gained, so they do not swell out of shape.
 		const usual = body.typical;
-		const gain = (firstPen * Math.min(width / firstArt.w, ground / firstArt.h)) / (usual * scale);
+		const gain = (def.pen * firstPen * Math.min(width / firstArt.w, ground / firstArt.h)) / (usual * scale);
 		const map = new Map<number, Group>();
 		dripLines = [];
 		for (const line of body.lines) {
