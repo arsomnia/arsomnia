@@ -6,8 +6,8 @@ export default defineConfig({
     site: 'https://arsomnia.dev',
     base: '/',
     i18n: {
-        defaultLocale: 'en',
-        locales: ['es', 'fr', 'en'],
+        defaultLocale: 'fr',
+        locales: ['fr', 'en', 'es'],
         routing: {
             prefixDefaultLocale: false
         }

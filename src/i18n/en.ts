@@ -1,0 +1,79 @@
+// English is the master copy. fr.ts and es.ts must match this shape (see `Dict`).
+// Home copy below is the OLD copy, kept only so the site builds. Phase 2 replaces it.
+export const en = {
+  nav: {
+    home: 'Home',
+    about: 'About',
+    projects: 'Work',
+    contact: 'Contact',
+    services: 'Services',
+    artists: 'Artists',
+    book: 'Book a free call',
+  },
+  hero: {
+    title: "Great ideas get stuck in notebooks.<br><span class='hero-title-accent'>I build them.</span>",
+    subtitle:
+      'I design and build <strong>portfolios, websites and web apps</strong> for artists and creative businesses — so your idea becomes something people can see, click and share.',
+    cta_primary: 'See my work',
+    cta_secondary: 'Free idea check',
+  },
+  about: {
+    headline: "Hi, I'm Orlando — Product builder",
+    subtitle: "For the past three years I've been building creative websites and web apps",
+    intro:
+      "I work between two worlds: I handle the technical build, and I care about how things look and feel. So you don't have to explain your idea to a developer and then again to a designer. You explain it once, to me.",
+    how_i_work_title: 'How I work',
+    how_1_title: 'Simple.',
+    how_1_text: 'Clear plans, plain-language updates, no jargon.',
+    how_2_title: 'Fast.',
+    how_2_text: 'Short cycles, so you see your idea take shape in days, not only at the end.',
+    how_3_title: 'Creative.',
+    how_3_text: "I'll bring ideas to the table, not just follow a brief.",
+    what_i_build_title: 'What I can build for you:',
+    what_i_build_1: 'Portfolios that feel like your work — for artists, photographers, performers and companies',
+    what_i_build_2: 'Your idea, made digital — apps, interactive experiences, a home for your project',
+    what_i_build_3: 'Website care — updates and fixes for the site you already have, no long contract',
+    what_i_build_4: 'Small automations that connect the tools you already use',
+    meta: 'English · Français · Español • Toulouse / remote • Freelance projects',
+    transition_banner: 'Simplicity • <em>Speed</em> • Creativity',
+  },
+  projects: {
+    title: "Ideas I've brought to life",
+    subtitle: "Don't take my word for it — open them and look around.",
+    filter_apps: 'Apps',
+    filter_websites: 'Websites',
+    nectario: { name: 'El nectario', category: 'Writing blog' },
+    hopper: { name: 'Buscando a Hopper', category: 'Photography portfolio' },
+    vagari: { name: 'Vagari', category: 'Immersive experience' },
+  },
+  contact: {
+    title: 'Tell me about your idea',
+    subtitle: 'Half-formed is fine. Write a few lines, or ask for a free 30-min idea check.',
+    form: {
+      name: 'Name',
+      name_placeholder: 'Your name',
+      email: 'Email',
+      email_placeholder: 'your@email.com',
+      profile_type: 'You are...',
+      profile_type_placeholder: 'Select an option',
+      profile_type_artist: 'Artist / Creative',
+      profile_type_small_business: 'Small business',
+      profile_type_company: 'Company / Startup',
+      profile_type_recruiter: 'Recruiter / HR',
+      profile_type_other: 'Other',
+      message: 'Message',
+      message_placeholder: "What's your idea? Any deadline?",
+      submit: 'Send my idea',
+      trust_message:
+        'Reply within 24h • Also open to remote, part-time or project-based frontend / web developer roles — CV on request',
+    },
+  },
+  meta: {
+    title: 'Orlando — Websites, portfolios & apps for artists and creative businesses | arsomnia',
+    description:
+      'I design and build portfolios, websites and web apps for artists, performers and small creative businesses. Toulouse / remote. English, French, Spanish.',
+  },
+};
+
+type Widen<T> = T extends string ? string : { [K in keyof T]: Widen<T[K]> };
+export type Dict = Widen<typeof en>;
