@@ -6,6 +6,9 @@ import Hero from './Hero.astro';
 import Proof from './sections/Proof.astro';
 import Who from './sections/Who.astro';
 import Work from './sections/Work.astro';
+import Offers from './sections/Offers.astro';
+import HowItWorks from './sections/HowItWorks.astro';
+import Testimonials from './sections/Testimonials.astro';
 import { useTranslations, type Lang } from '../../i18n/utils';
 
 type Props = { lang: Lang };
@@ -19,4 +22,7 @@ const t = useTranslations(lang);
 	<Proof lang={lang} />
 	<Who lang={lang} />
 	<Work lang={lang} />
+	<Offers lang={lang} />
+	<HowItWorks lang={lang} />
+	<Testimonials lang={lang} />
 </Layout>

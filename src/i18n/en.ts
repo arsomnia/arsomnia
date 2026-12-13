@@ -123,6 +123,24 @@ export const en = {
       intro: "Don't take my word for it: open them and look around.",
       all: 'All projects',
     },
+    offers: {
+      title: 'Clear packages, clear prices',
+      line: 'Every project starts with a fixed quote. No hourly surprises.',
+      all: 'All offers, including for artists',
+      cta: 'Talk about this offer', // DRAFT
+      timeline: 'Timeline:',
+      vat: 'Prices excl. VAT.',
+    },
+    how: {
+      title: 'How it works',
+      s1: { title: 'A free 30-minute call.', text: "You tell me about your place or your project. I tell you what I'd build and roughly what it costs." },
+      s2: { title: 'A fixed quote within 48 hours.', text: 'Scope, price and timeline, in writing.' },
+      s3: { title: 'Design and build, 2 to 4 weeks.', text: 'You see progress every week, on a real link.' },
+      s4: { title: 'Launch and care.', text: 'I stay on hand for updates, content and fixes.' },
+    },
+    testimonials: {
+      title: 'What clients say', // DRAFT
+    },
   },
 };
 

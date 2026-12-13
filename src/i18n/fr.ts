@@ -123,5 +123,23 @@ export const fr = {
       intro: 'Ne me croyez pas sur parole : ouvrez-les et faites un tour.',
       all: 'Tous les projets',
     },
+    offers: {
+      title: 'Des offres claires, des prix clairs',
+      line: 'Chaque projet commence par un devis fixe. Pas de surprise à l’heure.',
+      all: 'Toutes les offres, y compris pour les artistes',
+      cta: 'En parler', // DRAFT
+      timeline: 'Délai :',
+      vat: 'Prix HT.',
+    },
+    how: {
+      title: 'Comment ça marche',
+      s1: { title: 'Un appel gratuit de 30 minutes.', text: 'Vous me parlez de votre lieu ou de votre projet. Je vous dis ce que je construirais et à peu près combien cela coûte.' },
+      s2: { title: 'Un devis fixe sous 48 heures.', text: 'Périmètre, prix et délais, par écrit.' },
+      s3: { title: 'Conception et réalisation, 2 à 4 semaines.', text: 'Vous voyez l’avancement chaque semaine, sur un vrai lien.' },
+      s4: { title: 'Mise en ligne et suivi.', text: 'Je reste disponible pour les mises à jour, les contenus et les corrections.' },
+    },
+    testimonials: {
+      title: 'Ce qu’en disent mes clients', // DRAFT
+    },
   },
 } satisfies Dict;

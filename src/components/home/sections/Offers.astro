@@ -1,0 +1,119 @@
+---
+// 6. Offers: Essentiel, Signature, Care. Prices come from src/content/offers.json only.
+import Section from '../../ui/Section.astro';
+import Card from '../../ui/Card.astro';
+import Button from '../../ui/Button.astro';
+import { getOffers } from '../../../lib/content';
+import { formatPrice } from '../../../lib/offers';
+import { localizePath, useTranslations, type Lang } from '../../../i18n/utils';
+
+type Props = { lang: Lang };
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+const shown = ['essentiel', 'signature', 'care'];
+const offers = (await getOffers(lang)).filter((offer) => shown.includes(offer.id));
+const home = localizePath('/', lang);
+---
+
+<Section id="offers" title={t('home.offers.title')} intro={t('home.offers.line')} tone="paper-2">
+	<ul class="offers" role="list">
+		{
+			offers.map((offer) => (
+				<li>
+					<Card title={offer.name} tone="paper" id={`offer-${offer.id}`}>
+						<p class="offer__price">{formatPrice(offer.price, lang)}</p>
+						<p class="offer__audience">{offer.audience}</p>
+						<ul class="offer__includes" role="list">
+							{offer.includes.map((item) => <li>{item}</li>)}
+						</ul>
+						{/* Monthly offers already say "/month" in the price. */}
+						{offer.price.per === 'once' && (
+							<p class="offer__timeline">
+								{t('home.offers.timeline')} {offer.timeline}
+							</p>
+						)}
+						<Button slot="footer" href={`${home}?offer=${offer.id}#contact`} variant="secondary" size="sm">
+							{t('home.offers.cta')}
+						</Button>
+					</Card>
+				</li>
+			))
+		}
+	</ul>
+	<div class="offers__foot">
+		<Button href={localizePath('/services', lang)} variant="link" arrow>{t('home.offers.all')}</Button>
+		<p class="muted">{t('home.offers.vat')}</p>
+	</div>
+</Section>
+
+<style>
+	.offers {
+		display: grid;
+		gap: var(--space-m);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.offers > li {
+		display: grid;
+	}
+
+	@media (min-width: 900px) {
+		.offers {
+			grid-template-columns: repeat(3, 1fr);
+		}
+	}
+
+	.offer__price {
+		font-family: var(--font-serif);
+		font-size: var(--step-2);
+		font-weight: 500;
+		line-height: 1.1;
+		color: var(--ink);
+	}
+
+	.offer__audience {
+		color: var(--ink);
+	}
+
+	.offer__includes {
+		display: grid;
+		gap: 0.3rem;
+		margin: var(--space-2xs) 0 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.offer__includes li {
+		position: relative;
+		padding-left: 1.1rem;
+	}
+
+	/* Small gold mark instead of a bullet: a highlight, not text. */
+	.offer__includes li::before {
+		content: '';
+		position: absolute;
+		left: 0;
+		top: 0.65em;
+		width: 0.45rem;
+		height: 2px;
+		background: var(--gold);
+	}
+
+	.offer__timeline {
+		margin-top: var(--space-2xs);
+		font-size: var(--step--1);
+	}
+
+	.offers__foot {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--space-xs) var(--space-l);
+		margin-top: var(--space-l);
+		font-size: var(--step--1);
+	}
+</style>

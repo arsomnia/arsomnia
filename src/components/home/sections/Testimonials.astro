@@ -1,0 +1,36 @@
+---
+// 8. Testimonials: 2 quotes with name, role, business and photo.
+// Orlando has none yet, so they are TODO placeholders and the section is left out of production builds.
+import Section from '../../ui/Section.astro';
+import Todo from '../../ui/Todo.astro';
+import { useTranslations, type Lang } from '../../../i18n/utils';
+
+type Props = { lang: Lang };
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const show = !import.meta.env.PROD;
+---
+
+{
+	show && (
+		<Section id="testimonials" title={t('home.testimonials.title')}>
+			<div class="quotes">
+				<Todo label="testimonial 1: quote, name, role, business, photo (Tikibike, Christophe Roulx?)" />
+				<Todo label="testimonial 2: quote, name, role, business, photo (Yes I Kahn, Florence Kahn?)" />
+			</div>
+		</Section>
+	)
+}
+
+<style>
+	.quotes {
+		display: grid;
+		gap: var(--space-m);
+	}
+
+	@media (min-width: 760px) {
+		.quotes {
+			grid-template-columns: 1fr 1fr;
+		}
+	}
+</style>

@@ -1,0 +1,83 @@
+---
+// 7. How it works (replaces the old "How I work" and the "Simplicity • Speed • Creativity" band).
+// data-thread-burst: GoldenThread's ball bursts into ink stains when it crosses this section.
+import Section from '../../ui/Section.astro';
+import { useTranslations, type Lang } from '../../../i18n/utils';
+
+type Props = { lang: Lang };
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const steps = ['s1', 's2', 's3', 's4'];
+---
+
+<Section id="process" title={t('home.how.title')}>
+	<ol class="steps" data-thread-burst>
+		{
+			steps.map((key, i) => (
+				<li class="step">
+					<span class="step__n" aria-hidden="true">
+						{i + 1}
+					</span>
+					<div>
+						<h3 class="step__title">{t(`home.how.${key}.title`)}</h3>
+						<p class="step__text">{t(`home.how.${key}.text`)}</p>
+					</div>
+				</li>
+			))
+		}
+	</ol>
+</Section>
+
+<style>
+	.steps {
+		display: grid;
+		gap: var(--space-l);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	@media (min-width: 900px) {
+		.steps {
+			grid-template-columns: repeat(4, 1fr);
+			gap: var(--space-m);
+		}
+	}
+
+	.step {
+		display: grid;
+		align-content: start;
+		grid-template-columns: auto 1fr;
+		gap: var(--space-s);
+		align-items: start;
+	}
+
+	@media (min-width: 900px) {
+		.step {
+			grid-template-columns: 1fr;
+			padding-top: var(--space-s);
+			border-top: 1px solid var(--line-strong);
+		}
+	}
+
+	.step__n {
+		display: grid;
+		place-items: center;
+		width: 2.4rem;
+		height: 2.4rem;
+		border: 1px solid var(--ink);
+		border-radius: 50%;
+		font-family: var(--font-serif);
+		font-size: var(--step-1);
+		line-height: 1;
+	}
+
+	.step__title {
+		font-size: var(--step-1);
+		margin-bottom: 0.35rem;
+	}
+
+	.step__text {
+		color: var(--ink-soft);
+	}
+</style>
