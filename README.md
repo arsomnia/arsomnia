@@ -1,46 +1,29 @@
-# Astro Starter Kit: Basics
+# arsomnia.dev
+
+Studio website of Orlando (arsomnia). Astro 5, static output. See `REDESIGN_BRIEF.md` for the plan.
 
 ```sh
-pnpm create astro@latest -- --template basics
+pnpm install
+pnpm dev        # http://localhost:4321
+pnpm build      # static site in dist/
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Languages
 
-## 🚀 Project Structure
+French is the default and has no URL prefix: `/`, `/en/`, `/es/`. Pages use the same English slugs in every
+language (`/work`, `/en/work`, `/es/work`).
 
-Inside of your Astro project, you'll see the following folders and files:
+- UI strings: `src/i18n/{fr,en,es}.ts`. English is the master; FR and ES must match its shape (type-checked).
+- Helpers: `src/i18n/utils.ts` (`useTranslations`, `localizePath`, `switchLocalePath`, `alternates`).
+- Shared values (email, booking link, legal details): `src/config.ts`.
 
-```text
-/
-├── public/
-│   └── favicon.ico
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
-└── package.json
-```
+## Content
 
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
+Collections are declared in `src/content.config.ts`.
 
-## 🧞 Commands
+- `projects`: one Markdown file per project and language, `src/content/projects/<lang>/<slug>.md`.
+  `draft: true` and placeholder testimonials are hidden in production builds.
+- `offers`: `src/content/offers.json`. Prices are written once; text is per language.
+- `faq`: `src/content/faq.json`.
 
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `pnpm install`             | Installs dependencies                            |
-| `pnpm dev`             | Starts local dev server at `localhost:4321`      |
-| `pnpm build`           | Build your production site to `./dist/`          |
-| `pnpm preview`         | Preview your build locally, before deploying     |
-| `pnpm astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `pnpm astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Read them with `getProjects`, `getOffers` and `getFaq` from `src/lib/content.ts`.

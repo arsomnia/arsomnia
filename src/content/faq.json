@@ -1,0 +1,98 @@
+[
+  {
+    "id": "cost",
+    "order": 1,
+    "en": {
+      "q": "How much does a website cost?",
+      "a": "From €1,500. Every project gets a fixed quote after a free call."
+    },
+    "fr": {
+      "q": "Combien coûte un site ?",
+      "a": "À partir de 1 500 €. Chaque projet reçoit un devis fixe après un appel gratuit."
+    },
+    "es": {
+      "q": "¿Cuánto cuesta una web?",
+      "a": "Desde 1.500 €. Cada proyecto recibe un presupuesto cerrado tras una llamada gratuita."
+    }
+  },
+  {
+    "id": "time",
+    "order": 2,
+    "en": {
+      "q": "How long does it take?",
+      "a": "2 to 4 weeks for most sites."
+    },
+    "fr": {
+      "q": "Combien de temps cela prend-il ?",
+      "a": "De 2 à 4 semaines pour la plupart des sites."
+    },
+    "es": {
+      "q": "¿Cuánto tarda?",
+      "a": "De 2 a 4 semanas para la mayoría de las webs."
+    }
+  },
+  {
+    "id": "owner",
+    "order": 3,
+    "en": {
+      "q": "Who owns the site?",
+      "a": "You do: domain, content and code."
+    },
+    "fr": {
+      "q": "À qui appartient le site ?",
+      "a": "À vous : le domaine, les contenus et le code."
+    },
+    "es": {
+      "q": "¿De quién es la web?",
+      "a": "Tuya: el dominio, los contenidos y el código."
+    }
+  },
+  {
+    "id": "update",
+    "order": 4,
+    "en": {
+      "q": "Can I update it myself?",
+      "a": "Yes, or I do it for you on a care plan."
+    },
+    "fr": {
+      "q": "Puis-je le mettre à jour moi-même ?",
+      "a": "Oui, ou je m’en occupe pour vous avec une offre Care."
+    },
+    "es": {
+      "q": "¿Puedo actualizarla yo mismo?",
+      "a": "Sí, o me ocupo yo con un plan Care."
+    }
+  },
+  {
+    "id": "ai",
+    "order": 5,
+    "en": {
+      "q": "Do you use AI?",
+      "a": "I use AI tools to build faster, which keeps prices fair. Design decisions, your images and your words stay human."
+    },
+    "fr": {
+      "q": "Utilisez-vous l’IA ?",
+      "a": "J’utilise des outils d’IA pour construire plus vite, ce qui garde des prix justes. Les choix de design, vos images et vos mots restent humains."
+    },
+    "es": {
+      "q": "¿Usas IA?",
+      "a": "Uso herramientas de IA para construir más rápido, y así los precios se mantienen justos. Las decisiones de diseño, tus imágenes y tus palabras siguen siendo humanas."
+    }
+  },
+  {
+    "id": "remote",
+    "order": 6,
+    "en": {
+      "q": "Do you work outside Toulouse?",
+      "a": "Yes, remotely, in three languages."
+    },
+    "fr": {
+      "q": "Travaillez-vous en dehors de Toulouse ?",
+      "a": "Oui, à distance, en trois langues."
+    },
+    "es": {
+      "q": "¿Trabajas fuera de Toulouse?",
+      "a": "Sí, en remoto y en tres idiomas."
+    }
+  }
+]

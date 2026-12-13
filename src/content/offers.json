@@ -1,0 +1,345 @@
+[
+  {
+    "id": "call",
+    "group": "business",
+    "order": 1,
+    "price": {
+      "amount": 0,
+      "from": false,
+      "per": "once",
+      "quoted": false
+    },
+    "en": {
+      "name": "Free call",
+      "audience": "Everyone",
+      "includes": [
+        "30 minutes: your project, what to build, a ballpark price"
+      ],
+      "timeline": "Within the week"
+    },
+    "fr": {
+      "name": "Appel gratuit",
+      "audience": "Tout le monde",
+      "includes": [
+        "30 minutes : votre projet, ce que je construirais, un ordre de prix"
+      ],
+      "timeline": "Dans la semaine"
+    },
+    "es": {
+      "name": "Llamada gratuita",
+      "audience": "Para todos",
+      "includes": [
+        "30 minutos: tu proyecto, qué construiría, un precio aproximado"
+      ],
+      "timeline": "Dentro de la semana"
+    }
+  },
+  {
+    "id": "essentiel",
+    "group": "business",
+    "order": 2,
+    "price": {
+      "amount": 1500,
+      "from": false,
+      "per": "once",
+      "quoted": false
+    },
+    "en": {
+      "name": "Essentiel",
+      "audience": "Small restaurant, activity, venue",
+      "includes": [
+        "Up to 4 pages",
+        "1 language",
+        "Booking or contact",
+        "Google Business profile set up"
+      ],
+      "timeline": "2 weeks"
+    },
+    "fr": {
+      "name": "Essentiel",
+      "audience": "Petit restaurant, activité, lieu",
+      "includes": [
+        "Jusqu’à 4 pages",
+        "1 langue",
+        "Réservation ou contact",
+        "Fiche Google Business configurée"
+      ],
+      "timeline": "2 semaines"
+    },
+    "es": {
+      "name": "Essentiel",
+      "audience": "Pequeño restaurante, actividad, local",
+      "includes": [
+        "Hasta 4 páginas",
+        "1 idioma",
+        "Reserva o contacto",
+        "Ficha de Google Business configurada"
+      ],
+      "timeline": "2 semanas"
+    }
+  },
+  {
+    "id": "signature",
+    "group": "business",
+    "order": 3,
+    "price": {
+      "amount": 3000,
+      "from": true,
+      "per": "once",
+      "quoted": false
+    },
+    "en": {
+      "name": "Signature",
+      "audience": "Restaurants, events, tourism",
+      "includes": [
+        "Up to 8 pages",
+        "2–3 languages",
+        "Booking",
+        "Menu or events",
+        "Custom illustration or motion",
+        "SEO basics"
+      ],
+      "timeline": "3–4 weeks"
+    },
+    "fr": {
+      "name": "Signature",
+      "audience": "Restaurants, événements, tourisme",
+      "includes": [
+        "Jusqu’à 8 pages",
+        "2 à 3 langues",
+        "Réservation",
+        "Carte ou événements",
+        "Illustration ou animation sur mesure",
+        "Bases du référencement"
+      ],
+      "timeline": "3 à 4 semaines"
+    },
+    "es": {
+      "name": "Signature",
+      "audience": "Restaurantes, eventos, turismo",
+      "includes": [
+        "Hasta 8 páginas",
+        "2–3 idiomas",
+        "Reserva",
+        "Carta o eventos",
+        "Ilustración o animación a medida",
+        "Bases de SEO"
+      ],
+      "timeline": "3–4 semanas"
+    }
+  },
+  {
+    "id": "experience",
+    "group": "business",
+    "order": 4,
+    "price": {
+      "amount": 6000,
+      "from": true,
+      "per": "once",
+      "quoted": true
+    },
+    "en": {
+      "name": "Experience",
+      "audience": "Cultural projects, brands, festivals",
+      "includes": [
+        "Interactive or immersive site",
+        "Web app"
+      ],
+      "timeline": "6+ weeks"
+    },
+    "fr": {
+      "name": "Experience",
+      "audience": "Projets culturels, marques, festivals",
+      "includes": [
+        "Site interactif ou immersif",
+        "Application web"
+      ],
+      "timeline": "6 semaines ou plus"
+    },
+    "es": {
+      "name": "Experience",
+      "audience": "Proyectos culturales, marcas, festivales",
+      "includes": [
+        "Web interactiva o inmersiva",
+        "Aplicación web"
+      ],
+      "timeline": "6 semanas o más"
+    }
+  },
+  {
+    "id": "artist-portfolio",
+    "group": "artist",
+    "order": 5,
+    "price": {
+      "amount": 1200,
+      "from": true,
+      "per": "once",
+      "quoted": false
+    },
+    "en": {
+      "name": "Artist portfolio",
+      "audience": "Emerging and mid-career artists",
+      "includes": [
+        "Portfolio",
+        "Works",
+        "Bio",
+        "CV",
+        "Contact",
+        "2 languages"
+      ],
+      "timeline": "2 weeks"
+    },
+    "fr": {
+      "name": "Portfolio d’artiste",
+      "audience": "Artistes émergents et en milieu de carrière",
+      "includes": [
+        "Portfolio",
+        "Œuvres",
+        "Biographie",
+        "CV",
+        "Contact",
+        "2 langues"
+      ],
+      "timeline": "2 semaines"
+    },
+    "es": {
+      "name": "Portfolio de artista",
+      "audience": "Artistas emergentes y de mitad de carrera",
+      "includes": [
+        "Portfolio",
+        "Obras",
+        "Biografía",
+        "CV",
+        "Contacto",
+        "2 idiomas"
+      ],
+      "timeline": "2 semanas"
+    }
+  },
+  {
+    "id": "archive",
+    "group": "artist",
+    "order": 6,
+    "price": {
+      "amount": 5000,
+      "from": true,
+      "per": "once",
+      "quoted": false
+    },
+    "en": {
+      "name": "Archive & viewing room",
+      "audience": "Established artists, galleries, foundations",
+      "includes": [
+        "Searchable archive",
+        "Private viewing rooms",
+        "Inquiries",
+        "3 languages"
+      ],
+      "timeline": "6+ weeks"
+    },
+    "fr": {
+      "name": "Archive et salon de visionnage",
+      "audience": "Artistes confirmés, galeries, fondations",
+      "includes": [
+        "Archive consultable",
+        "Salons de visionnage privés",
+        "Demandes de renseignements",
+        "3 langues"
+      ],
+      "timeline": "6 semaines ou plus"
+    },
+    "es": {
+      "name": "Archivo y sala de visionado",
+      "audience": "Artistas consolidados, galerías, fundaciones",
+      "includes": [
+        "Archivo con buscador",
+        "Salas de visionado privadas",
+        "Consultas",
+        "3 idiomas"
+      ],
+      "timeline": "6 semanas o más"
+    }
+  },
+  {
+    "id": "care",
+    "group": "care",
+    "order": 7,
+    "price": {
+      "amount": 90,
+      "from": false,
+      "per": "month",
+      "quoted": false
+    },
+    "en": {
+      "name": "Care",
+      "audience": "Any client after launch",
+      "includes": [
+        "Hosting",
+        "Updates",
+        "Backups",
+        "Small edits"
+      ],
+      "timeline": "Monthly"
+    },
+    "fr": {
+      "name": "Care",
+      "audience": "Tout client après la mise en ligne",
+      "includes": [
+        "Hébergement",
+        "Mises à jour",
+        "Sauvegardes",
+        "Petites modifications"
+      ],
+      "timeline": "Mensuel"
+    },
+    "es": {
+      "name": "Care",
+      "audience": "Cualquier cliente tras el lanzamiento",
+      "includes": [
+        "Alojamiento",
+        "Actualizaciones",
+        "Copias de seguridad",
+        "Pequeños cambios"
+      ],
+      "timeline": "Mensual"
+    }
+  },
+  {
+    "id": "care-content",
+    "group": "care",
+    "order": 8,
+    "price": {
+      "amount": 240,
+      "from": true,
+      "per": "month",
+      "quoted": false
+    },
+    "en": {
+      "name": "Care + content",
+      "audience": "Clients who publish",
+      "includes": [
+        "Care",
+        "Up to 4 publications a month"
+      ],
+      "timeline": "Monthly"
+    },
+    "fr": {
+      "name": "Care + contenu",
+      "audience": "Clients qui publient",
+      "includes": [
+        "Care",
+        "Jusqu’à 4 publications par mois"
+      ],
+      "timeline": "Mensuel"
+    },
+    "es": {
+      "name": "Care + contenido",
+      "audience": "Clientes que publican",
+      "includes": [
+        "Care",
+        "Hasta 4 publicaciones al mes"
+      ],
+      "timeline": "Mensual"
+    }
+  }
+]
