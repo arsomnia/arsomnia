@@ -2,9 +2,51 @@
 // El cadavre exquis del hero: el dibujo a tinta se traza de arriba abajo
 // y después respira un poco (línea que tiembla, pelo que ondea, gotas que caen).
 // La bola dorada que nace del ojo la dibuja GoldenThread.
+//
+// The final drawing is rendered here, at build time, as an inline SVG: it is
+// visible on first paint, with no JS, and under prefers-reduced-motion.
+// The canvas below is progressive enhancement and takes over only once it has painted.
+import art from '../data/cadavre.json';
+
+// Same stroke width as the canvas (w × 0.82), rounded to group paths into few <path>s.
+const groups = new Map<number, string[]>();
+const pair = (a: number, b: number) => `${a}${b < 0 ? '' : ' '}${b}`;
+for (const raw of art.paths as number[][]) {
+	const width = Math.round(raw[0] * 0.82 * 2) / 2;
+	const n = (raw.length - 1) / 2;
+	let x = Math.round(raw[1]);
+	let y = Math.round(raw[2]);
+	let d = `M${pair(x, y)}`;
+	const steps: string[] = [];
+	for (let i = 1; i < n; i++) {
+		const nx = Math.round(raw[1 + i * 2]);
+		const ny = Math.round(raw[2 + i * 2]);
+		if (nx === x && ny === y) continue;
+		steps.push(pair(nx - x, ny - y));
+		x = nx;
+		y = ny;
+	}
+	// A dot (or a line that rounds to one) still shows thanks to the round cap.
+	d += steps.length ? `l${steps.map((s, i) => (i && !s.startsWith('-') ? ' ' : '') + s).join('')}` : 'h0';
+	const list = groups.get(width) ?? [];
+	list.push(d);
+	groups.set(width, list);
+}
+const strokes = [...groups.entries()].map(([width, ds]) => ({ width, d: ds.join('') }));
 ---
 
 <div class="sketch-stage" id="sketch-stage">
+	<svg
+		class="sketch-svg"
+		viewBox={`0 0 ${art.w} ${art.h}`}
+		preserveAspectRatio="xMidYMid meet"
+		aria-hidden="true"
+		focusable="false"
+	>
+		<g fill="none" stroke="#161513" stroke-linecap="round" stroke-linejoin="round">
+			{strokes.map((s) => <path stroke-width={s.width} d={s.d} />)}
+		</g>
+	</svg>
 	<canvas id="cadavre-canvas" aria-hidden="true"></canvas>
 </div>
 
@@ -14,28 +56,39 @@
 		inset: -7% -36% -7% -12%;
 	}
 
-	#cadavre-canvas {
+	.sketch-svg,
+	.sketch-stage :global(canvas) {
+		position: absolute;
+		inset: 0;
 		display: block;
 		width: 100%;
 		height: 100%;
 	}
 
-	@media (max-width: 1040px) {
-		.sketch-stage {
-			inset: -4% -22% -4% -10%;
-		}
+	/* Canvas stays hidden until it has painted; then it replaces the SVG. */
+	.sketch-stage :global(canvas) {
+		visibility: hidden;
 	}
 
-	@media (max-width: 760px) {
+	.sketch-stage:global(.is-live) :global(canvas) {
+		visibility: visible;
+	}
+
+	.sketch-stage:global(.is-live) .sketch-svg {
+		visibility: hidden;
+	}
+
+	/* One column (the hero stacks below 900px): the drawing fills its own box. */
+	@media (max-width: 899px) {
 		.sketch-stage {
 			inset: 0 -4%;
 		}
 	}
-</style>
 
-<style is:global>
-	.hero {
-		overflow-x: clip;
+	@media (min-width: 900px) and (max-width: 1040px) {
+		.sketch-stage {
+			inset: -4% -22% -4% -10%;
+		}
 	}
 </style>
 
@@ -46,10 +99,26 @@
 	const canvas = document.getElementById('cadavre-canvas') as HTMLCanvasElement | null;
 	const ctx = canvas?.getContext('2d') ?? null;
 
-	if (stage && canvas && ctx) {
+	// Under reduced motion the static SVG is the drawing: no canvas at all.
+	const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+	if (stage && canvas && ctx && !reduceMotion) {
 		const INK = '#161513';
 		const BUILD_MS = 1900;
-		const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+		// The stroke-by-stroke build plays once per session, and only if we got here
+		// early: if the static drawing has been on screen for a while, erasing it to
+		// redraw it would look like a glitch. Otherwise the canvas starts finished.
+		const SEEN_KEY = 'arsomnia:cadavre-drawn';
+		let seen = false;
+		try {
+			seen = sessionStorage.getItem(SEEN_KEY) === '1';
+			sessionStorage.setItem(SEEN_KEY, '1');
+		} catch {
+			/* storage blocked: treat as first visit */
+		}
+		const playBuild = !seen && performance.now() < 1000;
+		let isLive = false;
 
 		type Line = {
 			pts: Float32Array; // x0,y0,x1,y1…
@@ -110,7 +179,6 @@
 		const layer = document.createElement('canvas');
 		layer.setAttribute('aria-hidden', 'true');
 		layer.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;';
-		canvas.style.position = 'relative';
 		stage.insertBefore(layer, canvas);
 		const lctx = layer.getContext('2d');
 		let layerFrame = -1;
@@ -167,11 +235,11 @@
 		function draw(now: number) {
 			if (width < 2) return;
 			const elapsed = now - t0;
-			const build = reduceMotion ? 1 : Math.min(1, elapsed / BUILD_MS);
+			const build = Math.min(1, elapsed / BUILD_MS);
 			const time = elapsed / 1000;
-			const boilFrame = reduceMotion ? 0 : Math.floor(elapsed / 150);
-			const boil = reduceMotion ? 0 : 0.55 / scale * Math.min(1, scale * 2.2);
-			const alive = reduceMotion ? 0 : Math.max(0, Math.min(1, (elapsed - BUILD_MS) / 900));
+			const boilFrame = Math.floor(elapsed / 150);
+			const boil = 0.55 / scale * Math.min(1, scale * 2.2);
+			const alive = Math.max(0, Math.min(1, (elapsed - BUILD_MS) / 900));
 
 			let pen = ctx!; // dónde traza `trace`
 			const trace = (line: Line, dx: number, dy: number) => {
@@ -222,9 +290,9 @@
 				}
 			};
 
-			const cached = build >= 1 && !reduceMotion && !!lctx;
+			const cached = build >= 1 && !!lctx;
 			if (!cached) {
-				// mientras se traza (o sin animación): todo de una vez, como siempre
+				// mientras se traza: todo de una vez, como siempre
 				ctx!.clearRect(0, 0, width, height);
 				strokeAll((g) => g.all);
 				return;
@@ -266,15 +334,24 @@
 			}
 		}
 
-		function tick(now: number) {
+		// The canvas replaces the SVG in the same frame it first paints, so there is no blank moment.
+		function paint(now: number) {
 			draw(now);
-			if (visible && !reduceMotion) raf = requestAnimationFrame(tick);
+			if (!isLive && width >= 2) {
+				isLive = true;
+				stage!.classList.add('is-live');
+			}
+		}
+
+		function tick(now: number) {
+			paint(now);
+			if (visible) raf = requestAnimationFrame(tick);
 		}
 
 		const visibility = new IntersectionObserver((entries) => {
 			const was = visible;
 			visible = entries.some((entry) => entry.isIntersecting);
-			if (visible && !was && !reduceMotion) {
+			if (visible && !was) {
 				cancelAnimationFrame(raf);
 				raf = requestAnimationFrame(tick);
 			}
@@ -282,12 +359,12 @@
 		visibility.observe(stage);
 
 		const resizeObserver = new ResizeObserver(() => {
-			if (resize()) draw(performance.now());
+			if (resize()) paint(performance.now());
 		});
 		resizeObserver.observe(stage);
 
 		requestAnimationFrame((now) => {
-			t0 = now;
+			t0 = playBuild ? now : now - BUILD_MS;
 			resize();
 			tick(now);
 		});
