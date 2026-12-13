@@ -97,7 +97,7 @@ export const es = {
       title: 'Lo que haces tiene *alma*. Tu web también debería tenerla.',
       subtitle:
         'Soy Orlando, diseñador y desarrollador en Toulouse. Creo webs para restaurantes, eventos, actividades al aire libre y artistas: webs que transmiten tu ambiente y atraen reservas.',
-      cta_primary: 'Reserva una llamada gratis de 30 min',
+      cta_primary: 'Reserva una llamada gratuita',
       cta_secondary: 'Ver los proyectos',
       facts: 'Webs desde {price} · Online en 2 a 4 semanas · Français, English, español',
     },
