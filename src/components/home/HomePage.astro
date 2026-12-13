@@ -1,0 +1,26 @@
+---
+// The home page, shared by /, /en/ and /es/. Phase 2 adds sections 3–12 below the hero.
+import Layout from '../../layouts/Layout.astro';
+import GoldenThread from '../GoldenThread.astro';
+import Hero from './Hero.astro';
+import { getOffers } from '../../lib/content';
+import { formatPrice } from '../../lib/offers';
+import { useTranslations, type Lang } from '../../i18n/utils';
+
+type Props = { lang: Lang };
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+const essentiel = (await getOffers(lang)).find((offer) => offer.id === 'essentiel');
+if (!essentiel) throw new Error('offers.json: the "essentiel" offer is missing');
+const startingPrice = formatPrice(essentiel.price, lang);
+---
+
+<Layout
+	lang={lang}
+	title={t('home.meta.title')}
+	description={t('home.meta.description').replace('{price}', startingPrice)}
+>
+	<GoldenThread />
+	<Hero lang={lang} startingPrice={startingPrice} />
+</Layout>
