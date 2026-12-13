@@ -204,6 +204,10 @@ const isCurrent = (path: string) => here === path || here.startsWith(`${path}/`)
 		text-decoration: none;
 	}
 
+	.menu-panel :global(.menu-lang) {
+		margin-left: -0.75rem;
+	}
+
 	.menu-list a[aria-current='page'],
 	.nav-desktop a[aria-current='page'] {
 		text-decoration: underline;

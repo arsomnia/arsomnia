@@ -1,0 +1,150 @@
+---
+// Dev-only styleguide: /styleguide, /en/styleguide, /es/styleguide.
+// getStaticPaths returns nothing in production builds, so this page never ships.
+import Layout from '../../layouts/Layout.astro';
+import Button from '../../components/ui/Button.astro';
+import Card from '../../components/ui/Card.astro';
+import Section from '../../components/ui/Section.astro';
+import { useTranslations, type Lang } from '../../i18n/utils';
+
+export function getStaticPaths() {
+	if (import.meta.env.PROD) return [];
+	return [
+		{ params: { locale: undefined }, props: { lang: 'fr' as Lang } },
+		{ params: { locale: 'en' }, props: { lang: 'en' as Lang } },
+		{ params: { locale: 'es' }, props: { lang: 'es' as Lang } },
+	];
+}
+
+const { lang } = Astro.props as { lang: Lang };
+const t = useTranslations(lang);
+
+// WCAG contrast, computed here so the numbers always match the tokens.
+const lum = (hex: string) => {
+	const c = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
+	const [r, g, b] = c.map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+	return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+};
+const ratio = (a: string, b: string) => {
+	const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m);
+	return ((x + 0.05) / (y + 0.05)).toFixed(2);
+};
+const colors = [
+	{ name: '--paper', hex: '#f3f0e8', use: 'Page background' },
+	{ name: '--paper-2', hex: '#e7e1d6', use: 'Cards, alternate sections' },
+	{ name: '--ink', hex: '#161513', use: 'Text, buttons, drawings' },
+	{ name: '--ink-soft', hex: '#4a453d', use: 'Body copy, secondary text' },
+	{ name: '--gold', hex: '#d3af37', use: 'Highlights only. Never text.' },
+	{ name: '--gold-ink', hex: '#7a5f0e', use: 'Gold text, if ever needed' },
+];
+const steps = ['--step-4', '--step-3', '--step-2', '--step-1', '--step-0', '--step--1'];
+---
+
+<Layout lang={lang} title="Styleguide" description="Dev-only styleguide.">
+	<meta slot="head" name="robots" content="noindex" />
+
+	<Section id="colours" title="Colours" intro="Contrast ratios against paper and paper-2. AA needs 4.5 for body text, 3 for large text and UI.">
+		<ul class="swatches" role="list">
+			{
+				colors.map((c) => (
+					<li class="swatch">
+						<span class="chip" style={`background: var(${c.name})`} />
+						<code>{c.name}</code>
+						<span class="muted">{c.hex} · {c.use}</span>
+						<span>
+							{ratio(c.hex, '#f3f0e8')}:1 on paper · {ratio(c.hex, '#e7e1d6')}:1 on paper-2
+						</span>
+					</li>
+				))
+			}
+		</ul>
+	</Section>
+
+	<Section id="type" title="Type" tone="paper-2" intro="Fraunces for headings, Inter for text. Fluid sizes from 375 to 1440.">
+		{
+			steps.map((s) => (
+				<p class="type-row" style={`font-size: var(${s}); font-family: ${s === '--step--1' || s === '--step-0' ? 'var(--font-sans)' : 'var(--font-serif)'}`}>
+					<code>{s}</code> {t('home.hero.title').replaceAll('*', '')}
+				</p>
+			))
+		}
+	</Section>
+
+	<Section id="buttons" title="Buttons">
+		<div class="row">
+			<Button href="#">Primary</Button>
+			<Button href="#" variant="secondary">Secondary</Button>
+			<Button href="#" variant="link" arrow>Link with arrow</Button>
+			<Button href="https://example.com">External</Button>
+			<Button size="sm">Small button</Button>
+			<Button size="sm" variant="secondary">Small secondary</Button>
+		</div>
+	</Section>
+
+	<Section id="cards" title="Cards" tone="paper-2" intro="The art slot holds the small drawings for “Who I work with”.">
+		<div class="cards">
+			<Card title="Card with art" tone="paper">
+				<svg slot="art" viewBox="0 0 80 80" width="80" height="80" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+					<circle cx="40" cy="30" r="14"></circle>
+					<path d="M30 28h2M46 28h2M34 38c4 3 8 3 12 0M40 44v22M28 54l12 8 12-8"></path>
+				</svg>
+				<p>Placeholder drawing in the ink style until Orlando draws the creatures.</p>
+				<Button slot="footer" href="#" variant="link" arrow>Footer link</Button>
+			</Card>
+			<Card title="Whole card is a link" href="#cards" tone="paper">
+				<p>Hover or focus anywhere on it.</p>
+			</Card>
+			<Card title="Default tone (paper-2)">
+				<p>On a paper section this reads as a raised sheet.</p>
+			</Card>
+		</div>
+	</Section>
+
+	<Section id="narrow" title="Narrow section" width="narrow" intro="For FAQ, contact and long text.">
+		<p class="muted">Body copy in --ink-soft. {t('home.hero.subtitle')}</p>
+	</Section>
+</Layout>
+
+<style>
+	.swatches {
+		display: grid;
+		gap: var(--space-s);
+		grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+	}
+
+	.swatch {
+		display: grid;
+		gap: 0.2rem;
+		font-size: var(--step--1);
+	}
+
+	.chip {
+		height: 4rem;
+		border: 1px solid var(--line);
+	}
+
+	.type-row {
+		margin-bottom: var(--space-s);
+		line-height: 1.15;
+	}
+
+	.type-row code {
+		display: block;
+		font-size: 0.8rem;
+		font-family: monospace;
+		color: var(--ink-soft);
+	}
+
+	.row {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-s);
+		align-items: center;
+	}
+
+	.cards {
+		display: grid;
+		gap: var(--space-m);
+		grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+	}
+</style>
