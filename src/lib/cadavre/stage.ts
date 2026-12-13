@@ -16,8 +16,9 @@ const INK = '#161513';
 const BUILD_MS = 1900;
 const MELT_ALL_AT = 0.4; // share of the ink melted before the whole drawing gives way
 const HEAL_AFTER_MS = 8000; // untouched this long, a partly melted drawing redraws itself (0 = never)
+const ERASER_PX = 18; // radius of the eraser (a finger gets a bigger one)
 const BREAK_AT = 9; // a neck of ink pulled this many times its length snaps into a drop
-const POOL_REST_MS = 550;
+const POOL_REST_MS = 400;
 
 type State = 'build' | 'alive' | 'collapse' | 'pool' | 'rise';
 type Group = { lw: number; lines: Line[] };
@@ -270,7 +271,7 @@ export function mountCadavre(stage: HTMLElement, canvas: HTMLCanvasElement) {
 		};
 		// A point on its own: a dot, or a falling drop with a short tail above it.
 		const drop = (lw: number, i: number, x: number, y: number) => {
-			const tail = STATE[i] === WET ? Math.min(16, VY[i] * 0.03) * scale : 0;
+			const tail = STATE[i] === WET ? Math.min(26, VY[i] * 0.018) * scale : 0;
 			if (tail < 1.5) {
 				seg(lw, x, y, x + 0.01, y);
 				return;
@@ -424,12 +425,11 @@ export function mountCadavre(stage: HTMLElement, canvas: HTMLCanvasElement) {
 			last = null;
 			return;
 		}
-		// a brush a little wider when it moves fast, stamped all along the way
+		// a round eraser of a fixed size, stamped all along the way so a fast move leaves no gap
 		const from = last && t - last.t < 140 ? last : null;
 		const dist = from ? Math.hypot(x - from.x, y - from.y) : 0;
-		const speed = from ? dist / Math.max(1, t - from.t) : 0; // px per ms
-		const r = (coarse ? 20 : 13) + Math.min(13, speed * 9);
-		const steps = from ? Math.min(40, Math.ceil(dist / (r * 0.5))) : 1;
+		const r = coarse ? ERASER_PX * 1.3 : ERASER_PX;
+		const steps = from ? Math.min(80, Math.ceil(dist / (r * 0.3))) : 1;
 		const now = performance.now();
 		for (let k = 1; k <= steps; k++) {
 			const f = k / steps;

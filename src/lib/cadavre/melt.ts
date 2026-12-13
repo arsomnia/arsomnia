@@ -30,7 +30,7 @@ export function hash(n: number) {
 }
 
 const CELL = 48; // drawing units: grid used to find the points under the pointer
-const MAX_STEP = 8; // longer segments are cut, so a melt stays local
+const MAX_STEP = 5; // longer segments are cut, so the eraser leaves a clean round edge
 const DRIP_EVERY = 26; // wet ink gathers into a drip about this often along a line
 const inside = (b: Box, x0: number, y0: number, x1: number, y1: number) => x0 > b[0] && y0 > b[1] && x1 < b[2] && y1 < b[3];
 
@@ -198,7 +198,7 @@ export class Body {
 					if (t < -1 || t > 1.0001) continue;
 					const centre = 1 - t * t;
 					this.RATE[i] = 0.4 + 1.15 * centre * vigour;
-					this.LAG[i] = 130 * t * t;
+					this.LAG[i] = 45 * t * t;
 					this.CX[i] = midX + hash(i * 2.11) * line.w * 0.7;
 				}
 			}
@@ -246,12 +246,13 @@ export class Body {
 	private release(i: number, at: number) {
 		this.STATE[i] = WET;
 		this.T[i] = at + this.LAG[i];
+		this.VY[i] = 150 * this.RATE[i]; // already moving: the ink answers at once
 		this.lines[this.OWNER[i]].wet++;
 		this.wetCount++;
 		this.released += this.SHARE[i];
 	}
 
-	/** Melts the dry ink within `r` of a point. The middle goes first. */
+	/** Melts the dry ink within `r` of a point: a clean circle, at once. */
 	wetAt(x: number, y: number, r: number, now: number) {
 		const c0 = Math.max(0, Math.floor((x - r) / CELL));
 		const c1 = Math.min(this.cols - 1, Math.floor((x + r) / CELL));
@@ -268,7 +269,7 @@ export class Body {
 					const dy = this.Y[i] - y;
 					const d2 = dx * dx + dy * dy;
 					if (d2 > r * r) continue;
-					this.release(i, now + 30 + 240 * (d2 / (r * r)) + (hash(i * 1.37) + 0.5) * 90);
+					this.release(i, now + (hash(i * 1.37) + 0.5) * 30);
 					hit = true;
 				}
 			}
@@ -288,7 +289,7 @@ export class Body {
 			}
 			if (this.STATE[i] !== DRY) continue;
 			const d = Math.hypot(this.X[i] - x, this.Y[i] - y);
-			this.release(i, now + (d / far) * 600 + (hash(i * 1.37) + 0.5) * 120);
+			this.release(i, now + (d / far) * 380 + (hash(i * 1.37) + 0.5) * 80);
 		}
 	}
 
@@ -330,16 +331,16 @@ export class Body {
 	/** One step of running ink. Returns true if a point landed or came back. */
 	step(dt: number, now: number, onLand: (x: number, share: number) => void, onReturn: (x: number, share: number) => void) {
 		let changed = false;
-		// thick ink: it lets go slowly, then runs; the longer it runs, the faster
-		const pull = this.hurry ? 1250 : 420;
-		const drag = 1.3;
+		// it lets go at once and runs fast; the longer it runs, the faster
+		const pull = this.hurry ? 3000 : 1700;
+		const drag = 1.1;
 		const floor = this.h - 2;
 		if (this.wetCount > 0) {
 			for (const line of this.lines) {
 				if (!line.wet) continue;
 				for (let i = line.a; i < line.a + line.n; i++) {
 					if (this.STATE[i] !== WET || now < this.T[i]) continue;
-					const rate = (this.hurry ? Math.max(0.9, this.RATE[i]) : this.RATE[i]) + (now - this.T[i]) * 0.0003;
+					const rate = (this.hurry ? Math.max(0.9, this.RATE[i]) : this.RATE[i]) + (now - this.T[i]) * 0.0006;
 					this.VY[i] += (pull * rate - drag * this.VY[i]) * dt;
 					this.DY[i] += this.VY[i] * dt;
 					if (this.Y[i] + this.DY[i] >= floor) {
