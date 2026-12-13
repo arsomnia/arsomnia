@@ -2,8 +2,9 @@
 // El hilo dorado de la página, ligado al scroll (y reversible):
 //   1. nace del ojo del cadavre exquis (≈3 s),
 //   2. cae serpenteando mientras se baja (los ojos del retrato la siguen),
-//   3. al cruzar el lema revienta y salpica manchas de pintura por toda la pantalla, por detrás,
-//   4. en contacto las manchas se deshacen en polen, que flota y se aparta del ratón.
+//   3. al cruzar «Cómo funciona» ([data-thread-burst]) revienta y salpica manchas de pintura, por detrás,
+//      (después de los proyectos: nunca hay manchas detrás de las tarjetas de proyecto),
+//   4. en contacto (#contact) las manchas se deshacen en polen, que flota y se aparta del ratón.
 ---
 
 <canvas id="thread-back" class="thread-canvas thread-back" aria-hidden="true"></canvas>
@@ -39,24 +40,17 @@
 		background-color: transparent;
 	}
 
-	main > section.about.about,
-	main > section.contact.contact {
+	main > section.section--paper-2.section--paper-2 {
 		position: relative;
 		background: transparent;
 	}
 
-	main > section.about.about::before,
-	main > section.contact.contact::before {
+	main > section.section--paper-2.section--paper-2::before {
 		content: "";
 		position: absolute;
 		inset: 0;
 		z-index: -2;
-		background: var(--color-bg-secondary);
-	}
-
-	main > section.projects.projects,
-	main > footer.footer.footer {
-		background: transparent;
+		background: var(--paper-2);
 	}
 </style>
 
@@ -264,7 +258,8 @@
 
 			// la mancha del impacto, en el centro, y las demás repartidas por la pantalla
 			const base = Math.min(vw, vh);
-			const count = small ? 6 : 10;
+			const STAIN_SCALE = 0.7; // y más pequeñas
+			const count = small ? 4 : 6; // menos manchas (brief: fewer, smaller)
 			const centers: number[] = [cx, hubY];
 			const top = vh * 0.1;
 			const bottom = vh * 1.12;
@@ -296,7 +291,7 @@
 				const d = Math.hypot(x - cx, y - hubY);
 				stains.push({
 					x, y,
-					r: central ? base * (small ? 0.13 : 0.1) : base * (small ? 0.06 + rand() * 0.07 : 0.045 + rand() * 0.075),
+					r: STAIN_SCALE * (central ? base * (small ? 0.13 : 0.1) : base * (small ? 0.06 + rand() * 0.07 : 0.045 + rand() * 0.075)),
 					...blot(central ? null : Math.atan2(y - hubY, x - cx), central),
 					img: null,
 					color: central ? GOLD : COLORS[Math.floor(rand() * COLORS.length)],
@@ -308,7 +303,7 @@
 			}
 
 			// Polen: granos que nacen dentro de las manchas (más en las grandes).
-			const total = small ? 420 : 950;
+			const total = small ? 300 : 650;
 			let area = 0;
 			for (const s of stains) area += s.r * s.r;
 			grains = [];
@@ -377,15 +372,15 @@
 				eye = { x: vw * 0.7, y: vh * 0.3, r: 8 };
 			}
 
-			const projects = document.getElementById('proyectos');
-			const contact = document.getElementById('contacto');
+			const projects = document.getElementById('work');
+			const contact = document.getElementById('contact');
 			const maxScroll = Math.max(1, document.documentElement.scrollHeight - vh);
 			const yp = projects ? projects.getBoundingClientRect().top + sy : maxScroll * 0.6;
 			const yc = contact ? contact.getBoundingClientRect().top + sy : maxScroll * 0.9;
-			const banner = document.querySelector('.transition-banner');
-			const br = banner?.getBoundingClientRect();
-			// la bola viaja a media pantalla: revienta justo al terminar de cruzar el lema
-			s1 = Math.max(vh * 0.8, br ? br.top + sy + br.height * 0.8 - vh * 0.5 : yp - vh * 0.36);
+			const burstAt = document.querySelector('[data-thread-burst]');
+			const br = burstAt?.getBoundingClientRect();
+			// la bola viaja a media pantalla: revienta al entrar en los pasos de «Cómo funciona»
+			s1 = Math.max(vh * 0.8, br ? br.top + sy + br.height * 0.3 - vh * 0.5 : yp - vh * 0.36);
 			s2 = Math.max(s1 + vh * 0.5, Math.min(yc - vh * 0.75, maxScroll - vh * 0.9));
 			qSpan = Math.max(120, Math.min(vh * 0.75, maxScroll - 8 - s2));
 
