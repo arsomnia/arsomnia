@@ -6,39 +6,15 @@
 // The final drawing is rendered here, at build time, as an inline SVG: it is
 // visible on first paint, with no JS, and under prefers-reduced-motion.
 // The canvas below is progressive enhancement and takes over only once it has painted.
-import art from '../data/cadavre.json';
+import { drawing, inkStrokes } from '../lib/ink';
 
-// Same stroke width as the canvas (w × 0.82), rounded to group paths into few <path>s.
-const groups = new Map<number, string[]>();
-const pair = (a: number, b: number) => `${a}${b < 0 ? '' : ' '}${b}`;
-for (const raw of art.paths as number[][]) {
-	const width = Math.round(raw[0] * 0.82 * 2) / 2;
-	const n = (raw.length - 1) / 2;
-	let x = Math.round(raw[1]);
-	let y = Math.round(raw[2]);
-	let d = `M${pair(x, y)}`;
-	const steps: string[] = [];
-	for (let i = 1; i < n; i++) {
-		const nx = Math.round(raw[1 + i * 2]);
-		const ny = Math.round(raw[2 + i * 2]);
-		if (nx === x && ny === y) continue;
-		steps.push(pair(nx - x, ny - y));
-		x = nx;
-		y = ny;
-	}
-	// A dot (or a line that rounds to one) still shows thanks to the round cap.
-	d += steps.length ? `l${steps.map((s, i) => (i && !s.startsWith('-') ? ' ' : '') + s).join('')}` : 'h0';
-	const list = groups.get(width) ?? [];
-	list.push(d);
-	groups.set(width, list);
-}
-const strokes = [...groups.entries()].map(([width, ds]) => ({ width, d: ds.join('') }));
+const strokes = inkStrokes();
 ---
 
 <div class="sketch-stage" id="sketch-stage">
 	<svg
 		class="sketch-svg"
-		viewBox={`0 0 ${art.w} ${art.h}`}
+		viewBox={`0 0 ${drawing.w} ${drawing.h}`}
 		preserveAspectRatio="xMidYMid meet"
 		aria-hidden="true"
 		focusable="false"

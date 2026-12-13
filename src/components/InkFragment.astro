@@ -1,0 +1,38 @@
+---
+// A cropped part of the CadavreExquis drawing, as a small inline SVG (paths filtered at build time).
+// Placeholder art for cards until Orlando draws dedicated creatures.
+import { fragments, inkStrokes, type FragmentName } from '../lib/ink';
+
+type Props = {
+	name: FragmentName;
+	class?: string;
+	/** Stroke scale: >1 thickens lines so small renders stay legible. */
+	weight?: number;
+};
+
+const { name, class: className, weight = 1 } = Astro.props;
+const [x0, y0, x1, y1] = fragments[name];
+const strokes = inkStrokes(fragments[name]);
+---
+
+<svg
+	class:list={['ink-fragment', className]}
+	viewBox={`${x0} ${y0} ${x1 - x0} ${y1 - y0}`}
+	preserveAspectRatio="xMidYMid meet"
+	aria-hidden="true"
+	focusable="false"
+>
+	<g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+		{strokes.map((s) => <path stroke-width={s.width * weight} d={s.d} />)}
+	</g>
+</svg>
+
+<style>
+	.ink-fragment {
+		display: block;
+		width: 100%;
+		height: 100%;
+		overflow: hidden;
+		color: var(--ink);
+	}
+</style>
