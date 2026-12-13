@@ -1,0 +1,122 @@
+---
+/**
+ * Paper card. Slots:
+ *  - art: a small drawing at the top (the "Who I work with" creatures go here)
+ *  - default: body text
+ *  - footer: links / buttons at the bottom
+ * With `href`, the whole card is clickable (the title link is stretched).
+ */
+type Props = {
+	title?: string;
+	headingLevel?: 2 | 3 | 4;
+	href?: string;
+	tone?: 'paper' | 'paper-2';
+	id?: string;
+	class?: string;
+};
+
+const { title, headingLevel = 3, href, tone = 'paper-2', id, class: className } = Astro.props;
+const Heading = `h${headingLevel}` as 'h2' | 'h3' | 'h4';
+const hasArt = Astro.slots.has('art');
+const hasFooter = Astro.slots.has('footer');
+---
+
+<article id={id} class:list={['card', `card--${tone}`, { 'card--link': href }, className]}>
+	{hasArt && (
+		<div class="card__art" aria-hidden="true">
+			<slot name="art" />
+		</div>
+	)}
+	{
+		title && (
+			<Heading class="card__title">
+				{href ? <a href={href}>{title}</a> : title}
+			</Heading>
+		)
+	}
+	<div class="card__body">
+		<slot />
+	</div>
+	{hasFooter && (
+		<div class="card__footer">
+			<slot name="footer" />
+		</div>
+	)}
+</article>
+
+<style>
+	.card {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-s);
+		padding: var(--space-m);
+		border: 1px solid var(--line);
+		background: var(--paper-2);
+		color: var(--ink);
+	}
+
+	.card--paper {
+		background: var(--paper);
+	}
+
+	.card__art {
+		display: grid;
+		place-items: center start;
+		height: 5.5rem;
+		color: var(--ink);
+	}
+
+	.card__art :global(svg),
+	.card__art :global(img) {
+		max-height: 100%;
+		width: auto;
+	}
+
+	.card__title {
+		font-size: var(--step-1);
+	}
+
+	.card__title a {
+		text-decoration: none;
+	}
+
+	.card__body {
+		color: var(--ink-soft);
+	}
+
+	.card__footer {
+		margin-top: auto;
+		padding-top: var(--space-2xs);
+	}
+
+	/* Whole card clickable through the title link. */
+	.card--link {
+		transition: border-color var(--dur) var(--ease);
+	}
+
+	.card--link .card__title a::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+	}
+
+	.card--link:hover {
+		border-color: var(--line-strong);
+	}
+
+	.card--link:hover .card__title a {
+		text-decoration: underline;
+		text-decoration-color: var(--gold);
+		text-decoration-thickness: 2px;
+	}
+
+	.card--link:focus-within {
+		outline: 2px solid var(--ink);
+		outline-offset: 3px;
+	}
+
+	.card--link .card__title a:focus-visible {
+		outline: none;
+	}
+</style>

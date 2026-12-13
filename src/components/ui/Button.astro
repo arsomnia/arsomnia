@@ -1,0 +1,143 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+type Props = {
+	href?: string;
+	variant?: 'primary' | 'secondary' | 'link';
+	size?: 'md' | 'sm';
+	/** Opens in a new tab with an ↗ mark. Defaults to true for http(s) links. */
+	external?: boolean;
+	/** Adds a → after the label (ignored for external links, which get ↗). */
+	arrow?: boolean;
+	type?: 'button' | 'submit' | 'reset';
+	class?: string;
+} & Omit<HTMLAttributes<'a'>, 'href' | 'class'>;
+
+const {
+	href,
+	variant = 'primary',
+	size = 'md',
+	external = !!href && /^https?:\/\//.test(href),
+	arrow = false,
+	type = 'button',
+	class: className,
+	...rest
+} = Astro.props;
+
+const classes = ['btn', `btn--${variant}`, `btn--${size}`, className];
+const newTab = href && external;
+---
+
+{
+	href ? (
+		<a
+			href={href}
+			class:list={classes}
+			target={newTab ? '_blank' : undefined}
+			rel={newTab ? 'noopener' : undefined}
+			{...rest}
+		>
+			<span><slot /></span>
+			{external ? (
+				<span class="btn__icon" aria-hidden="true">↗</span>
+			) : arrow ? (
+				<span class="btn__icon" aria-hidden="true">→</span>
+			) : null}
+		</a>
+	) : (
+		<button type={type} class:list={classes} {...(rest as HTMLAttributes<'button'>)}>
+			<span><slot /></span>
+			{arrow && <span class="btn__icon" aria-hidden="true">→</span>}
+		</button>
+	)
+}
+
+<style>
+	.btn {
+		--btn-bg: transparent;
+		--btn-fg: var(--ink);
+		position: relative;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: 0.55em;
+		min-height: 3rem;
+		padding: 0.7rem 1.35rem;
+		border: 1px solid var(--ink);
+		border-radius: 0;
+		background: var(--btn-bg);
+		color: var(--btn-fg);
+		font-family: var(--font-sans);
+		font-size: var(--step-0);
+		font-weight: 550;
+		line-height: 1.2;
+		text-align: center;
+		text-decoration: none;
+		cursor: pointer;
+		transition:
+			background-color var(--dur) var(--ease),
+			color var(--dur) var(--ease),
+			box-shadow var(--dur) var(--ease);
+	}
+
+	/* The gold edge: a thin bar under the button on hover / focus. */
+	.btn::after {
+		content: '';
+		position: absolute;
+		left: -1px;
+		right: -1px;
+		bottom: -5px;
+		height: 3px;
+		background: var(--gold);
+		transform: scaleX(0);
+		transform-origin: left;
+		transition: transform var(--dur) var(--ease);
+	}
+
+	.btn:hover::after,
+	.btn:focus-visible::after {
+		transform: scaleX(1);
+	}
+
+	.btn--primary {
+		--btn-bg: var(--ink);
+		--btn-fg: var(--paper);
+	}
+
+	.btn--secondary:hover {
+		--btn-bg: rgb(22 21 19 / 0.05);
+	}
+
+	.btn--sm {
+		min-height: 2.75rem;
+		padding: 0.5rem 0.95rem;
+		font-size: var(--step--1);
+	}
+
+	.btn--link {
+		min-height: 2.75rem;
+		padding: 0.25rem 0;
+		border: 0;
+		justify-content: flex-start;
+		text-decoration: underline;
+		text-decoration-thickness: 1px;
+		text-underline-offset: 0.25em;
+	}
+
+	.btn--link::after {
+		display: none;
+	}
+
+	.btn--link:hover {
+		text-decoration-color: var(--gold);
+		text-decoration-thickness: 2px;
+	}
+
+	.btn__icon {
+		transition: transform var(--dur) var(--ease);
+	}
+
+	.btn:hover .btn__icon {
+		transform: translateX(3px);
+	}
+</style>
