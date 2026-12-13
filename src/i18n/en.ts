@@ -105,6 +105,24 @@ export const en = {
       cta_primary: "Let's talk",
       cta_secondary: 'See projects',
     },
+    proof: {
+      title: 'They trust arsomnia',
+    },
+    who: {
+      title: 'For people who sell an experience',
+      restaurants: { title: 'Restaurants and hospitality', text: 'A site as warm as your dining room. Menu, reservations and your place on Google.' },
+      events: { title: 'Events and culture', text: 'Event pages, news and multilingual content, published for you every month.' },
+      outdoor: { title: 'Outdoor and experiences', text: 'Activities, prices and online booking, in the languages your visitors speak.' },
+      artists: { title: 'Artists and galleries', text: 'Portfolios, archives and private viewing rooms that do justice to the work.', link: 'For artists' },
+      // DRAFT (not in the brief): carries the "tools, games" positioning of the hero.
+      custom: 'And when an idea fits no template: tools, browser games and interactive experiences.',
+      custom_link: 'Custom projects',
+    },
+    work: {
+      title: 'Recent work',
+      intro: "Don't take my word for it: open them and look around.",
+      all: 'All projects',
+    },
   },
 };
 

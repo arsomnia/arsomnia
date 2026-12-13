@@ -32,7 +32,10 @@ const meta = [sector, location].filter(Boolean).join(' · ');
 					decoding="async"
 				/>
 			) : (
-				<InkFragment name="sleeper" class="project__ink" weight={1.4} />
+				<>
+					<InkFragment name="sleeper" class="project__ink" />
+					<Todo label={`screenshots for ${name}`} class="project__todo" />
+				</>
 			)
 		}
 		{
@@ -50,7 +53,6 @@ const meta = [sector, location].filter(Boolean).join(' · ');
 			)
 		}
 	</div>
-	{!desktop && <Todo label={`screenshots for ${name}`} />}
 
 	<div class="project__body">
 		<p class="project__meta">
@@ -129,7 +131,14 @@ const meta = [sector, location].filter(Boolean).join(' · ');
 		background: var(--paper-2);
 	}
 
+	.project__media--ink :global(.project__todo) {
+		position: absolute;
+		top: var(--space-xs);
+		left: var(--space-xs);
+	}
+
 	.project__media--ink :global(.project__ink) {
+		max-width: 72%;
 		max-height: 100%;
 	}
 

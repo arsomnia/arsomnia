@@ -1,0 +1,36 @@
+---
+// 3. Proof strip. Client logos (permission pending) and a testimonial (pending) are placeholders,
+// so in production the whole section is left out: nothing invented ships.
+import Section from '../../ui/Section.astro';
+import Todo from '../../ui/Todo.astro';
+import { useTranslations, type Lang } from '../../../i18n/utils';
+
+type Props = { lang: Lang };
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const show = !import.meta.env.PROD;
+---
+
+{
+	show && (
+		<Section id="proof" title={t('home.proof.title')} class="proof">
+			<div class="proof__row">
+				<Todo label="grey client logos: Tikibike, Yes I Kahn (waiting for permission)" />
+				<Todo label="one short testimonial (waiting for Christophe Roulx / Florence Kahn)" />
+			</div>
+		</Section>
+	)
+}
+
+<style>
+	.proof__row {
+		display: grid;
+		gap: var(--space-s);
+	}
+
+	@media (min-width: 760px) {
+		.proof__row {
+			grid-template-columns: 1fr 1fr;
+		}
+	}
+</style>

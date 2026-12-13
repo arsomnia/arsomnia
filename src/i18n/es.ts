@@ -105,5 +105,23 @@ export const es = {
       cta_primary: 'Hablemos',
       cta_secondary: 'Ver proyectos',
     },
+    proof: {
+      title: 'Confían en arsomnia',
+    },
+    who: {
+      title: 'Para quienes venden una experiencia',
+      restaurants: { title: 'Restaurantes y hostelería', text: 'Una web tan cálida como tu comedor. Carta, reservas y tu sitio en Google.' },
+      events: { title: 'Eventos y cultura', text: 'Páginas de eventos, noticias y contenido en varios idiomas, que publico por ti cada mes.' },
+      outdoor: { title: 'Aire libre y experiencias', text: 'Actividades, precios y reservas online, en los idiomas de tus visitantes.' },
+      artists: { title: 'Artistas y galerías', text: 'Portfolios, archivos y salas de visionado privadas, a la altura de la obra.', link: 'Para artistas' },
+      // DRAFT (not in the brief): carries the "tools, games" positioning of the hero.
+      custom: 'Y cuando una idea no cabe en ninguna plantilla: herramientas, juegos en el navegador y experiencias interactivas.',
+      custom_link: 'Proyectos a medida',
+    },
+    work: {
+      title: 'Proyectos recientes',
+      intro: 'No me creas sin más: ábrelos y echa un vistazo.',
+      all: 'Todos los proyectos',
+    },
   },
 } satisfies Dict;

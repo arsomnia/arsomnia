@@ -1,8 +1,11 @@
 ---
-// The home page, shared by /, /en/ and /es/. Phase 2 adds sections 3–12 below the hero.
+// The home page, shared by /, /en/ and /es/. Section order follows REDESIGN_BRIEF.md §5.
 import Layout from '../../layouts/Layout.astro';
 import GoldenThread from '../GoldenThread.astro';
 import Hero from './Hero.astro';
+import Proof from './sections/Proof.astro';
+import Who from './sections/Who.astro';
+import Work from './sections/Work.astro';
 import { useTranslations, type Lang } from '../../i18n/utils';
 
 type Props = { lang: Lang };
@@ -13,4 +16,7 @@ const t = useTranslations(lang);
 <Layout lang={lang} title={t('home.meta.title')} description={t('home.meta.description')}>
 	<GoldenThread />
 	<Hero lang={lang} />
+	<Proof lang={lang} />
+	<Who lang={lang} />
+	<Work lang={lang} />
 </Layout>

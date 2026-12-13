@@ -105,5 +105,23 @@ export const fr = {
       cta_primary: 'Parlons-en',
       cta_secondary: 'Voir les projets',
     },
+    proof: {
+      title: 'Ils m’ont fait confiance',
+    },
+    who: {
+      title: 'Pour ceux qui vendent une expérience',
+      restaurants: { title: 'Restaurants et hôtellerie', text: 'Un site aussi chaleureux que votre salle. Carte, réservations et votre place sur Google.' },
+      events: { title: 'Événements et culture', text: 'Pages d’événements, actualités et contenus en plusieurs langues, publiés pour vous chaque mois.' },
+      outdoor: { title: 'Plein air et expériences', text: 'Activités, tarifs et réservation en ligne, dans les langues de vos visiteurs.' },
+      artists: { title: 'Artistes et galeries', text: 'Portfolios, archives et salons de visionnage privés, à la hauteur de l’œuvre.', link: 'Pour les artistes' },
+      // DRAFT (not in the brief): carries the "tools, games" positioning of the hero.
+      custom: 'Et quand une idée ne rentre dans aucun modèle : outils, jeux dans le navigateur, expériences interactives.',
+      custom_link: 'Projets sur mesure',
+    },
+    work: {
+      title: 'Projets récents',
+      intro: 'Ne me croyez pas sur parole : ouvrez-les et faites un tour.',
+      all: 'Tous les projets',
+    },
   },
 } satisfies Dict;

@@ -1,0 +1,88 @@
+---
+// 4. Who I work with. Each card has a drawing slot: crops of the CadavreExquis for now,
+// Orlando's own creatures later (fork-headed, wheels, stage, brush).
+import Section from '../../ui/Section.astro';
+import Card from '../../ui/Card.astro';
+import Button from '../../ui/Button.astro';
+import InkFragment from '../../InkFragment.astro';
+import type { FragmentName } from '../../../lib/ink';
+import { localizePath, useTranslations, type Lang } from '../../../i18n/utils';
+
+type Props = { lang: Lang };
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+const audiences: { key: string; art: FragmentName; href?: string }[] = [
+	{ key: 'restaurants', art: 'teeth' },
+	{ key: 'events', art: 'dancer' },
+	{ key: 'outdoor', art: 'branches' },
+	{ key: 'artists', art: 'face', href: localizePath('/artists', lang) },
+];
+---
+
+<Section id="for-who" title={t('home.who.title')} tone="paper-2">
+	<ul class="who" role="list">
+		{
+			audiences.map(({ key, art, href }) => (
+				<li>
+					<Card title={t(`home.who.${key}.title`)} tone="paper">
+						<InkFragment slot="art" name={art} />
+						<p>{t(`home.who.${key}.text`)}</p>
+						{href && (
+							<Button slot="footer" href={href} variant="link" arrow>
+								{t(`home.who.${key}.link`)}
+							</Button>
+						)}
+					</Card>
+				</li>
+			))
+		}
+	</ul>
+	<p class="who__custom">
+		{t('home.who.custom')}
+		<Button href={`${localizePath('/services', lang)}#experience`} variant="link" arrow>{t('home.who.custom_link')}</Button>
+	</p>
+</Section>
+
+<style>
+	.who {
+		display: grid;
+		gap: var(--space-s);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.who > li {
+		display: grid;
+	}
+
+	@media (max-width: 599px) {
+		.who :global(.card__art) {
+			height: 4rem;
+		}
+	}
+
+	@media (min-width: 600px) {
+		.who {
+			grid-template-columns: repeat(2, 1fr);
+			gap: var(--space-m);
+		}
+	}
+
+	@media (min-width: 1100px) {
+		.who {
+			grid-template-columns: repeat(4, 1fr);
+		}
+	}
+
+	.who__custom {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0 var(--space-s);
+		max-width: 46rem;
+		margin-top: var(--space-l);
+		color: var(--ink-soft);
+	}
+</style>
