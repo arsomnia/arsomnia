@@ -94,12 +94,11 @@ export const en = {
         'Orlando, designer and developer in Toulouse. Websites for restaurants, events, outdoor experiences and artists. From {price}, live in 2 to 4 weeks.',
     },
     hero: {
-      title: 'What you do has a *soul*. Your website should too.',
-      subtitle:
-        "I'm Orlando, a designer and developer in Toulouse. I build websites for restaurants, events, outdoor experiences and artists: sites that carry your atmosphere and bring in bookings.",
-      cta_primary: 'Book a free 30-min call',
-      cta_secondary: 'See the work',
-      facts: 'Websites from {price} · Live in 2 to 4 weeks · Français, English, español',
+      eyebrow: 'Independent studio · Toulouse',
+      title: 'From notebook to *screen*.',
+      subtitle: 'Websites, tools, games and interactive experiences for venues, events and artists.',
+      cta_primary: "Let's talk",
+      cta_secondary: 'See projects',
     },
   },
 };

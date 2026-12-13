@@ -94,12 +94,11 @@ export const fr = {
         'Orlando, designer et développeur à Toulouse. Sites pour restaurants, événements, activités de plein air et artistes. Dès {price}, en ligne en 2 à 4 semaines.',
     },
     hero: {
-      title: 'Ce que vous faites a une *âme*. Votre site aussi devrait en avoir une.',
-      subtitle:
-        'Je suis Orlando, designer et développeur à Toulouse. Je crée des sites pour restaurants, événements, activités de plein air et artistes : des sites qui transmettent votre atmosphère et font venir des réservations.',
-      cta_primary: 'Réserver un appel gratuit',
-      cta_secondary: 'Voir les réalisations',
-      facts: 'Sites à partir de {price} · En ligne en 2 à 4 semaines · Français, English, español',
+      eyebrow: 'Studio indépendant · Toulouse',
+      title: 'Du carnet à *l’écran*.',
+      subtitle: 'Sites, outils, jeux et expériences interactives pour lieux, événements et artistes.',
+      cta_primary: 'Parlons-en',
+      cta_secondary: 'Voir les projets',
     },
   },
 } satisfies Dict;

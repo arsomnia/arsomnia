@@ -94,12 +94,11 @@ export const es = {
         'Orlando, diseñador y desarrollador en Toulouse. Webs para restaurantes, eventos, actividades al aire libre y artistas. Desde {price}, online en 2 a 4 semanas.',
     },
     hero: {
-      title: 'Lo que haces tiene *alma*. Tu web también debería tenerla.',
-      subtitle:
-        'Soy Orlando, diseñador y desarrollador en Toulouse. Creo webs para restaurantes, eventos, actividades al aire libre y artistas: webs que transmiten tu ambiente y atraen reservas.',
-      cta_primary: 'Reserva una llamada gratuita',
-      cta_secondary: 'Ver los proyectos',
-      facts: 'Webs desde {price} · Online en 2 a 4 semanas · Français, English, español',
+      eyebrow: 'Estudio independiente · Toulouse',
+      title: 'Del cuaderno a la *pantalla*.',
+      subtitle: 'Webs, herramientas, juegos y experiencias interactivas para espacios, eventos y artistas.',
+      cta_primary: 'Hablemos',
+      cta_secondary: 'Ver proyectos',
     },
   },
 } satisfies Dict;

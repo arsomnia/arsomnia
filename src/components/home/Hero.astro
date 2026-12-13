@@ -1,11 +1,12 @@
 ---
 import CadavreExquis from '../CadavreExquis.astro';
 import Button from '../ui/Button.astro';
-import { site } from '../../config';
-import { localizePath, useTranslations, type Lang } from '../../i18n/utils';
+import { useTranslations, type Lang } from '../../i18n/utils';
 
-type Props = { lang: Lang; startingPrice: string };
-const { lang, startingPrice } = Astro.props;
+// Short hero by design: eyebrow, H1, one line, two buttons. No name, no price
+// (prices live in the Offers section, Orlando's intro in the About preview).
+type Props = { lang: Lang };
+const { lang } = Astro.props;
 const t = useTranslations(lang);
 
 // The accent word is marked *like this* in the dictionary.
@@ -15,6 +16,7 @@ const [before, accent = '', after = ''] = t('home.hero.title').split('*');
 <section class="hero" aria-labelledby="hero-title">
 	<div class="wrap hero-grid">
 		<div class="hero-text">
+			<p class="hero-eyebrow">{t('home.hero.eyebrow')}</p>
 			<h1 id="hero-title" class="hero-title">
 				{before}<span class="accent">{accent}<svg
 						class="accent-line"
@@ -27,10 +29,10 @@ const [before, accent = '', after = ''] = t('home.hero.title').split('*');
 			</h1>
 			<p class="hero-sub">{t('home.hero.subtitle')}</p>
 			<div class="hero-actions">
-				<Button href={site.bookingUrl}>{t('home.hero.cta_primary')}</Button>
-				<Button href={localizePath('/work', lang)} variant="secondary">{t('home.hero.cta_secondary')}</Button>
+				<!-- Both targets are sections of the home page (added in Phase 2). -->
+				<Button href="#contact">{t('home.hero.cta_primary')}</Button>
+				<Button href="#work" variant="secondary">{t('home.hero.cta_secondary')}</Button>
 			</div>
-			<p class="hero-facts">{t('home.hero.facts').replace('{price}', startingPrice)}</p>
 		</div>
 		<div class="hero-art">
 			<CadavreExquis />
@@ -55,8 +57,18 @@ const [before, accent = '', after = ''] = t('home.hero.title').split('*');
 		z-index: 1;
 	}
 
+	.hero-eyebrow {
+		margin-bottom: var(--space-xs);
+		color: var(--ink-soft);
+		font-size: var(--step--1);
+		font-weight: 550;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+	}
+
 	.hero-title {
-		font-size: var(--step-4);
+		/* Smaller than --step-4: the short line should sit on 2 lines on desktop. */
+		font-size: clamp(2.4rem, 1.75rem + 2.8vw, 3.75rem);
 		font-weight: 520;
 		line-height: var(--leading-tight);
 		letter-spacing: -0.02em;
@@ -100,13 +112,6 @@ const [before, accent = '', after = ''] = t('home.hero.title').split('*');
 		gap: var(--space-xs);
 	}
 
-	.hero-facts {
-		margin-top: var(--space-m);
-		color: var(--ink-soft);
-		font-size: var(--step--1);
-		letter-spacing: 0.01em;
-	}
-
 	/* Mobile: the drawing sits below the text, never above it. */
 	.hero-art {
 		position: relative;
@@ -133,6 +138,12 @@ const [before, accent = '', after = ''] = t('home.hero.title').split('*');
 			grid-template-columns: minmax(0, 1.05fr) minmax(240px, 0.82fr);
 			column-gap: clamp(2.5rem, 7vw, 7rem);
 			align-items: center;
+		}
+
+		/* Two lines on desktop in every language (FR would otherwise fit on one). */
+		.hero-title {
+			max-width: 12ch;
+			margin-bottom: var(--space-m);
 		}
 
 		.hero-sub {
