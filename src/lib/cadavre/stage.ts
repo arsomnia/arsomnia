@@ -16,7 +16,7 @@ const INK = '#161513';
 const BUILD_MS = 1900;
 const MELT_ALL_AT = 0.4; // share of the ink melted before the whole drawing gives way
 const HEAL_AFTER_MS = 8000; // untouched this long, a partly melted drawing redraws itself (0 = never)
-const BREAK_AT = 14; // a stretch of ink pulled this many times its length snaps
+const BREAK_AT = 9; // a neck of ink pulled this many times its length snaps into a drop
 const POOL_REST_MS = 550;
 
 type State = 'build' | 'alive' | 'collapse' | 'pool' | 'rise';
@@ -60,6 +60,8 @@ export function mountCadavre(stage: HTMLElement, canvas: HTMLCanvasElement) {
 	let index = 0;
 	let def: Drawing = DRAWINGS[0];
 	let body = new Body(firstArt, def, false);
+	// The pen of the first drawing is the pen of all of them.
+	const firstPen = body.typical;
 	const pool = new Pool();
 	let state: State = 'build';
 
@@ -88,10 +90,17 @@ export function mountCadavre(stage: HTMLElement, canvas: HTMLCanvasElement) {
 		scale = Math.min(width / body.w, ground / body.h);
 		offX = (width - body.w * scale) / 2;
 		offY = ground - body.h * scale;
+		// Line weight: a usual line is as thick on screen as a usual line of the first
+		// drawing at this size, whatever the scale of the drawing being shown. Finer lines
+		// keep their proportion; fatter strokes and filled areas only gain what the pen
+		// gained, so they do not swell out of shape.
+		const usual = body.typical;
+		const gain = (firstPen * Math.min(width / firstArt.w, ground / firstArt.h)) / (usual * scale);
 		const map = new Map<number, Group>();
 		dripLines = [];
 		for (const line of body.lines) {
-			line.lw = Math.max(1, Math.round(line.w * scale * 0.82 * def.pen * 2.5) / 2.5);
+			const w = line.w <= usual ? line.w * gain : line.w + (gain - 1) * usual;
+			line.lw = Math.max(1, Math.round(w * scale * 0.82 * 2.5) / 2.5);
 			let g = map.get(line.lw);
 			if (!g) map.set(line.lw, (g = { lw: line.lw, lines: [] }));
 			g.lines.push(line);
@@ -166,7 +175,7 @@ export function mountCadavre(stage: HTMLElement, canvas: HTMLCanvasElement) {
 
 	function draw(now: number) {
 		if (width < 2) return;
-		const { X, Y, CUM, DY, CX, STATE, SWX, SWY, SWK } = body;
+		const { X, Y, CUM, DY, VY, CX, STATE, SWX, SWY, SWK } = body;
 		const elapsed = now - t0;
 		const build = Math.min(1, elapsed / BUILD_MS);
 		const time = elapsed / 1000;
@@ -229,8 +238,50 @@ export function mountCadavre(stage: HTMLElement, canvas: HTMLCanvasElement) {
 			}
 		};
 
-		// A line with melted points, piece by piece: wet ink gathers into drips, the
-		// stretched part thins, then snaps; the tip of a drip is a bead.
+		// Ink between a point that stays and one that runs. A straight segment would be a
+		// stiff diagonal; liquid leaves the higher point sideways and hangs straight down
+		// into the lower one, thick where it lets go and thin along the neck.
+		const neck = (lw: number, stretch: number, ax: number, ay: number, bx: number, by: number) => {
+			if (stretch < 1.3 || Math.abs(by - ay) < 2) {
+				seg(lw, ax, ay, bx, by);
+				return;
+			}
+			const down = by >= ay;
+			const ux = down ? ax : bx;
+			const uy = down ? ay : by;
+			const lx = down ? bx : ax;
+			const ly = down ? by : ay;
+			const kx = ux + (lx - ux) * 0.92; // the bend
+			const ky = uy + (ly - uy) * 0.08;
+			const thin = Math.max(0.36, Math.min(1, 1.3 / Math.sqrt(stretch)));
+			const parts = Math.max(3, Math.min(9, Math.ceil((Math.abs(lx - ux) + ly - uy) / 5)));
+			let qx = ux;
+			let qy = uy;
+			for (let p = 1; p <= parts; p++) {
+				const t = p / parts;
+				const m = 1 - t;
+				const nx = m * m * ux + 2 * m * t * kx + t * t * lx;
+				const ny = m * m * uy + 2 * m * t * ky + t * t * ly;
+				const mid = 1 - (p - 0.5) / parts;
+				seg(lw * (thin + (1 - thin) * mid * mid * mid), qx, qy, nx, ny);
+				qx = nx;
+				qy = ny;
+			}
+		};
+		// A point on its own: a dot, or a falling drop with a short tail above it.
+		const drop = (lw: number, i: number, x: number, y: number) => {
+			const tail = STATE[i] === WET ? Math.min(16, VY[i] * 0.03) * scale : 0;
+			if (tail < 1.5) {
+				seg(lw, x, y, x + 0.01, y);
+				return;
+			}
+			seg(lw * 0.4, x, y - tail, x, y - tail * 0.5);
+			seg(lw * 0.75, x, y - tail * 0.5, x, y);
+			seg(lw * 1.4, x, y, x + 0.01, y);
+		};
+
+		// A line with melted points, piece by piece: wet ink gathers into drips, hangs
+		// by a neck, then snaps; the tip of a drip is a bead.
 		const pieces = (line: Line) => {
 			const { a, n } = line;
 			let px = 0;
@@ -264,7 +315,7 @@ export function mountCadavre(stage: HTMLElement, canvas: HTMLCanvasElement) {
 						const rest = Math.max(3, CUM[i] - CUM[i - 1]) * scale;
 						const stretch = Math.hypot(cx - px, cy - py) / rest;
 						if (stretch <= BREAK_AT) {
-							seg(line.lw * (stretch < 2 ? 1 : Math.max(0.5, 1.42 / Math.sqrt(stretch))), px, py, cx, cy);
+							neck(line.lw, stretch, px, py, cx, cy);
 							tied = true;
 						}
 					}
@@ -277,13 +328,13 @@ export function mountCadavre(stage: HTMLElement, canvas: HTMLCanvasElement) {
 						seg(line.lw * 1.75, cx, cy, cx + 0.01, cy);
 					}
 				}
-				if (prevShown && !prevTied && !tied) seg(line.lw, px, py, px + 0.01, py);
+				if (prevShown && !prevTied && !tied) drop(line.lw, i - 1, px, py);
 				px = cx;
 				py = cy;
 				prevShown = shown;
 				prevTied = tied;
 			}
-			if (prevShown && !prevTied) seg(line.lw, px, py, px + 0.01, py);
+			if (prevShown && !prevTied) drop(line.lw, a + n - 1, px, py);
 		};
 
 		if (build < 1) {

@@ -40,6 +40,8 @@ export class Body {
 	readonly lines: Line[] = [];
 	/** Areas (drawing units) where something moves on its own: hair, drops. */
 	readonly live: Box[] = [];
+	/** The usual pen width of this drawing (drawing units): half of its line length is thinner. */
+	readonly typical: number;
 
 	readonly X: Float32Array; // where the point was drawn
 	readonly Y: Float32Array;
@@ -50,7 +52,7 @@ export class Body {
 	readonly SWY: Float32Array;
 	readonly SWK: Float32Array; // sway: where in the wave
 	readonly CX: Float32Array; // the drip it gathers into: melting ink drifts to this x
-	private readonly VY: Float32Array;
+	readonly VY: Float32Array; // how fast it is running down
 	private readonly T: Float64Array; // when it starts to fall, or to come back
 	private readonly RATE: Float32Array; // the middle of a drip runs faster than its sides
 	private readonly LAG: Float32Array; // …and lets go sooner (ms)
@@ -136,6 +138,19 @@ export class Body {
 				gone: 0,
 			});
 		});
+
+		// the usual pen: the median width along the lines (specks and joints left out)
+		const pens = this.lines.filter((line) => line.len >= 12).sort((p, q) => p.w - q.w);
+		let half = pens.reduce((sum, line) => sum + line.len, 0) / 2;
+		let typical = pens.length ? pens[pens.length - 1].w : 1;
+		for (const line of pens) {
+			half -= line.len;
+			if (half <= 0) {
+				typical = line.w;
+				break;
+			}
+		}
+		this.typical = typical;
 
 		const total = xs.length;
 		this.X = Float32Array.from(xs);

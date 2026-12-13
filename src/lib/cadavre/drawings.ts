@@ -32,8 +32,6 @@ export type Drip = {
 
 export type Drawing = {
 	id: string;
-	/** Line weight correction, so the three drawings look made with the same pen. */
-	pen: number;
 	sway: Sway[];
 	drips: Drip[];
 	load: () => Promise<Art>;
@@ -47,7 +45,6 @@ export const firstArt = first as Art;
 export const DRAWINGS: Drawing[] = [
 	{
 		id: 'sleeper',
-		pen: 1,
 		// the lying head's hair, flowing to the right
 		sway: [{ box: [850, 790, Infinity, Infinity], root: [850, 0], grow: [1, 0], span: 740, amp: 7, whole: true }],
 		// drops falling to the mouth
@@ -56,7 +53,6 @@ export const DRAWINGS: Drawing[] = [
 	},
 	{
 		id: 'kitty',
-		pen: 1.3,
 		// the curls hanging beside the face
 		sway: [{ box: [186, 98, 258, 296], root: [0, 98], grow: [0, 1], span: 190, amp: 5 }],
 		// ink dripping from the top of the page into the bowl
@@ -70,7 +66,6 @@ export const DRAWINGS: Drawing[] = [
 	},
 	{
 		id: 'house',
-		pen: 1.2,
 		sway: [
 			// the tuft of hair, like a flame
 			{ box: [200, 2, 380, 162], root: [0, 162], grow: [0, -1], span: 150, amp: 4 },
