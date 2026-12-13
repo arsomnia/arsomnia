@@ -81,20 +81,22 @@ then the studio projects; the layout must look complete with 3 cards.
 
 ## 5. Homepage, in order
 
-1. **Header** — logo · Work · Services · Artists · About · FR/EN/ES · button "Book a free call".
-   FR: Réalisations · Offres · Artistes · À propos · « Réserver un appel ».
-2. **Hero**
-   - H1 EN: "What you do has a soul. Your website should too."
-   - H1 FR: « Ce que vous faites a une âme. Votre site aussi devrait en avoir une. »
-   - H1 ES: "Lo que haces tiene alma. Tu web también debería tenerla."
-   - Subline EN: "I'm Orlando, a designer and developer in Toulouse. I build websites for restaurants,
-     events, outdoor experiences and artists: sites that carry your atmosphere and bring in bookings."
-   - Subline FR: « Je suis Orlando, designer et développeur à Toulouse. Je crée des sites pour restaurants,
-     événements, activités de plein air et artistes : des sites qui transmettent votre atmosphère et font venir des réservations. »
-   - Buttons: "Book a free 30-min call" (primary) · "See the work" (secondary).
-     FR: « Réserver un appel gratuit » · « Voir les réalisations ».
-   - Line under buttons: "Websites from €1,500 · Live in 2 to 4 weeks · Français, English, español".
-   - Visual: CadavreExquis drawing on the right (desktop), below the text (mobile).
+1. **Header** — logo · Projects · Services · Artists · About · FR/EN/ES · button "Let's talk".
+   FR: Projets · Offres · Artistes · À propos · « Parlons-en ». ES: Proyectos · Servicios · Artistas · Sobre mí · « Hablemos ».
+2. **Hero** (short: eyebrow + H1 + one line + two short buttons. No name, no price in the hero.)
+   - Eyebrow (small caps, above H1): FR « Studio indépendant · Toulouse » · EN "Independent studio · Toulouse" · ES "Estudio independiente · Toulouse"
+   - H1 FR: « Du carnet à l'écran. » (gold hand-drawn underline under « l'écran »)
+   - H1 EN: "From notebook to screen."
+   - H1 ES: "Del cuaderno a la pantalla."
+   - Line FR: « Sites, outils, jeux et expériences interactives pour lieux, événements et artistes. »
+   - Line EN: "Websites, tools, games and interactive experiences for venues, events and artists."
+   - Line ES: "Webs, herramientas, juegos y experiencias interactivas para espacios, eventos y artistas."
+   - Buttons: FR « Parlons-en » (primary → #contact) · « Voir les projets » (secondary → #work).
+     EN "Let's talk" · "See projects". ES « Hablemos » · « Ver proyectos ».
+   - No price line and no "I'm Orlando" in the hero: prices live in the Offers section, Orlando's
+     introduction in the About preview.
+   - Visual: CadavreExquis drawing on the right (desktop), below the text (mobile). With the shorter H1,
+     reduce H1 size so it sits on 2 lines on desktop.
 3. **Proof strip** — "They trust arsomnia" / « Ils m'ont fait confiance » + grey client logos + 1 short testimonial.
 4. **Who I work with** — title "For people who sell an experience" / « Pour ceux qui vendent une expérience ». 4 cards:
    - Restaurants and hospitality — "A site as warm as your dining room. Menu, reservations and your place on Google."
@@ -151,7 +153,7 @@ then the studio projects; the layout must look complete with 3 cards.
 | Free call | Everyone | 30 min: your project, what to build, a ballpark price | Free | Within the week |
 | Essentiel | Small restaurant, activity, venue | Up to 4 pages, 1 language, booking or contact, Google Business profile set up | €1,500 | 2 weeks |
 | Signature | Restaurants, events, tourism | Up to 8 pages, 2–3 languages, booking, menu or events, custom illustration or motion, SEO basics | From €3,000 | 3–4 weeks |
-| Experience | Cultural projects, brands, festivals | Interactive or immersive site, web app | From €6,000, quoted | 6+ weeks |
+| Custom: tools, games, experiences | Cultural projects, brands, festivals, businesses with a specific need | Web app or internal tool, browser game, interactive or immersive experience (like Vagari) | From €6,000, quoted | 6+ weeks |
 | Artist portfolio | Emerging and mid-career artists | Portfolio, works, bio, CV, contact, 2 languages | From €1,200 | 2 weeks |
 | Archive & viewing room | Established artists, galleries, foundations | Searchable archive, private viewing rooms, inquiries, 3 languages | From €5,000 | 6+ weeks |
 | Care | Any client after launch | Hosting, updates, backups, small edits | €90/month | Monthly |
@@ -167,7 +169,7 @@ Store offers in one data file so prices change in one place. Each card's button 
   activities, prices and booking.")
 - Testimonial: quote, name, role (optional field; hidden when empty)
 - "Visit the site ↗" link to the live site (opens in a new tab)
-- /work ends with the CTA "Have a similar project? Book a free call."
+- /work ends with the CTA "Have a similar project? Let's talk." (FR « Un projet en tête ? Parlons-en. »)
 No social media links anywhere on the site (Orlando has no active accounts).
 
 **/about** — real photo, short story (3 years building websites and apps; writer — link el nectario;
