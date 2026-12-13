@@ -1,5 +1,6 @@
 // English is the master copy. fr.ts and es.ts must match this shape (see `Dict`).
-// Home copy below is the OLD copy, kept only so the site builds. Phase 2 replaces it.
+// `hero`, `about`, `projects`, `contact` and `meta` are the OLD home copy (used only by HomeLegacy).
+// Phase 2 removes them. New copy lives under `home`.
 export const en = {
   nav: {
     home: 'Home',
@@ -9,6 +10,8 @@ export const en = {
     services: 'Services',
     artists: 'Artists',
     book: 'Book a free call',
+    work: 'Work',
+    menu: 'Menu',
   },
   hero: {
     title: "Great ideas get stuck in notebooks.<br><span class='hero-title-accent'>I build them.</span>",
@@ -72,6 +75,32 @@ export const en = {
     title: 'Orlando — Websites, portfolios & apps for artists and creative businesses | arsomnia',
     description:
       'I design and build portfolios, websites and web apps for artists, performers and small creative businesses. Toulouse / remote. English, French, Spanish.',
+  },
+  a11y: {
+    skip: 'Skip to content',
+    nav: 'Main navigation',
+    lang: 'Language',
+    close: 'Close menu',
+  },
+  footer: {
+    legal: 'Legal notice',
+    privacy: 'Privacy',
+    siret: 'SIRET',
+  },
+  home: {
+    meta: {
+      title: 'Websites with soul',
+      description:
+        'Orlando, designer and developer in Toulouse. Websites for restaurants, events, outdoor experiences and artists. From {price}, live in 2 to 4 weeks.',
+    },
+    hero: {
+      title: 'What you do has a *soul*. Your website should too.',
+      subtitle:
+        "I'm Orlando, a designer and developer in Toulouse. I build websites for restaurants, events, outdoor experiences and artists: sites that carry your atmosphere and bring in bookings.",
+      cta_primary: 'Book a free 30-min call',
+      cta_secondary: 'See the work',
+      facts: 'Websites from {price} · Live in 2 to 4 weeks · Français, English, español',
+    },
   },
 };
 

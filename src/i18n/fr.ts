@@ -10,6 +10,8 @@ export const fr = {
     services: 'Offres',
     artists: 'Artistes',
     book: 'Réserver un appel',
+    work: 'Réalisations',
+    menu: 'Menu',
   },
   hero: {
     title: "Les belles idées restent dans les carnets.<br><span class='hero-title-accent'>Je les construis.</span>",
@@ -73,5 +75,31 @@ export const fr = {
     title: 'Orlando — Sites web, portfolios et applications pour artistes et créatifs | arsomnia',
     description:
       'Je conçois et je construis des portfolios, des sites et des applications web pour artistes, interprètes et petites entreprises créatives. Toulouse / à distance. Français, anglais, espagnol.',
+  },
+  a11y: {
+    skip: 'Aller au contenu',
+    nav: 'Navigation principale',
+    lang: 'Langue',
+    close: 'Fermer le menu',
+  },
+  footer: {
+    legal: 'Mentions légales',
+    privacy: 'Confidentialité',
+    siret: 'SIRET',
+  },
+  home: {
+    meta: {
+      title: 'Des sites avec une âme',
+      description:
+        'Orlando, designer et développeur à Toulouse. Sites pour restaurants, événements, activités de plein air et artistes. Dès {price}, en ligne en 2 à 4 semaines.',
+    },
+    hero: {
+      title: 'Ce que vous faites a une *âme*. Votre site aussi devrait en avoir une.',
+      subtitle:
+        'Je suis Orlando, designer et développeur à Toulouse. Je crée des sites pour restaurants, événements, activités de plein air et artistes : des sites qui transmettent votre atmosphère et font venir des réservations.',
+      cta_primary: 'Réserver un appel gratuit',
+      cta_secondary: 'Voir les réalisations',
+      facts: 'Sites à partir de {price} · En ligne en 2 à 4 semaines · Français, English, español',
+    },
   },
 } satisfies Dict;

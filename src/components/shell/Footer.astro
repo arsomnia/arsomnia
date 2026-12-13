@@ -1,0 +1,96 @@
+---
+import LangSwitch from './LangSwitch.astro';
+import { site } from '../../config';
+import { localizePath, useTranslations, type Lang } from '../../i18n/utils';
+
+type Props = { lang: Lang };
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+	<div class="wrap footer-inner">
+		<div class="footer-id">
+			<p class="footer-name">{site.name}</p>
+			<p class="muted">{site.city}</p>
+			<p><a href={`mailto:${site.email}`}>{site.email}</a></p>
+		</div>
+
+		<ul class="footer-legal" role="list">
+			<li><a href={localizePath('/mentions-legales', lang)}>{t('footer.legal')}</a></li>
+			<li><a href={localizePath('/confidentialite', lang)}>{t('footer.privacy')}</a></li>
+			<li class="muted">{t('footer.siret')} {site.legal.siret}</li>
+		</ul>
+
+		<div class="footer-end">
+			<LangSwitch lang={lang} />
+			<p class="muted">© {year} {site.name}</p>
+		</div>
+	</div>
+</footer>
+
+<style>
+	.site-footer {
+		margin-top: var(--space-2xl);
+		padding-block: var(--space-xl) var(--space-l);
+		border-top: 1px solid var(--line);
+		font-size: var(--step--1);
+	}
+
+	.footer-inner {
+		display: grid;
+		gap: var(--space-l);
+	}
+
+	.footer-name {
+		font-family: var(--font-serif);
+		font-size: var(--step-1);
+		font-weight: 600;
+	}
+
+	.footer-id a,
+	.footer-legal a {
+		display: inline-flex;
+		align-items: center;
+		min-height: 2.75rem;
+	}
+
+	.footer-legal {
+		display: grid;
+		gap: 0;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.footer-legal li.muted {
+		padding-top: var(--space-2xs);
+	}
+
+	.footer-end {
+		display: grid;
+		gap: var(--space-2xs);
+		justify-items: start;
+	}
+
+	.footer-end :global(.lang-switch) {
+		margin-left: -0.75rem;
+	}
+
+	@media (min-width: 760px) {
+		.footer-inner {
+			grid-template-columns: 1.2fr 1fr auto;
+			align-items: start;
+		}
+
+		.footer-end {
+			justify-items: end;
+		}
+
+		.footer-end :global(.lang-switch) {
+			margin-left: 0;
+			margin-right: -0.75rem;
+		}
+	}
+</style>

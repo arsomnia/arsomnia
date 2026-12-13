@@ -1,0 +1,68 @@
+---
+// FR · EN · ES as plain links to the same page in the other language. No JS, no dropdown.
+import { languages, locales, switchLocalePath, useTranslations, type Lang } from '../../i18n/utils';
+
+type Props = { lang: Lang; class?: string };
+const { lang, class: className } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<ul class:list={['lang-switch', className]} role="list" aria-label={t('a11y.lang')}>
+	{
+		locales.map((code) => (
+			<li>
+				<a
+					href={switchLocalePath(Astro.url, code)}
+					hreflang={code}
+					lang={code}
+					aria-current={code === lang ? 'true' : undefined}
+				>
+					{code.toUpperCase()}
+					<span class="visually-hidden"> ({languages[code]})</span>
+				</a>
+			</li>
+		))
+	}
+</ul>
+
+<style>
+	.lang-switch {
+		display: flex;
+		align-items: center;
+		gap: 0.1rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		font-size: var(--step--1);
+		font-weight: 550;
+		letter-spacing: 0.06em;
+	}
+
+	.lang-switch li + li::before {
+		content: '·';
+		color: var(--ink-soft);
+		margin-inline: 0.05rem;
+	}
+
+	.lang-switch a {
+		display: inline-flex;
+		align-items: center;
+		min-width: 2.75rem;
+		min-height: 2.75rem;
+		justify-content: center;
+		color: var(--ink-soft);
+		text-decoration: none;
+	}
+
+	.lang-switch a:hover {
+		color: var(--ink);
+	}
+
+	.lang-switch a[aria-current] {
+		color: var(--ink);
+		text-decoration: underline;
+		text-decoration-color: var(--gold);
+		text-decoration-thickness: 2px;
+		text-underline-offset: 0.35em;
+	}
+</style>
