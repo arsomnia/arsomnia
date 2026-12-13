@@ -11,6 +11,7 @@ import HowItWorks from './sections/HowItWorks.astro';
 import Testimonials from './sections/Testimonials.astro';
 import AboutPreview from './sections/AboutPreview.astro';
 import Faq from './sections/Faq.astro';
+import Contact from './sections/Contact.astro';
 import { useTranslations, type Lang } from '../../i18n/utils';
 
 type Props = { lang: Lang };
@@ -29,4 +30,5 @@ const t = useTranslations(lang);
 	<Testimonials lang={lang} />
 	<AboutPreview lang={lang} />
 	<Faq lang={lang} />
+	<Contact lang={lang} />
 </Layout>

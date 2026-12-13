@@ -1,0 +1,151 @@
+---
+// 11. Contact. A plain Formspree POST: works without JS.
+// Phase 4 adds ?type= / ?offer= preselect and an in-page confirmation.
+import Section from '../../ui/Section.astro';
+import Button from '../../ui/Button.astro';
+import { site } from '../../../config';
+import { useTranslations, type Lang } from '../../../i18n/utils';
+
+type Props = { lang: Lang };
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+// Option values stay in English and stable: ?type=artist must keep working in every language.
+const types = ['restaurant', 'event', 'outdoor', 'artist', 'other'];
+const budgets = ['under', 'low', 'mid', 'over', 'unsure'];
+---
+
+<Section id="contact" title={t('home.contact.title')} intro={t('home.contact.intro')} width="narrow" tone="paper-2">
+	<form class="form" action={site.formEndpoint} method="POST">
+		<input type="hidden" name="_subject" value={`arsomnia: new project (${lang.toUpperCase()})`} />
+		<input type="hidden" name="language" value={lang} />
+		<!-- Honeypot: humans never see or fill this. -->
+		<div class="form__trap" aria-hidden="true">
+			<label for="contact-gotcha">Leave empty</label>
+			<input type="text" id="contact-gotcha" name="_gotcha" tabindex="-1" autocomplete="off" />
+		</div>
+
+		<div class="field">
+			<label for="contact-name">{t('home.contact.name')}</label>
+			<input id="contact-name" name="name" type="text" autocomplete="name" required />
+		</div>
+		<div class="field">
+			<label for="contact-email">{t('home.contact.email')}</label>
+			<input id="contact-email" name="email" type="email" autocomplete="email" required />
+		</div>
+		<div class="field">
+			<label for="contact-type">{t('home.contact.type')}</label>
+			<select id="contact-type" name="type">
+				<option value="">{t('home.contact.choose')}</option>
+				{types.map((value) => <option value={value}>{t(`home.contact.t_${value}`)}</option>)}
+			</select>
+		</div>
+		<div class="field">
+			<label for="contact-budget">{t('home.contact.budget')}</label>
+			<select id="contact-budget" name="budget">
+				<option value="">{t('home.contact.choose')}</option>
+				{budgets.map((value) => <option value={value}>{t(`home.contact.b_${value}`)}</option>)}
+			</select>
+		</div>
+		<div class="field field--wide">
+			<label for="contact-when">
+				{t('home.contact.when')} <span class="muted">({t('home.contact.optional')})</span>
+			</label>
+			<input id="contact-when" name="when" type="text" placeholder={t('home.contact.when_ph')} />
+		</div>
+		<div class="field field--wide">
+			<label for="contact-message">{t('home.contact.message')}</label>
+			<textarea id="contact-message" name="message" rows="6" placeholder={t('home.contact.message_ph')} required
+			></textarea>
+		</div>
+
+		<div class="form__actions field--wide">
+			<Button type="submit" arrow>{t('home.contact.submit')}</Button>
+			<Button href={site.bookingUrl} variant="link">{t('home.contact.call')}</Button>
+		</div>
+	</form>
+</Section>
+
+<style>
+	.form {
+		display: grid;
+		gap: var(--space-m);
+	}
+
+	@media (min-width: 640px) {
+		.form {
+			grid-template-columns: 1fr 1fr;
+		}
+
+		.field--wide {
+			grid-column: 1 / -1;
+		}
+	}
+
+	.field {
+		display: grid;
+		gap: 0.4rem;
+	}
+
+	label {
+		font-weight: 550;
+		font-size: var(--step--1);
+	}
+
+	input,
+	select,
+	textarea {
+		width: 100%;
+		min-height: 3rem;
+		padding: 0.7rem 0.85rem;
+		border: 1px solid var(--ink-soft);
+		border-radius: 0;
+		background: var(--paper);
+		color: var(--ink);
+		/* ≥ 16px so iOS does not zoom in on focus */
+		font-size: max(1rem, var(--step-0));
+		line-height: 1.4;
+	}
+
+	textarea {
+		resize: vertical;
+	}
+
+	select {
+		appearance: none;
+		padding-right: 2.5rem;
+		background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23161513' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
+		background-repeat: no-repeat;
+		background-position: right 0.9rem center;
+		cursor: pointer;
+	}
+
+	input::placeholder,
+	textarea::placeholder {
+		color: #6b655b; /* 5.1:1 on paper */
+	}
+
+	input:focus-visible,
+	select:focus-visible,
+	textarea:focus-visible {
+		outline: 2px solid var(--ink);
+		outline-offset: 1px;
+		border-color: var(--ink);
+	}
+
+	.form__actions {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--space-s) var(--space-l);
+		margin-top: var(--space-2xs);
+	}
+
+	.form__trap {
+		position: absolute;
+		left: -9999px;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+	}
+</style>
