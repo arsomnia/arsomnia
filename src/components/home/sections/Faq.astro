@@ -1,0 +1,83 @@
+---
+// 10. FAQ: plain <details>, works without JS. Questions and answers live in src/content/faq.json.
+import Section from '../../ui/Section.astro';
+import { getFaq } from '../../../lib/content';
+import { useTranslations, type Lang } from '../../../i18n/utils';
+
+type Props = { lang: Lang };
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const items = await getFaq(lang);
+---
+
+<Section id="faq" title={t('home.faq.title')} width="narrow">
+	<div class="faq">
+		{
+			items.map((item) => (
+				<details class="faq__item" id={`faq-${item.id}`}>
+					<summary>{item.q}</summary>
+					<p>{item.a}</p>
+				</details>
+			))
+		}
+	</div>
+</Section>
+
+<style>
+	.faq {
+		border-top: 1px solid var(--line-strong);
+	}
+
+	.faq__item {
+		border-bottom: 1px solid var(--line-strong);
+	}
+
+	summary {
+		position: relative;
+		display: block;
+		padding: var(--space-s) 2.5rem var(--space-s) 0;
+		font-family: var(--font-serif);
+		font-size: var(--step-1);
+		line-height: 1.3;
+		cursor: pointer;
+		list-style: none;
+	}
+
+	summary::-webkit-details-marker {
+		display: none;
+	}
+
+	/* Plus that turns into a minus. */
+	summary::before,
+	summary::after {
+		content: '';
+		position: absolute;
+		right: 0.5rem;
+		top: 50%;
+		width: 0.9rem;
+		height: 1.5px;
+		background: var(--ink);
+		transition: transform var(--dur) var(--ease);
+	}
+
+	summary::after {
+		transform: rotate(90deg);
+	}
+
+	.faq__item[open] summary::after {
+		transform: rotate(0deg);
+	}
+
+	summary:hover {
+		text-decoration: underline;
+		text-decoration-color: var(--gold);
+		text-decoration-thickness: 2px;
+		text-underline-offset: 0.25em;
+	}
+
+	.faq__item p {
+		padding-bottom: var(--space-m);
+		max-width: var(--measure);
+		color: var(--ink-soft);
+	}
+</style>

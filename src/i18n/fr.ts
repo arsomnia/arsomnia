@@ -141,5 +141,16 @@ export const fr = {
     testimonials: {
       title: 'Ce qu’en disent mes clients', // DRAFT
     },
+    about: {
+      title: 'Bonjour, je suis Orlando.',
+      // DRAFT first sentence: the brief says "I build websites"; widened to the new positioning.
+      text: 'J’écris, je prends des photos, et je crée des sites, des outils et des jeux. arsomnia vient de ars, l’art, et d’insomnia : les idées qui empêchent de dormir. Vous expliquez votre projet une seule fois, à une seule personne, en français, en anglais ou en espagnol.',
+      more: 'En savoir plus sur moi',
+      toggle: 'Voir la photo',
+      photo_alt: 'Orlando, photo portrait',
+    },
+    faq: {
+      title: 'Questions fréquentes',
+    },
   },
 } satisfies Dict;
