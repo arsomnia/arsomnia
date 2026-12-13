@@ -87,6 +87,11 @@ export const es = {
     privacy: 'Privacidad',
     siret: 'SIRET',
   },
+  project: {
+    client: 'Cliente',
+    studio: 'Proyecto del estudio',
+    visit: 'Visitar la web',
+  },
   home: {
     meta: {
       title: 'Del cuaderno a la pantalla',

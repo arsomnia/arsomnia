@@ -87,6 +87,11 @@ export const en = {
     privacy: 'Privacy',
     siret: 'SIRET',
   },
+  project: {
+    client: 'Client',
+    studio: 'Studio project',
+    visit: 'Visit the site',
+  },
   home: {
     meta: {
       title: 'From notebook to screen',

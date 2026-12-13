@@ -1,0 +1,35 @@
+---
+/**
+ * Placeholder for content Orlando still has to provide (logos, testimonials, screenshots).
+ * Visible in dev only. In production builds it renders nothing, so nothing invented ever ships.
+ */
+type Props = { label: string; class?: string };
+const { label, class: className } = Astro.props;
+const show = !import.meta.env.PROD;
+---
+
+{
+	show && (
+		<div class:list={['todo', className]} role="note">
+			<strong>TODO</strong> {label}
+			<slot />
+		</div>
+	)
+}
+
+<style>
+	.todo {
+		padding: var(--space-xs) var(--space-s);
+		border: 1.5px dashed #b4511f;
+		background: rgb(180 81 31 / 0.06);
+		color: #7a3412;
+		font-family: ui-monospace, monospace;
+		font-size: 0.8rem;
+		line-height: 1.45;
+	}
+
+	.todo strong {
+		margin-right: 0.35em;
+		letter-spacing: 0.06em;
+	}
+</style>

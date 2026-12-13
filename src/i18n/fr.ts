@@ -87,6 +87,11 @@ export const fr = {
     privacy: 'Confidentialité',
     siret: 'SIRET',
   },
+  project: {
+    client: 'Client',
+    studio: 'Projet studio',
+    visit: 'Voir le site',
+  },
   home: {
     meta: {
       title: 'Du carnet à l’écran',
