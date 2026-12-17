@@ -25,6 +25,17 @@ const JOBS = {
 		above: [[150, 742], [400, 762], [650, 776], [775, 780], [1025, 790], [1275, 796], [1525, 805], [1900, 806]],
 		threshold: 0.74,
 	},
+	portrait: {
+		// Orlando's self-portrait for the About section (PortraitSketch). The irises are erased:
+		// the site draws them as circles that follow the pointer.
+		src: 'assets-incoming/me/orlando-drawing.jpg',
+		out: 'src/data/portrait.json',
+		crop: [340, 1080, 1540, 1840],
+		// x, y, radius (photo pixels): the two irises, then specks on the edge of a shadow.
+		erase: [[955, 1785, 32], [1282, 1792, 33], [1560, 2185, 70]],
+		marks: { leftIris: [955, 1785, 24], rightIris: [1282, 1792, 25] }, // iris centre and drawn radius
+		threshold: 0.84, // a fine, light pen: a looser threshold keeps the lines whole
+	},
 	house: {
 		src: 'assets-incoming/cadavre/house.jpg',
 		out: 'src/data/cadavre-3.json',
@@ -156,6 +167,15 @@ async function inkMask(job) {
 		}
 		// (a small blob right by the side of the crop is a crumb of torn paper)
 		if (touches || members.length < 7 || (nearSide && members.length < 80)) for (const i of members) ink[i] = 0;
+	}
+	// Circles to leave out of the trace (photo pixels).
+	for (const [ex, ey, r] of job.erase ?? []) {
+		const [x0, y0] = [ex - cx, ey - cy];
+		for (let y = Math.max(0, y0 - r); y <= Math.min(h - 1, y0 + r); y++) {
+			for (let x = Math.max(0, x0 - r); x <= Math.min(w - 1, x0 + r); x++) {
+				if ((x - x0) ** 2 + (y - y0) ** 2 <= r * r) ink[y * w + x] = 0;
+			}
+		}
 	}
 	return { ink, before, w, h };
 }
@@ -479,6 +499,13 @@ async function trace(name, preview) {
 	paths.sort((p, q) => p[2] - q[2] || p[1] - q[1]);
 
 	const art = { w: W, h: HEIGHT, paths };
+	// Points the site animates itself (e.g. the portrait's irises), in drawing units: [x, y, radius].
+	if (job.marks) {
+		const [cx, cy] = job.crop;
+		art.marks = Object.fromEntries(
+			Object.entries(job.marks).map(([key, [x, y, r]]) => [key, [ux(x - cx), uy(y - cy), Math.round(r * k * 10) / 10]]),
+		);
+	}
 	const json = JSON.stringify(art);
 	await writeFile(job.out, json + '\n');
 	const points = paths.reduce((s, p) => s + (p.length - 1) / 2, 0);

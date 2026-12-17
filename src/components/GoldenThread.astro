@@ -727,7 +727,8 @@
 			backWasBusy = busy;
 			dirty = false;
 
-			lookAt(m < 1 && (m > 0 || frontShown) ? where : null, dt);
+			// Los ojos del retrato siguen el ratón; sin ratón (pantallas táctiles), la bola dorada.
+			lookAt(mouse.on ? mouse : m < 1 && (m > 0 || frontShown) ? where : null, dt);
 			requestAnimationFrame(frame);
 		}
 
