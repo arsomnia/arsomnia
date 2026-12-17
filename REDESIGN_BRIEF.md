@@ -347,10 +347,25 @@ des modifications à la demande, à prix fixe. Pas d'abonnement. » Translate th
 - The "custom" line stays, its link goes to `#offers`.
 
 ### 11.8 Projects (facts must be exactly true: rule §9)
-- **Yes I Kahn:** client **since 2024** (confirmed by Orlando 2026-12-17). Change `year: 2023` → `year: 2024` in the
-  three locale files and the sentence to "Since 2024, I publish their articles and event news, and keep the site running."
-  FR « Depuis 2024, je publie leurs articles et leurs actualités d'événements, et je fais vivre le site. »
-  ES « Desde 2024 publico sus artículos y noticias de eventos, y mantengo la web viva. »
+- ~~**Yes I Kahn:** client since 2024 … card sentence "Since 2024, I publish…"~~ _(superseded the same day, see below)_
+- **Yes I Kahn: NO project card, NO screenshots** (Florence's answer, 2026-12-17: she did not allow screenshots of her site,
+  because Orlando didn't create it; another agency did). Set the three `yes-i-kahn.md` files to `draft: true`, stop using
+  `src/assets/projects/yes-i-kahn/*` (ask Orlando before deleting the files). Yes I Kahn appears **only in the Proof strip**:
+  - grey logo (`assets-incoming/yes-i-kahn/logo.png`) linking to https://www.yes-i-kahn.com/ (allowed: yes)
+  - her photo (allowed: yes; Orlando adds it as `assets-incoming/yes-i-kahn/florence.jpg`, TODO until it's there)
+  - the testimonial, **word for word, approved by Florence on 2026-12-17** (do not edit, shorten or "fix" it):
+    > Je recommande fortement Orlando pour les créations, mises à jour et embellissements de vos sites internet : il comprend exactement ce qui est demandé, il est réactif, précis et a un vrai œil esthétique.
+    > — Florence Kahn, fondatrice de Yes I Kahn
+  - FR shows the original. EN and ES show the French original, then a translation below in smaller type, labelled
+    "Translated from French" / « Traducido del francés »:
+    EN "I strongly recommend Orlando for creating, updating and improving your websites: he understands exactly what is asked, he's responsive, precise, and has a real eye for aesthetics."
+    ES « Recomiendo encarecidamente a Orlando para crear, actualizar y embellecer vuestras webs: entiende exactamente lo que se le pide, es reactivo, preciso y tiene un verdadero ojo estético. »
+  - Never describe Orlando as the creator of the Yes I Kahn site. If a line under the logo is needed:
+    FR « Publication et mises à jour du site depuis 2024. » EN "Publishing and site updates since 2024." ES « Publicación y actualizaciones de la web desde 2024. »
+  - Proof strip title « Ils m'ont fait confiance » stays. The separate Testimonials section (§5.8) stays hidden until there
+    is a second approved quote (Tikibike), so the same quote isn't shown twice.
+  - Projects at launch are therefore studio projects only (Vagari, Buscando a Hopper if its screenshot is fixed), plus
+    Tikibike when its redesign is live. The layout must look complete with 2 cards.
 - **Tikibike:** the first site dates from **2020** (confirmed by Orlando 2026-12-17). Stays `draft: true` until the redesign
   is live. When publishing, set `year` to the redesign's launch year and make the sentence literally true:
   "I built their first site in 2020 and redesigned it in <launch year>." FR « J'ai créé leur premier site en 2020 et je
@@ -358,8 +373,7 @@ des modifications à la demande, à prix fixe. Pas d'abonnement. » Translate th
 - **Buscando a Hopper:** the card shows a placeholder drawing in production. Either add a screenshot with **no Hopper
   paintings** in view, or set it to `draft: true` for launch. Hopper died in 1967, so his paintings remain under
   copyright in the EU until the end of 2037; crediting him doesn't make reproducing them legal (not legal advice).
-- **Testimonials / proof:** when Florence Kahn approves her text, show it in the Proof strip and on the Yes I Kahn card,
-  word for word as approved. Nothing before that.
+- ~~**Testimonials / proof:** when Florence Kahn approves her text, show it in the Proof strip and on the Yes I Kahn card.~~ _(superseded 2026-12-17: approved, Proof strip only, see the Yes I Kahn item above)_
 
 ### 11.9 Small fixes
 - Email: when Orlando has set up `hello@arsomnia.dev` (or similar), change `src/config.ts`. TODO for Orlando, not for code.

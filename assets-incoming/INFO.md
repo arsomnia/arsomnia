@@ -26,11 +26,14 @@ Fill in what you have. Leave a line empty if you don't have it yet: Claude Code 
 
 ## Yes I Kahn (client)
 - Client name and role (for the quote): Florence Kahn
-- Since when: 2023
+- Since when: 2024
 - Live link: https://www.yes-i-kahn.com/
 - One sentence on what I do: Publish articles of events.
-- Logo permission: waiting
-- Testimonial (paste exactly as written): [waiting]
+- Logo permission: yes, with a link to her site (2026-12-17)
+- Photo permission: yes (photo sent by email, 2026-12-17: save it here as florence.jpg)
+- Screenshots of her site: NO (she didn't want them: another agency created the site)
+- Name and title: "Florence Kahn, fondatrice de Yes I Kahn" (approved)
+- Testimonial (paste exactly as written): Je recommande fortement Orlando pour les créations, mises à jour et embellissements de vos sites internet : il comprend exactement ce qui est demandé, il est réactif, précis et a un vrai œil esthétique.
 
 ## Vagari (studio project)
 - Year: 2025
