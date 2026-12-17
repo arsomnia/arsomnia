@@ -1,6 +1,6 @@
 ---
 // Orlando's self-portrait, traced from his ink drawing (scripts/trace-drawing.mjs portrait → src/data/portrait.json).
-// The irises are left out of the trace and drawn here, so GoldenThread can move them to follow the pointer.
+// The irises are left out of the trace and drawn here, so they can follow the mouse (script below).
 // Drawn by default (no JS, reduced motion); with JS it is drawn stroke by stroke when it scrolls into view.
 import art from '../data/portrait.json';
 
@@ -10,7 +10,7 @@ interface Props {
 }
 const { label } = Astro.props;
 
-// GoldenThread expects a 200 × 250 viewBox: scale the drawing to its height and centre it.
+// A 200 × 250 viewBox (the gaze script relies on it): scale the drawing to its height and centre it.
 const VB_W = 200;
 const VB_H = 250;
 const k = VB_H / art.h;
@@ -52,7 +52,7 @@ const openings = [
 	{ cx: 400, cy: 489, rx: 52, ry: 22 },
 	{ cx: 617, cy: 491, rx: 47, ry: 21 },
 ].map((e) => ({ cx: X(e.cx), cy: Y(e.cy), rx: +(e.rx * k).toFixed(2), ry: +(e.ry * k).toFixed(2) }));
-// How far the pupils travel (viewBox units, x then y), read by GoldenThread.
+// How far the pupils travel (viewBox units, x then y), read by the gaze script.
 const reach = '4.2 1.1';
 ---
 
@@ -98,6 +98,65 @@ const reach = '4.2 1.1';
 			}
 		}, { threshold: 0.35 });
 		io.observe(sketch);
+	}
+
+	// The eyes follow the mouse (not touch: there is no pointer to follow). Off under reduced motion.
+	if (sketch instanceof SVGSVGElement && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+		const [reachX, reachY] = (sketch.dataset.reach ?? '4 1').split(' ').map(Number);
+		const pupils = Array.from(sketch.querySelectorAll<SVGCircleElement>('.portrait-pupil')).map((el) => ({
+			el,
+			cx: Number(el.getAttribute('cx')),
+			cy: Number(el.getAttribute('cy')),
+			x: 0,
+			y: 0,
+			tx: 0,
+			ty: 0,
+		}));
+		let raf = 0;
+		let last = 0;
+		// Eases each pupil towards its target, and stops once they have all arrived.
+		const step = (now: number) => {
+			const dt = Math.min(0.05, (now - (last || now)) / 1000);
+			last = now;
+			const ease = 1 - Math.exp(-dt * 10);
+			let moving = false;
+			for (const p of pupils) {
+				p.x += (p.tx - p.x) * ease;
+				p.y += (p.ty - p.y) * ease;
+				if (Math.abs(p.tx - p.x) > 0.01 || Math.abs(p.ty - p.y) > 0.01) moving = true;
+				p.el.setAttribute('transform', `translate(${p.x.toFixed(2)} ${p.y.toFixed(2)})`);
+			}
+			raf = moving ? requestAnimationFrame(step) : 0;
+			if (!moving) last = 0;
+		};
+		const start = () => {
+			if (!raf) raf = requestAnimationFrame(step);
+		};
+		const look = (x: number, y: number) => {
+			const r = sketch.getBoundingClientRect();
+			if (r.bottom < -200 || r.top > window.innerHeight + 200 || r.width < 2) return;
+			// viewBox 200 × 250 with "slice": the scale is the larger of the two
+			const k = Math.max(r.width / 200, r.height / 250);
+			const ox = r.left + (r.width - 200 * k) / 2;
+			const oy = r.top + (r.height - 250 * k) / 2;
+			for (const p of pupils) {
+				const dx = x - (ox + p.cx * k);
+				const dy = y - (oy + p.cy * k);
+				const d = Math.hypot(dx, dy) || 1;
+				const reach = Math.min(1, d / 90);
+				p.tx = (dx / d) * reachX * reach;
+				p.ty = (dy / d) * reachY * reach;
+			}
+			start();
+		};
+		window.addEventListener('pointermove', (e) => {
+			if (e.pointerType !== 'touch') look(e.clientX, e.clientY);
+		}, { passive: true });
+		// Mouse gone: look straight ahead again.
+		document.documentElement.addEventListener('pointerleave', () => {
+			for (const p of pupils) p.tx = p.ty = 0;
+			start();
+		});
 	}
 </script>
 

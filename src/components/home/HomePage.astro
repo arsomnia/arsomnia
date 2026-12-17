@@ -1,7 +1,6 @@
 ---
 // The home page, shared by /, /en/ and /es/. Section order follows REDESIGN_BRIEF.md §5.
 import Layout from '../../layouts/Layout.astro';
-import GoldenThread from '../GoldenThread.astro';
 import Hero from './Hero.astro';
 import Proof from './sections/Proof.astro';
 import Who from './sections/Who.astro';
@@ -53,7 +52,7 @@ const jsonLd = {
 
 <Layout lang={lang} title={t('home.meta.title')} description={t('home.meta.description')}>
 	<script slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
-	<GoldenThread />
+	{/* GoldenThread (golden ball, paint splash, pollen) is switched off for now (Orlando, 2026-12-17). */}
 	<Hero lang={lang} />
 	<Proof lang={lang} />
 	<Who lang={lang} />
