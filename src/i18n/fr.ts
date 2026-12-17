@@ -3,8 +3,7 @@ import type { Dict } from './en';
 export const fr = {
   nav: {
     about: 'À propos',
-    services: 'Offres',
-    artists: 'Artistes',
+    offers: 'Offres',
     book: 'Parlons-en',
     work: 'Projets',
     menu: 'Menu',

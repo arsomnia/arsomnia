@@ -3,20 +3,20 @@ import { Image } from 'astro:assets';
 import logo from '../../assets/arsomnia-logo.png';
 import Button from '../ui/Button.astro';
 import LangSwitch from './LangSwitch.astro';
-import { localizePath, stripLocale, useTranslations, type Lang } from '../../i18n/utils';
+import { localizePath, useTranslations, type Lang } from '../../i18n/utils';
 
 type Props = { lang: Lang };
 const { lang } = Astro.props;
 const t = useTranslations(lang);
 
+// One page at launch: the nav points to sections of the home (brief §11.1).
+// Written with the home path so the links also work from the legal page.
+const home = localizePath('/', lang);
 const items = [
-	{ path: '/work', label: t('nav.work') },
-	{ path: '/services', label: t('nav.services') },
-	{ path: '/artists', label: t('nav.artists') },
-	{ path: '/about', label: t('nav.about') },
+	{ href: `${home}#work`, label: t('nav.work') },
+	{ href: `${home}#offers`, label: t('nav.offers') },
+	{ href: `${home}#about`, label: t('nav.about') },
 ];
-const here = stripLocale(Astro.url.pathname).replace(/\/$/, '') || '/';
-const isCurrent = (path: string) => here === path || here.startsWith(`${path}/`);
 ---
 
 <header class="site-header">
@@ -31,9 +31,7 @@ const isCurrent = (path: string) => here === path || here.startsWith(`${path}/`)
 				{
 					items.map((item) => (
 						<li>
-							<a href={localizePath(item.path, lang)} aria-current={isCurrent(item.path) ? 'page' : undefined}>
-								{item.label}
-							</a>
+							<a href={item.href}>{item.label}</a>
 						</li>
 					))
 				}
@@ -42,7 +40,7 @@ const isCurrent = (path: string) => here === path || here.startsWith(`${path}/`)
 
 		<LangSwitch lang={lang} class="lang-desktop" />
 
-		<Button href={`${localizePath('/', lang)}#contact`} size="sm" class="header-book">{t('nav.book')}</Button>
+		<Button href={`${home}#contact`} size="sm" class="header-book">{t('nav.book')}</Button>
 
 		<button class="menu-btn" type="button" popovertarget="site-menu" aria-label={t('nav.menu')}>
 			<svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
@@ -66,9 +64,7 @@ const isCurrent = (path: string) => here === path || here.startsWith(`${path}/`)
 				{
 					items.map((item) => (
 						<li>
-							<a href={localizePath(item.path, lang)} aria-current={isCurrent(item.path) ? 'page' : undefined}>
-								{item.label}
-							</a>
+							<a href={item.href}>{item.label}</a>
 						</li>
 					))
 				}
@@ -77,6 +73,14 @@ const isCurrent = (path: string) => here === path || here.startsWith(`${path}/`)
 		<LangSwitch lang={lang} class="menu-lang" />
 	</div>
 </header>
+
+<script>
+	// A tap on an anchor in the mobile menu scrolls the page, but the popover would stay open on top of it.
+	const menu = document.getElementById('site-menu');
+	menu?.addEventListener('click', (event) => {
+		if ((event.target as Element).closest('a[href*="#"]')) menu.hidePopover();
+	});
+</script>
 
 <style>
 	.site-header {
@@ -207,14 +211,6 @@ const isCurrent = (path: string) => here === path || here.startsWith(`${path}/`)
 		margin-left: -0.75rem;
 	}
 
-	.menu-list a[aria-current='page'],
-	.nav-desktop a[aria-current='page'] {
-		text-decoration: underline;
-		text-decoration-color: var(--gold);
-		text-decoration-thickness: 2px;
-		text-underline-offset: 0.3em;
-	}
-
 	/* --- Desktop --- */
 	@media (min-width: 900px) {
 		.header-inner {
@@ -248,8 +244,7 @@ const isCurrent = (path: string) => here === path || here.startsWith(`${path}/`)
 			font-weight: 500;
 		}
 
-		.nav-desktop a:hover,
-		.nav-desktop a[aria-current='page'] {
+		.nav-desktop a:hover {
 			color: var(--ink);
 		}
 

@@ -2,8 +2,7 @@
 export const en = {
   nav: {
     about: 'About',
-    services: 'Services',
-    artists: 'Artists',
+    offers: 'Offers',
     book: "Let's talk",
     work: 'Projects',
     menu: 'Menu',
