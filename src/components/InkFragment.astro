@@ -11,8 +11,9 @@ type Props = {
 };
 
 const { name, class: className, weight = 1 } = Astro.props;
-const [x0, y0, x1, y1] = fragments[name];
-const strokes = inkStrokes(fragments[name]);
+const { from, box } = fragments[name];
+const [x0, y0, x1, y1] = box;
+const strokes = inkStrokes(box, from);
 ---
 
 <svg

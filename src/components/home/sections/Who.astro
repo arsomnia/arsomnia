@@ -1,7 +1,7 @@
 ---
 // 4. Who I work with. Each card has a drawing slot: crops of the CadavreExquis for now,
 // Orlando's own creatures later (fork-headed, wheels, stage, brush).
-// Restaurants use the calm sleeper, not the toothy head (brief §11.7).
+// Restaurants use the house from the third drawing, not the toothy head (brief §11.7).
 // Every link stays on the home page: there are no other pages at launch (brief §11.1).
 import Section from '../../ui/Section.astro';
 import Card from '../../ui/Card.astro';
@@ -16,7 +16,7 @@ const t = useTranslations(lang);
 const home = localizePath('/', lang);
 
 const audiences: { key: string; art: FragmentName; href?: string }[] = [
-	{ key: 'restaurants', art: 'sleeper' },
+	{ key: 'restaurants', art: 'house' },
 	{ key: 'events', art: 'dancer' },
 	{ key: 'outdoor', art: 'branches' },
 	{ key: 'artists', art: 'face', href: `${home}?type=artist#contact` },

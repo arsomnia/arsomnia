@@ -1,20 +1,26 @@
-// Build-time SVG paths from the CadavreExquis drawing data (src/data/cadavre.json).
-// Used by CadavreExquis (the whole drawing) and InkFragment (a cropped part).
+// Build-time SVG paths from the CadavreExquis drawing data (src/data/cadavre*.json).
+// Used by CadavreExquis (the whole first drawing) and InkFragment (a cropped part of any drawing).
+// Server-side only: the JSON never reaches the browser through this file.
 import art from '../data/cadavre.json';
+import third from '../data/cadavre-3.json';
 
 export type Box = readonly [x0: number, y0: number, x1: number, y1: number];
 export type Stroke = { width: number; d: string };
 
 export const drawing = { w: art.w, h: art.h } as const;
 
-/** Named parts of the drawing, in drawing units (1592 × 1231). */
+const sources = { first: art.paths as number[][], third: third.paths as number[][] };
+export type Source = keyof typeof sources;
+
+/** Named parts of the drawings, in drawing units (first: 1592 × 1231, third: 686 × 1231). */
 export const fragments = {
-	teeth: [440, 0, 830, 240], // the toothy head at the top
-	dancer: [200, 540, 525, 845], // the skirt with the eye
-	branches: [760, 280, 1150, 470], // the branching arms, right side
-	face: [560, 270, 770, 470], // the woman's face
-	sleeper: [600, 790, 1060, 1200], // the lying head with its hair
-} as const satisfies Record<string, Box>;
+	teeth: { from: 'first', box: [440, 0, 830, 240] }, // the toothy head at the top
+	dancer: { from: 'first', box: [200, 540, 525, 845] }, // the skirt with the eye
+	branches: { from: 'first', box: [760, 280, 1150, 470] }, // the branching arms, right side
+	face: { from: 'first', box: [560, 270, 770, 470] }, // the woman's face
+	sleeper: { from: 'first', box: [600, 790, 1060, 1200] }, // the lying head with its hair
+	house: { from: 'third', box: [195, 775, 475, 1030] }, // the stone house with a face in the door, "home"
+} as const satisfies Record<string, { from: Source; box: Box }>;
 
 export type FragmentName = keyof typeof fragments;
 
@@ -22,11 +28,11 @@ const pair = (a: number, b: number) => `${a}${b < 0 ? '' : ' '}${b}`;
 
 /**
  * Paths grouped by stroke width (w × 0.82, the canvas width), as compact relative SVG path data.
- * With `box`, only paths whose bounding box touches it are kept.
+ * With `box`, only paths whose bounding box touches it are kept. `from` picks the drawing (default: the first).
  */
-export function inkStrokes(box?: Box): Stroke[] {
+export function inkStrokes(box?: Box, from: Source = 'first'): Stroke[] {
 	const groups = new Map<number, string[]>();
-	for (const raw of art.paths as number[][]) {
+	for (const raw of sources[from]) {
 		const n = (raw.length - 1) / 2;
 		if (box) {
 			let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
