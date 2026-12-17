@@ -1,5 +1,5 @@
 // Approved testimonials and client logos (brief §9, §11.8). Only what clients approved, word for word.
-// `quote` is the approved original: never edit it. Translations are shown under it, marked as translations.
+// `quote` is the approved original: never edit it. On other languages the translation replaces it, marked as such.
 import type { ImageMetadata } from 'astro';
 import type { Lang } from '../i18n/utils';
 import florencePhoto from '../assets/testimonials/florence-kahn.jpg';

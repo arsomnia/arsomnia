@@ -10,10 +10,6 @@ url: "https://tikibike.fr/"
 # Stays a draft until the redesign is live (brief §11.8). First site: 2020. When publishing,
 # set `year` to the launch year and use exactly: "Creé su primera web en 2020 y la rediseñé en <año>."
 draft: true
-testimonial:
-  quote: "TODO: testimonial from Tikibike (waiting)"
-  name: "Christophe Roulx"
-  placeholder: true
 images:
   before:
     - ../../../assets/projects/tikibike/before/desktop-home.png

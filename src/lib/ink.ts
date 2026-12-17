@@ -20,6 +20,7 @@ export const fragments = {
 	face: { from: 'first', box: [560, 270, 770, 470] }, // the woman's face
 	sleeper: { from: 'first', box: [600, 790, 1060, 1200] }, // the lying head with its hair
 	house: { from: 'third', box: [195, 775, 475, 1030] }, // the stone house with a face in the door, "home"
+	boots: { from: 'third', box: [5, 1020, 370, 1225] }, // two laced walking boots
 } as const satisfies Record<string, { from: Source; box: Box }>;
 
 export type FragmentName = keyof typeof fragments;

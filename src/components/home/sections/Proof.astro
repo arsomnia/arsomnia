@@ -1,10 +1,9 @@
 ---
 // 3. Proof strip: approved client logos (in grey) and approved testimonials, from src/data/testimonials.ts.
-// The quote is always shown in its original words; on other languages a marked translation follows it.
-// Still missing (dev-only TODOs): Tikibike's logo and testimonial.
+// In the quote's own language it is shown word for word; elsewhere a translation replaces it,
+// ending with "(Translated from French)" or similar.
 import { Image } from 'astro:assets';
 import Section from '../../ui/Section.astro';
-import Todo from '../../ui/Todo.astro';
 import { clientLogos, testimonials } from '../../../data/testimonials';
 import { useTranslations, type Lang } from '../../../i18n/utils';
 
@@ -23,21 +22,24 @@ const t = useTranslations(lang);
 					</li>
 				))}
 			</ul>
-			<Todo label="Tikibike logo and testimonial (waiting for Christophe Roulx)" />
 			{testimonials.map((item) => {
 				const translation = item.lang === lang ? undefined : item.translations[lang];
+				const text = translation ?? item.quote;
 				return (
 					<figure class="quote">
 						<Image src={item.photo} alt={item.name} width={96} height={96} densities={[1, 2]} class="quote__photo" />
 						<div>
-							<blockquote class="quote__text" lang={item.lang}>
-								<p>« {item.quote} »</p>
-							</blockquote>
-							{translation && (
-								<p class="quote__translation">
-									{translation}{' '}<span class="quote__note">({t('home.proof.translated')})</span>
+							<blockquote class="quote__text" lang={translation ? lang : item.lang}>
+								<p>
+									{lang === 'fr' ? `« ${text} »` : `“${text}”`}
+									{translation && (
+										<>
+											{' '}
+											<span class="quote__note">({t('home.proof.translated')})</span>
+										</>
+									)}
 								</p>
-							)}
+							</blockquote>
 							<figcaption class="quote__by">
 								{item.name}, {item.role[lang]}
 							</figcaption>
@@ -106,13 +108,11 @@ const t = useTranslations(lang);
 		color: var(--ink);
 	}
 
-	.quote__translation {
-		margin-top: var(--space-xs);
-		color: var(--ink-soft);
-	}
-
 	.quote__note {
+		font-family: var(--font-sans);
 		font-size: var(--step--1);
+		color: var(--ink-soft);
+		white-space: nowrap;
 	}
 
 	.quote__by {
