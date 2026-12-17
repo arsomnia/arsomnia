@@ -1,0 +1,80 @@
+---
+// Legal notice + privacy policy, shared by /mentions-legales, /en/mentions-legales and /es/mentions-legales.
+// Copy and values: src/i18n/legal.ts (values from src/config.ts). Section ids match the footer links.
+import Layout from '../../layouts/Layout.astro';
+import Section from '../ui/Section.astro';
+import { legal } from '../../i18n/legal';
+import type { Lang } from '../../i18n/utils';
+
+type Props = { lang: Lang };
+const { lang } = Astro.props;
+const copy = legal[lang];
+
+/** "[text](url)" → link parts. External links open in the same tab; mailto stays a mailto. */
+type Part = string | { text: string; href: string };
+const parse = (line: string): Part[] =>
+	line.split(/(\[[^\]]+\]\([^)]+\))/).map((chunk) => {
+		const m = chunk.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+		return m ? { text: m[1], href: m[2] } : chunk;
+	});
+---
+
+<Layout lang={lang} title={copy.meta.title} description={copy.meta.description}>
+	<div class="wrap legal-head">
+		<h1 class="legal-title">{copy.title}</h1>
+		<p class="muted">{copy.updated}</p>
+	</div>
+	{
+		copy.sections.map((section, i) => (
+			<Section id={section.id} title={section.title} width="narrow" tone={i % 2 ? 'paper-2' : 'paper'}>
+				<div class="legal">
+					{section.blocks.map((block) => (
+						<div class="legal__block">
+							<h3>{block.title}</h3>
+							{block.body.map((line) => (
+								<p>
+									{parse(line).map((part) =>
+										typeof part === 'string' ? part : <a href={part.href}>{part.text}</a>,
+									)}
+								</p>
+							))}
+						</div>
+					))}
+				</div>
+			</Section>
+		))
+	}
+</Layout>
+
+<style>
+	/* Same width as the narrow sections below. */
+	.legal-head {
+		max-width: calc(var(--wrap-narrow) + 2 * var(--gutter));
+		padding-top: var(--space-2xl);
+	}
+
+	.legal-title {
+		font-size: var(--step-3);
+		margin-bottom: var(--space-2xs);
+	}
+
+	.legal {
+		display: grid;
+		gap: var(--space-l);
+	}
+
+	.legal__block h3 {
+		font-size: var(--step-1);
+		margin-bottom: var(--space-2xs);
+	}
+
+	.legal__block p {
+		max-width: var(--measure);
+		color: var(--ink-soft);
+		overflow-wrap: anywhere;
+	}
+
+	.legal__block p + p {
+		margin-top: var(--space-2xs);
+	}
+</style>
