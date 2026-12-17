@@ -4,15 +4,15 @@
     "order": 1,
     "en": {
       "q": "How much does a website cost?",
-      "a": "From €1,500. Every project gets a fixed quote after a free call."
+      "a": "From €900. I recommend Complet, at €1,500, where I write the texts. Every project gets a fixed quote after a free call."
     },
     "fr": {
       "q": "Combien coûte un site ?",
-      "a": "À partir de 1 500 €. Chaque projet reçoit un devis fixe après un appel gratuit."
+      "a": "À partir de 900 €. Je recommande Complet, à 1 500 €, où j’écris les textes. Chaque projet reçoit un devis fixe après un appel gratuit."
     },
     "es": {
       "q": "¿Cuánto cuesta una web?",
-      "a": "Desde 1.500 €. Cada proyecto recibe un presupuesto cerrado tras una llamada gratuita."
+      "a": "Desde 900 €. Te recomiendo Complet, a 1.500 €, donde escribo yo los textos. Cada proyecto recibe un presupuesto cerrado tras una llamada gratuita."
     }
   },
   {
@@ -20,20 +20,36 @@
     "order": 2,
     "en": {
       "q": "How long does it take?",
-      "a": "2 to 4 weeks for most sites."
+      "a": "2 weeks for most sites, once we’ve done the interview."
     },
     "fr": {
       "q": "Combien de temps cela prend-il ?",
-      "a": "De 2 à 4 semaines pour la plupart des sites."
+      "a": "2 semaines pour la plupart des sites, une fois l’entretien fait."
     },
     "es": {
       "q": "¿Cuánto tarda?",
-      "a": "De 2 a 4 semanas para la mayoría de las webs."
+      "a": "2 semanas para la mayoría de las webs, una vez hecha la entrevista."
+    }
+  },
+  {
+    "id": "texts",
+    "order": 3,
+    "en": {
+      "q": "Do I have to write the texts?",
+      "a": "No. We talk for an hour, and I write them from your answers. You read them and correct what doesn’t sound like you."
+    },
+    "fr": {
+      "q": "Dois-je écrire les textes ?",
+      "a": "Non. On parle pendant une heure, et je les écris à partir de vos réponses. Vous les relisez et corrigez ce qui ne vous ressemble pas."
+    },
+    "es": {
+      "q": "¿Tengo que escribir los textos?",
+      "a": "No. Hablamos una hora y los escribo a partir de tus respuestas. Tú los lees y corriges lo que no suene a ti."
     }
   },
   {
     "id": "owner",
-    "order": 3,
+    "order": 4,
     "en": {
       "q": "Who owns the site?",
       "a": "You do: domain, content and code."
@@ -49,50 +65,50 @@
   },
   {
     "id": "update",
-    "order": 4,
+    "order": 5,
     "en": {
       "q": "Can I update it myself?",
-      "a": "Yes, or I do it for you on a care plan."
+      "a": "Yes. Or I do it for you, at a fixed price per change. No subscription."
     },
     "fr": {
       "q": "Puis-je le mettre à jour moi-même ?",
-      "a": "Oui, ou je m’en occupe pour vous avec une offre Care."
+      "a": "Oui. Ou je m’en occupe pour vous, à prix fixe par modification. Pas d’abonnement."
     },
     "es": {
       "q": "¿Puedo actualizarla yo mismo?",
-      "a": "Sí, o me ocupo yo con un plan Care."
+      "a": "Sí. O me ocupo yo, a precio fijo por cambio. Sin suscripción."
     }
   },
   {
     "id": "ai",
-    "order": 5,
+    "order": 6,
     "en": {
       "q": "Do you use AI?",
-      "a": "I use AI tools to build faster, which keeps prices fair. Design decisions, your images and your words stay human."
+      "a": "Yes, for the technical parts. That gives me more time for what matters: your words, your images and the details. The design choices stay human."
     },
     "fr": {
       "q": "Utilisez-vous l’IA ?",
-      "a": "J’utilise des outils d’IA pour construire plus vite, ce qui garde des prix justes. Les choix de design, vos images et vos mots restent humains."
+      "a": "Oui, pour la partie technique. Ça me laisse plus de temps pour ce qui compte : vos mots, vos images et les détails. Les choix de design restent humains."
     },
     "es": {
       "q": "¿Usas IA?",
-      "a": "Uso herramientas de IA para construir más rápido, y así los precios se mantienen justos. Las decisiones de diseño, tus imágenes y tus palabras siguen siendo humanas."
+      "a": "Sí, para la parte técnica. Así tengo más tiempo para lo que importa: tus palabras, tus imágenes y los detalles. Las decisiones de diseño siguen siendo humanas."
     }
   },
   {
     "id": "remote",
-    "order": 6,
+    "order": 7,
     "en": {
       "q": "Do you work outside Toulouse?",
-      "a": "Yes, remotely, in three languages."
+      "a": "Yes, remotely, in three languages. For photo shoots and interviews, I travel."
     },
     "fr": {
       "q": "Travaillez-vous en dehors de Toulouse ?",
-      "a": "Oui, à distance, en trois langues."
+      "a": "Oui, à distance, en trois langues. Pour les photos et les entretiens, je me déplace."
     },
     "es": {
       "q": "¿Trabajas fuera de Toulouse?",
-      "a": "Sí, en remoto y en tres idiomas."
+      "a": "Sí, en remoto y en tres idiomas. Para las fotos y las entrevistas, me desplazo."
     }
   }
 ]
