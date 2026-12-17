@@ -28,12 +28,12 @@ export const en = {
     meta: {
       title: 'From notebook to screen',
       description:
-        'Independent studio in Toulouse. Websites, tools, games and interactive experiences for venues, events and artists. In French, English and Spanish.',
+        'Independent studio in Toulouse. Websites for venues, events and artists: I write the words, take the photos and build the site. In French, English and Spanish.',
     },
     hero: {
       eyebrow: 'Independent studio · Toulouse',
       title: 'From notebook to *screen*.',
-      subtitle: 'Websites, tools, games and interactive experiences for venues, events and artists.',
+      subtitle: 'Websites that live up to what you do, for venues, events and artists. I write the words, take the photos and build the site. It takes two hours of your time.',
       cta_primary: "Let's talk",
       cta_secondary: 'See projects',
     },

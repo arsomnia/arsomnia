@@ -29,12 +29,12 @@ export const fr = {
     meta: {
       title: 'Du carnet à l’écran',
       description:
-        'Studio indépendant à Toulouse. Sites, outils, jeux et expériences interactives pour lieux, événements et artistes. En français, anglais et espagnol.',
+        'Studio indépendant à Toulouse. Des sites pour les lieux, les événements et les artistes : j’écris les textes, je prends les photos, je construis le site.',
     },
     hero: {
       eyebrow: 'Studio indépendant · Toulouse',
       title: 'Du carnet à *l’écran*.',
-      subtitle: 'Sites, outils, jeux et expériences interactives pour lieux, événements et artistes.',
+      subtitle: 'Des sites à la hauteur de ce que vous faites, pour les lieux, les événements et les artistes. J’écris les textes, je prends les photos, je construis le site. Vous y passez deux heures.',
       cta_primary: 'Parlons-en',
       cta_secondary: 'Voir les projets',
     },

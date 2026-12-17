@@ -29,12 +29,12 @@ export const es = {
     meta: {
       title: 'Del cuaderno a la pantalla',
       description:
-        'Estudio independiente en Toulouse. Webs, herramientas, juegos y experiencias interactivas para espacios, eventos y artistas. En francés, inglés y español.',
+        'Estudio independiente en Toulouse. Webs para espacios, eventos y artistas: escribo los textos, hago las fotos y construyo la web. En francés, inglés y español.',
     },
     hero: {
       eyebrow: 'Estudio independiente · Toulouse',
       title: 'Del cuaderno a la *pantalla*.',
-      subtitle: 'Webs, herramientas, juegos y experiencias interactivas para espacios, eventos y artistas.',
+      subtitle: 'Webs a la altura de lo que haces, para espacios, eventos y artistas. Escribo los textos, hago las fotos y construyo la web. Tú le dedicas dos horas.',
       cta_primary: 'Hablemos',
       cta_secondary: 'Ver proyectos',
     },
