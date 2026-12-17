@@ -12,7 +12,8 @@ const t = useTranslations(lang);
 
 // Option values stay in English and stable: ?type=artist must keep working in every language.
 const types = ['restaurant', 'event', 'outdoor', 'artist', 'other'];
-const budgets = ['under', 'low', 'mid', 'over', 'unsure'];
+// Budget values are readable in the Formspree email: "900-1500" means €900–1,500.
+const budgets = ['under-900', '900-1500', '1500-2500', 'over-2500', 'unsure'];
 ---
 
 <Section id="contact" title={t('home.contact.title')} intro={t('home.contact.intro')} width="narrow" tone="paper-2">
@@ -44,7 +45,7 @@ const budgets = ['under', 'low', 'mid', 'over', 'unsure'];
 			<label for="contact-budget">{t('home.contact.budget')}</label>
 			<select id="contact-budget" name="budget">
 				<option value="">{t('home.contact.choose')}</option>
-				{budgets.map((value) => <option value={value}>{t(`home.contact.b_${value}`)}</option>)}
+				{budgets.map((value) => <option value={value}>{t(`home.contact.b_${value.replaceAll('-', '_')}`)}</option>)}
 			</select>
 		</div>
 		<div class="field field--wide">
