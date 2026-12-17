@@ -349,15 +349,17 @@ des modifications à la demande, à prix fixe. Pas d'abonnement. » Translate th
 ### 11.8 Projects (facts must be exactly true: rule §9)
 - ~~**Yes I Kahn:** client since 2024 … card sentence "Since 2024, I publish…"~~ _(superseded the same day, see below)_
 - **Yes I Kahn: NO project card, NO screenshots** (Florence's answer, 2026-12-17: she did not allow screenshots of her site,
-  because Orlando didn't create it; another agency did). Set the three `yes-i-kahn.md` files to `draft: true`, stop using
-  `src/assets/projects/yes-i-kahn/*` (ask Orlando before deleting the files). Yes I Kahn appears **only in the Proof strip**:
-  - grey logo (`assets-incoming/yes-i-kahn/logo.png`) linking to https://www.yes-i-kahn.com/ (allowed: yes)
-  - her photo (allowed: yes; Orlando adds it as `assets-incoming/yes-i-kahn/florence.jpg`, TODO until it's there)
+  because Orlando didn't create it; another agency did). Done: the three `yes-i-kahn.md` files and
+  `src/assets/projects/yes-i-kahn/*` are deleted (Orlando agreed; git history keeps them). Yes I Kahn appears **only in the Proof strip**:
+  - logo in its **original colours** (Orlando's choice, no grey, no hover effect), linking to https://www.yes-i-kahn.com/
+    (allowed: yes). File: `src/assets/clients/yes-i-kahn.png`.
+  - her photo (allowed: yes): `src/assets/testimonials/florence-kahn.jpg`
   - the testimonial, **word for word, approved by Florence on 2026-12-17** (do not edit, shorten or "fix" it):
     > Je recommande fortement Orlando pour les créations, mises à jour et embellissements de vos sites internet : il comprend exactement ce qui est demandé, il est réactif, précis et a un vrai œil esthétique.
     > — Florence Kahn, fondatrice de Yes I Kahn
-  - FR shows the original. EN and ES show the French original, then a translation below in smaller type, labelled
-    "Translated from French" / « Traducido del francés »:
+  - FR shows the original. EN and ES show **only a translation** in place of the quote, ending with
+    "(Translated from French)" / « (Traducido del francés) » (Orlando's choice, 2026-12-17). Current translations live in
+    `src/data/testimonials.ts`; first drafts were:
     EN "I strongly recommend Orlando for creating, updating and improving your websites: he understands exactly what is asked, he's responsive, precise, and has a real eye for aesthetics."
     ES « Recomiendo encarecidamente a Orlando para crear, actualizar y embellecer vuestras webs: entiende exactamente lo que se le pide, es reactivo, preciso y tiene un verdadero ojo estético. »
   - Never describe Orlando as the creator of the Yes I Kahn site. If a line under the logo is needed:

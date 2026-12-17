@@ -16,9 +16,15 @@ const t = useTranslations(lang);
 	(clientLogos.length > 0 || testimonials.length > 0) && (
 		<Section id="proof" title={t('home.proof.title')} class="proof">
 			<ul class="proof__logos" role="list">
-				{clientLogos.map(({ name, logo }) => (
+				{clientLogos.map(({ name, logo, url }) => (
 					<li>
-						<Image src={logo} alt={name} height={44} densities={[1, 2]} class="proof__logo" />
+						{url ? (
+							<a href={url} target="_blank" rel="noopener" class="proof__link">
+								<Image src={logo} alt={name} height={44} densities={[1, 2]} class="proof__logo" />
+							</a>
+						) : (
+							<Image src={logo} alt={name} height={44} densities={[1, 2]} class="proof__logo" />
+						)}
 					</li>
 				))}
 			</ul>
@@ -60,6 +66,17 @@ const t = useTranslations(lang);
 		margin: 0 0 var(--space-xl);
 		padding: 0;
 		list-style: none;
+	}
+
+	.proof__link {
+		display: inline-flex;
+		min-height: 2.75rem;
+		align-items: center;
+	}
+
+	.proof__link:focus-visible {
+		outline: 2px solid var(--ink);
+		outline-offset: 4px;
 	}
 
 	/* Logos in their original colours (Orlando's choice, 2026-12-17). */

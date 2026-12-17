@@ -38,5 +38,7 @@ export const testimonials: Testimonial[] = [
   },
 ];
 
-/** Logos shown in the Proof strip, with the client's permission. */
-export const clientLogos: { name: string; logo: ImageMetadata }[] = [{ name: 'Yes I Kahn', logo: yesIKahnLogo }];
+/** Logos shown in the Proof strip, with the client's permission (and, when allowed, a link to their site). */
+export const clientLogos: { name: string; logo: ImageMetadata; url?: string }[] = [
+  { name: 'Yes I Kahn', logo: yesIKahnLogo, url: 'https://www.yes-i-kahn.com/' }, // link allowed 2026-12-17
+];
