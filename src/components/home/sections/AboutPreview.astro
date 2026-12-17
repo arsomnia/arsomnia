@@ -4,10 +4,9 @@
 // PortraitSketch is the drawing for now; Orlando's own drawing will replace it here.
 import { Picture } from 'astro:assets';
 import Section from '../../ui/Section.astro';
-import Button from '../../ui/Button.astro';
 import PortraitSketch from '../../PortraitSketch.astro';
 import photo from '../../../assets/orlando-portrait.png';
-import { localizePath, useTranslations, type Lang } from '../../../i18n/utils';
+import { useTranslations, type Lang } from '../../../i18n/utils';
 
 type Props = { lang: Lang };
 const { lang } = Astro.props;
@@ -37,7 +36,6 @@ const t = useTranslations(lang);
 		<div class="about__text">
 			<h2 id="about-title" class="about__title">{t('home.about.title')}</h2>
 			<p>{t('home.about.text')}</p>
-			<Button href={localizePath('/about', lang)} variant="link" arrow>{t('home.about.more')}</Button>
 		</div>
 	</div>
 </Section>

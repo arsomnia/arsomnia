@@ -18,8 +18,9 @@ const year = new Date().getFullYear();
 		</div>
 
 		<ul class="footer-legal" role="list">
-			<li><a href={localizePath('/mentions-legales', lang)}>{t('footer.legal')}</a></li>
-			<li><a href={localizePath('/confidentialite', lang)}>{t('footer.privacy')}</a></li>
+			<!-- Legal notice and privacy policy share one page (brief §11.1). -->
+			<li><a href={`${localizePath('/mentions-legales', lang)}#mentions`}>{t('footer.legal')}</a></li>
+			<li><a href={`${localizePath('/mentions-legales', lang)}#confidentialite`}>{t('footer.privacy')}</a></li>
 			<li class="muted">{t('footer.siret')} {site.legal.siret}</li>
 		</ul>
 
