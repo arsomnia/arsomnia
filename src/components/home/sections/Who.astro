@@ -1,6 +1,8 @@
 ---
 // 4. Who I work with. Each card has a drawing slot: crops of the CadavreExquis for now,
 // Orlando's own creatures later (fork-headed, wheels, stage, brush).
+// Restaurants use the calm sleeper, not the toothy head (brief §11.7).
+// Every link stays on the home page: there are no other pages at launch (brief §11.1).
 import Section from '../../ui/Section.astro';
 import Card from '../../ui/Card.astro';
 import Button from '../../ui/Button.astro';
@@ -11,12 +13,13 @@ import { localizePath, useTranslations, type Lang } from '../../../i18n/utils';
 type Props = { lang: Lang };
 const { lang } = Astro.props;
 const t = useTranslations(lang);
+const home = localizePath('/', lang);
 
 const audiences: { key: string; art: FragmentName; href?: string }[] = [
-	{ key: 'restaurants', art: 'teeth' },
+	{ key: 'restaurants', art: 'sleeper' },
 	{ key: 'events', art: 'dancer' },
 	{ key: 'outdoor', art: 'branches' },
-	{ key: 'artists', art: 'face', href: localizePath('/artists', lang) },
+	{ key: 'artists', art: 'face', href: `${home}?type=artist#contact` },
 ];
 ---
 
@@ -40,7 +43,7 @@ const audiences: { key: string; art: FragmentName; href?: string }[] = [
 	</ul>
 	<p class="who__custom">
 		{t('home.who.custom')}
-		<Button href={`${localizePath('/services', lang)}#experience`} variant="link" arrow>{t('home.who.custom_link')}</Button>
+		<Button href="#offer-custom" variant="link" arrow>{t('home.who.custom_link')}</Button>
 	</p>
 </Section>
 

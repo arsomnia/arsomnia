@@ -43,9 +43,9 @@ export const en = {
     who: {
       title: 'For people who sell an experience',
       restaurants: { title: 'Restaurants and hospitality', text: 'A site as warm as your dining room. Menu, reservations and your place on Google.' },
-      events: { title: 'Events and culture', text: 'Event pages, news and multilingual content, published for you every month.' },
+      events: { title: 'Events and culture', text: 'Event pages, news and multilingual content, published for you whenever you need.' },
       outdoor: { title: 'Outdoor and experiences', text: 'Activities, prices and online booking, in the languages your visitors speak.' },
-      artists: { title: 'Artists and galleries', text: 'Portfolios, archives and private viewing rooms that do justice to the work.', link: 'For artists' },
+      artists: { title: 'Artists and galleries', text: 'Portfolios, archives and private viewing rooms that do justice to the work.', link: 'Let’s talk about your work' },
       // DRAFT (not in the brief): carries the "tools, games" positioning of the hero.
       custom: 'And when an idea fits no template: tools, browser games and interactive experiences.',
       custom_link: 'Custom projects',

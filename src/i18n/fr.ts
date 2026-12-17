@@ -44,9 +44,9 @@ export const fr = {
     who: {
       title: 'Pour ceux qui vendent une expérience',
       restaurants: { title: 'Restaurants et hôtellerie', text: 'Un site aussi chaleureux que votre salle. Carte, réservations et votre place sur Google.' },
-      events: { title: 'Événements et culture', text: 'Pages d’événements, actualités et contenus en plusieurs langues, publiés pour vous chaque mois.' },
+      events: { title: 'Événements et culture', text: 'Pages d’événements, actualités et contenus en plusieurs langues, publiés pour vous quand vous en avez besoin.' },
       outdoor: { title: 'Plein air et expériences', text: 'Activités, tarifs et réservation en ligne, dans les langues de vos visiteurs.' },
-      artists: { title: 'Artistes et galeries', text: 'Portfolios, archives et salons de visionnage privés, à la hauteur de l’œuvre.', link: 'Pour les artistes' },
+      artists: { title: 'Artistes et galeries', text: 'Portfolios, archives et salons de visionnage privés, à la hauteur de l’œuvre.', link: 'Parlons de votre travail' },
       // DRAFT (not in the brief): carries the "tools, games" positioning of the hero.
       custom: 'Et quand une idée ne rentre dans aucun modèle : outils, jeux dans le navigateur, expériences interactives.',
       custom_link: 'Projets sur mesure',
