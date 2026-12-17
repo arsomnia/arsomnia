@@ -67,10 +67,11 @@ export const en = {
     },
     how: {
       title: 'How it works',
-      s1: { title: 'A free 30-minute call.', text: "You tell me about your place or your project. I tell you what I'd build and roughly what it costs." },
+      s1: { title: 'A free 30-minute call.', text: 'You tell me about your place or your project. I tell you what I’d do and roughly what it costs.' },
       s2: { title: 'A fixed quote within 48 hours.', text: 'Scope, price and timeline, in writing.' },
-      s3: { title: 'Design and build, 2 to 4 weeks.', text: 'You see progress every week, on a real link.' },
-      s4: { title: 'Launch and care.', text: 'I stay on hand for updates, content and fixes.' },
+      s3: { title: 'One hour of interview.', text: 'I ask the questions and write your texts from your answers. If needed, a half-day photo shoot.' },
+      s4: { title: 'Design and build in 2 weeks.', text: 'You see progress on a real link and give feedback once.' },
+      s5: { title: 'Launch.', text: 'Fixes are included for 30 days. After that, changes on demand at a fixed price. No subscription.' },
     },
     testimonials: {
       title: 'What clients say', // DRAFT

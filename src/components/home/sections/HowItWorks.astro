@@ -1,5 +1,5 @@
 ---
-// 7. How it works (replaces the old "How I work" and the "Simplicity • Speed • Creativity" band).
+// 7. How it works: five steps, from the free call to launch (brief §11.4).
 // data-thread-burst: GoldenThread's ball bursts into ink stains when it crosses this section.
 import Section from '../../ui/Section.astro';
 import { useTranslations, type Lang } from '../../../i18n/utils';
@@ -7,7 +7,7 @@ import { useTranslations, type Lang } from '../../../i18n/utils';
 type Props = { lang: Lang };
 const { lang } = Astro.props;
 const t = useTranslations(lang);
-const steps = ['s1', 's2', 's3', 's4'];
+const steps = ['s1', 's2', 's3', 's4', 's5'];
 ---
 
 <Section id="process" title={t('home.how.title')}>
@@ -37,9 +37,9 @@ const steps = ['s1', 's2', 's3', 's4'];
 		list-style: none;
 	}
 
-	@media (min-width: 900px) {
+	@media (min-width: 1100px) {
 		.steps {
-			grid-template-columns: repeat(4, 1fr);
+			grid-template-columns: repeat(5, 1fr);
 			gap: var(--space-m);
 		}
 	}
@@ -52,7 +52,7 @@ const steps = ['s1', 's2', 's3', 's4'];
 		align-items: start;
 	}
 
-	@media (min-width: 900px) {
+	@media (min-width: 1100px) {
 		.step {
 			grid-template-columns: 1fr;
 			padding-top: var(--space-s);

@@ -68,10 +68,11 @@ export const es = {
     },
     how: {
       title: 'Cómo funciona',
-      s1: { title: 'Una llamada gratuita de 30 minutos.', text: 'Me hablas de tu espacio o de tu proyecto. Te digo qué construiría y cuánto costaría, más o menos.' },
+      s1: { title: 'Una llamada gratuita de 30 minutos.', text: 'Me hablas de tu espacio o de tu proyecto. Te digo qué haría y cuánto costaría, más o menos.' },
       s2: { title: 'Un presupuesto cerrado en 48 horas.', text: 'Alcance, precio y plazos, por escrito.' },
-      s3: { title: 'Diseño y desarrollo, de 2 a 4 semanas.', text: 'Ves el avance cada semana, en un enlace real.' },
-      s4: { title: 'Lanzamiento y mantenimiento.', text: 'Sigo a mano para actualizaciones, contenidos y arreglos.' },
+      s3: { title: 'Una hora de entrevista.', text: 'Yo hago las preguntas y escribo tus textos a partir de tus respuestas. Si hace falta, media jornada de fotos.' },
+      s4: { title: 'Diseño y desarrollo en 2 semanas.', text: 'Ves el avance en un enlace real y me das tu opinión una sola vez.' },
+      s5: { title: 'Lanzamiento.', text: 'Los arreglos están incluidos durante 30 días. Después, cambios a demanda, a precio fijo. Sin suscripción.' },
     },
     testimonials: {
       title: 'Lo que dicen mis clientes', // DRAFT

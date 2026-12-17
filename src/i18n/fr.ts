@@ -68,10 +68,11 @@ export const fr = {
     },
     how: {
       title: 'Comment ça marche',
-      s1: { title: 'Un appel gratuit de 30 minutes.', text: 'Vous me parlez de votre lieu ou de votre projet. Je vous dis ce que je construirais et à peu près combien cela coûte.' },
+      s1: { title: 'Un appel gratuit de 30 minutes.', text: 'Vous me parlez de votre lieu ou de votre projet. Je vous dis ce que je ferais et à peu près combien cela coûte.' },
       s2: { title: 'Un devis fixe sous 48 heures.', text: 'Périmètre, prix et délais, par écrit.' },
-      s3: { title: 'Conception et réalisation, 2 à 4 semaines.', text: 'Vous voyez l’avancement chaque semaine, sur un vrai lien.' },
-      s4: { title: 'Mise en ligne et suivi.', text: 'Je reste disponible pour les mises à jour, les contenus et les corrections.' },
+      s3: { title: 'Une heure d’entretien.', text: 'Je pose les questions et j’écris vos textes à partir de vos réponses. Si besoin, une demi-journée de photos.' },
+      s4: { title: 'Conception et réalisation en 2 semaines.', text: 'Vous suivez l’avancement sur un vrai lien et vous faites vos retours en une fois.' },
+      s5: { title: 'Mise en ligne.', text: 'Corrections incluses pendant 30 jours. Ensuite, des modifications à la demande, à prix fixe. Pas d’abonnement.' },
     },
     testimonials: {
       title: 'Ce qu’en disent mes clients', // DRAFT
