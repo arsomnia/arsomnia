@@ -77,8 +77,7 @@ export const es = {
     },
     about: {
       title: 'Hola, soy Orlando.',
-      // DRAFT first sentence: the brief says "I build websites"; widened to the new positioning.
-      text: 'Escribo, hago fotos y creo webs, herramientas y juegos. arsomnia viene de ars, arte, e insomnia: las ideas que no te dejan dormir. Me explicas tu proyecto una sola vez, a una sola persona, en francés, inglés o español.',
+      text: 'Como tú, tengo ideas que me mantienen despierto. Escribo, hago fotos y creo webs, herramientas y juegos. Me explicas tu proyecto una sola vez, a una sola persona, en francés, inglés o español.',
       toggle: 'Ver la foto',
       photo_alt: 'Orlando, retrato',
     },
