@@ -38,6 +38,7 @@ export const en = {
     },
     proof: {
       title: 'They trust arsomnia',
+      translated: 'Translated from French', // shown after a translated testimonial
     },
     who: {
       title: 'For people who sell an experience',

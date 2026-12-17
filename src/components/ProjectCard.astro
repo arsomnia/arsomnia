@@ -1,6 +1,6 @@
 ---
 // One project, as on /work and the home "Selected work". Data: the `projects` collection.
-import { Picture } from 'astro:assets';
+import { Image, Picture } from 'astro:assets';
 import InkFragment from './InkFragment.astro';
 import Todo from './ui/Todo.astro';
 import type { Project } from '../lib/content';
@@ -14,6 +14,7 @@ const Heading = `h${headingLevel}` as 'h2' | 'h3';
 const { slug, name, kind, sector, location, summary, url, testimonial, images } = project;
 const desktop = images?.desktop;
 const mobile = images?.mobile;
+const logo = images?.logo; // when the client prefers no screenshots
 const meta = [sector, location].filter(Boolean).join(' · ');
 ---
 
@@ -33,6 +34,8 @@ const meta = [sector, location].filter(Boolean).join(' · ');
 					loading="lazy"
 					decoding="async"
 				/>
+			) : logo ? (
+				<Image src={logo} alt={name} width={logo.width} class="project__logo" loading="lazy" decoding="async" />
 			) : (
 				<>
 					<InkFragment name="sleeper" class="project__ink" />
@@ -133,6 +136,12 @@ const meta = [sector, location].filter(Boolean).join(' · ');
 		padding: 6%;
 		border: 1px solid var(--line);
 		background: var(--paper-2);
+	}
+
+	.project__media--ink :global(.project__logo) {
+		width: min(60%, 250px);
+		height: auto;
+		mix-blend-mode: multiply; /* logo files may have a white background */
 	}
 
 	.project__media--ink :global(.project__todo) {

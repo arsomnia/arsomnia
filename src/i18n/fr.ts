@@ -39,6 +39,7 @@ export const fr = {
     },
     proof: {
       title: 'Ils m’ont fait confiance',
+      translated: 'Traduit du français', // shown after a translated testimonial
     },
     who: {
       title: 'Pour ceux qui vendent une expérience',

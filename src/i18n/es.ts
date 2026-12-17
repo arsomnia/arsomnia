@@ -39,6 +39,7 @@ export const es = {
     },
     proof: {
       title: 'Confían en arsomnia',
+      translated: 'Traducido del francés', // shown after a translated testimonial
     },
     who: {
       title: 'Para quienes venden una experiencia',

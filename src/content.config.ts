@@ -34,6 +34,7 @@ const projects = defineCollection({
         .object({
           desktop: image().optional(),
           mobile: image().optional(),
+          logo: image().optional(), // shown instead of screenshots when the client prefers
           before: z.array(image()).optional(), // before/after slider (Tikibike)
           after: z.array(image()).optional(),
         })
