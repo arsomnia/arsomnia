@@ -1,9 +1,10 @@
 ---
 // 11. Contact. A plain Formspree POST: works without JS.
-// Phase 4 adds ?type= / ?offer= preselect and an in-page confirmation.
+// With JS, ?type=artist and ?offer=<id> (from the Who and Offers sections) preselect the form.
 import Section from '../../ui/Section.astro';
 import Button from '../../ui/Button.astro';
 import { site } from '../../../config';
+import { getOffers } from '../../../lib/content';
 import { useTranslations, type Lang } from '../../../i18n/utils';
 
 type Props = { lang: Lang };
@@ -14,12 +15,27 @@ const t = useTranslations(lang);
 const types = ['restaurant', 'event', 'outdoor', 'artist', 'other'];
 // Budget values are readable in the Formspree email: "900-1500" means €900–1,500.
 const budgets = ['under-900', '900-1500', '1500-2500', 'over-2500', 'unsure'];
+
+/** The budget range an offer's price falls in. €1,500 counts as "1,500–2,500". Quoted offers: none. */
+const budgetFor = ({ amount, quoted }: { amount: number; quoted: boolean }) => {
+	if (quoted || amount === 0) return '';
+	if (amount < 900) return 'under-900';
+	if (amount < 1500) return '900-1500';
+	if (amount <= 2500) return '1500-2500';
+	return 'over-2500';
+};
+// Offers a visitor can arrive with, for the preselect script. Names and prices come from offers.json.
+const offers = Object.fromEntries(
+	(await getOffers(lang)).filter((o) => o.id !== 'call').map((o) => [o.id, { name: o.name, budget: budgetFor(o.price) }]),
+);
 ---
 
 <Section id="contact" title={t('home.contact.title')} intro={t('home.contact.intro')} width="narrow" tone="paper-2">
-	<form class="form" action={site.formEndpoint} method="POST">
+	<form class="form" action={site.formEndpoint} method="POST" data-offers={JSON.stringify(offers)}>
 		<input type="hidden" name="_subject" value={`arsomnia: new project (${lang.toUpperCase()})`} />
 		<input type="hidden" name="language" value={lang} />
+		<input type="hidden" name="offer" value="" />
+		<p class="form__offer field--wide" hidden>{t('home.contact.offer')} <strong></strong></p>
 		<!-- Honeypot: humans never see or fill this. -->
 		<div class="form__trap" aria-hidden="true">
 			<label for="contact-gotcha">Leave empty</label>
@@ -66,6 +82,31 @@ const budgets = ['under-900', '900-1500', '1500-2500', 'over-2500', 'unsure'];
 		</div>
 	</form>
 </Section>
+
+<script>
+	// Preselect from the URL. Only values that exist in the form are accepted.
+	const form = document.querySelector<HTMLFormElement>('#contact form');
+	if (form) {
+		const params = new URLSearchParams(location.search);
+		const type = params.get('type');
+		const typeSelect = form.querySelector<HTMLSelectElement>('#contact-type');
+		if (type && typeSelect && [...typeSelect.options].some((o) => o.value === type)) typeSelect.value = type;
+
+		const offers: Record<string, { name: string; budget: string }> = JSON.parse(form.dataset.offers ?? '{}');
+		const id = params.get('offer');
+		const offer = id && Object.hasOwn(offers, id) ? offers[id] : undefined;
+		if (id && offer) {
+			form.querySelector<HTMLInputElement>('input[name="offer"]')!.value = id;
+			const budget = form.querySelector<HTMLSelectElement>('#contact-budget');
+			if (budget && offer.budget) budget.value = offer.budget;
+			const line = form.querySelector<HTMLElement>('.form__offer');
+			if (line) {
+				line.querySelector('strong')!.textContent = offer.name;
+				line.hidden = false;
+			}
+		}
+	}
+</script>
 
 <style>
 	.form {
@@ -140,6 +181,13 @@ const budgets = ['under-900', '900-1500', '1500-2500', 'over-2500', 'unsure'];
 		align-items: center;
 		gap: var(--space-s) var(--space-l);
 		margin-top: var(--space-2xs);
+	}
+
+	.form__offer {
+		margin: 0;
+		padding-left: var(--space-s);
+		border-left: 2px solid var(--gold);
+		color: var(--ink);
 	}
 
 	.form__trap {

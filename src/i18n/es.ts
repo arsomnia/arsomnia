@@ -108,6 +108,7 @@ export const es = {
       when_ph: 'p. ej. antes del verano',
       message: 'Mensaje',
       message_ph: 'Tu espacio, tu idea, una web que te guste…',
+      offer: 'Oferta elegida:',
       submit: 'Enviar mi proyecto',
       call: '¿Prefieres hablar? Reserva una llamada de 30 min',
     },

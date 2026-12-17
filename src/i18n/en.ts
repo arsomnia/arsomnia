@@ -107,6 +107,7 @@ export const en = {
       when_ph: 'e.g. before the summer season',
       message: 'Message',
       message_ph: 'Your place, your idea, a site you like…',
+      offer: 'You picked:',
       submit: 'Send my project',
       call: 'Prefer to talk? Book a 30-min call',
     },
