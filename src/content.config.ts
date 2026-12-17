@@ -5,7 +5,7 @@ const text = z.object({
   name: z.string(),
   audience: z.string(),
   includes: z.array(z.string()),
-  timeline: z.string(),
+  timeline: z.string().optional(), // none for quoted offers
 });
 
 // One Markdown file per project per language: src/content/projects/<lang>/<slug>.md
@@ -45,12 +45,11 @@ const projects = defineCollection({
 const offers = defineCollection({
   loader: file('./src/content/offers.json'),
   schema: z.object({
-    group: z.enum(['business', 'artist', 'care']),
     order: z.number(),
+    featured: z.boolean().default(false), // the recommended package
     price: z.object({
-      amount: z.number(), // 0 = free
+      amount: z.number(), // 0 = free (or "on quote" when quoted)
       from: z.boolean(),
-      per: z.enum(['once', 'month']),
       quoted: z.boolean(),
     }),
     fr: text,

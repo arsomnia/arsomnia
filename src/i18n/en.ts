@@ -58,10 +58,12 @@ export const en = {
     offers: {
       title: 'Clear packages, clear prices',
       line: 'Every project starts with a fixed quote. No hourly surprises.',
-      all: 'All offers, including for artists',
       cta: 'Talk about this offer', // DRAFT
       timeline: 'Timeline:',
-      vat: 'Prices excl. VAT.',
+      vat: 'No VAT added: the price shown is the final price.',
+      recommended: 'Recommended',
+      included: 'Every package includes one round of changes and fixes for 30 days after launch. Payment: 50% upfront, 50% at launch.',
+      after: 'Changes after launch: on demand, at a fixed price per task, agreed before I start. No subscription.',
     },
     how: {
       title: 'How it works',

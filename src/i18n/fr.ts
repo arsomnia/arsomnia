@@ -59,10 +59,12 @@ export const fr = {
     offers: {
       title: 'Des offres claires, des prix clairs',
       line: 'Chaque projet commence par un devis fixe. Pas de surprise à l’heure.',
-      all: 'Toutes les offres, y compris pour les artistes',
       cta: 'En parler', // DRAFT
       timeline: 'Délai :',
-      vat: 'Prix HT.',
+      vat: 'TVA non applicable : le prix affiché est le prix final.',
+      recommended: 'Recommandé',
+      included: 'Chaque offre comprend une série de modifications et les corrections pendant 30 jours après la mise en ligne. Paiement : 50 % à la commande, 50 % à la mise en ligne.',
+      after: 'Après la mise en ligne : des modifications à la demande, à prix fixe par tâche, annoncé avant de commencer. Pas d’abonnement.',
     },
     how: {
       title: 'Comment ça marche',

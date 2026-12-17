@@ -59,10 +59,12 @@ export const es = {
     offers: {
       title: 'Ofertas claras, precios claros',
       line: 'Cada proyecto empieza con un presupuesto cerrado. Sin sorpresas por horas.',
-      all: 'Todas las ofertas, también para artistas',
       cta: 'Hablar de esta oferta', // DRAFT
       timeline: 'Plazo:',
-      vat: 'Precios sin IVA.',
+      vat: 'Sin IVA: el precio indicado es el precio final.',
+      recommended: 'Recomendada',
+      included: 'Cada oferta incluye una ronda de cambios y arreglos durante 30 días tras el lanzamiento. Pago: 50 % al empezar, 50 % en el lanzamiento.',
+      after: 'Después del lanzamiento: cambios a demanda, a precio fijo por tarea, acordado antes de empezar. Sin suscripción.',
     },
     how: {
       title: 'Cómo funciona',

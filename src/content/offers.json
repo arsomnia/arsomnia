@@ -1,348 +1,166 @@
 [
   {
     "id": "call",
-    "group": "business",
     "order": 1,
-    "price": {
-      "amount": 0,
-      "from": false,
-      "per": "once",
-      "quoted": false
-    },
+    "price": { "amount": 0, "from": false, "quoted": false },
     "en": {
       "name": "Free call",
       "audience": "Everyone",
-      "includes": [
-        "30 minutes: your project, what to build, a ballpark price"
-      ],
+      "includes": ["30 minutes: your project, what you need, a ballpark price"],
       "timeline": "Within the week"
     },
     "fr": {
       "name": "Appel gratuit",
       "audience": "Tout le monde",
-      "includes": [
-        "30 minutes : votre projet, ce que je construirais, un ordre de prix"
-      ],
+      "includes": ["30 minutes : votre projet, ce dont vous avez besoin, un ordre de prix"],
       "timeline": "Dans la semaine"
     },
     "es": {
       "name": "Llamada gratuita",
       "audience": "Para todos",
-      "includes": [
-        "30 minutos: tu proyecto, qué construiría, un precio aproximado"
-      ],
+      "includes": ["30 minutos: tu proyecto, lo que necesitas, un precio aproximado"],
       "timeline": "Dentro de la semana"
     }
   },
   {
     "id": "essentiel",
-    "group": "business",
     "order": 2,
-    "price": {
-      "amount": 1500,
-      "from": false,
-      "per": "once",
-      "quoted": false
-    },
+    "price": { "amount": 900, "from": false, "quoted": false },
     "en": {
       "name": "Essentiel",
-      "audience": "Small restaurant, activity, venue",
+      "audience": "You have your texts and photos",
       "includes": [
-        "Up to 4 pages",
-        "1 language",
-        "Booking or contact",
-        "Google Business profile set up"
-      ],
-      "timeline": "2 weeks"
-    },
-    "fr": {
-      "name": "Essentiel",
-      "audience": "Petit restaurant, activité, lieu",
-      "includes": [
-        "Jusqu’à 4 pages",
-        "1 langue",
-        "Réservation ou contact",
-        "Fiche Google Business configurée"
-      ],
-      "timeline": "2 semaines"
-    },
-    "es": {
-      "name": "Essentiel",
-      "audience": "Pequeño restaurante, actividad, local",
-      "includes": [
-        "Hasta 4 páginas",
-        "1 idioma",
-        "Reserva o contacto",
-        "Ficha de Google Business configurada"
-      ],
-      "timeline": "2 semanas"
-    }
-  },
-  {
-    "id": "signature",
-    "group": "business",
-    "order": 3,
-    "price": {
-      "amount": 3000,
-      "from": true,
-      "per": "once",
-      "quoted": false
-    },
-    "en": {
-      "name": "Signature",
-      "audience": "Restaurants, events, tourism",
-      "includes": [
-        "Up to 8 pages",
-        "2–3 languages",
-        "Booking",
-        "Menu or events",
-        "Custom illustration or motion",
-        "SEO basics"
-      ],
-      "timeline": "3–4 weeks"
-    },
-    "fr": {
-      "name": "Signature",
-      "audience": "Restaurants, événements, tourisme",
-      "includes": [
-        "Jusqu’à 8 pages",
-        "2 à 3 langues",
-        "Réservation",
-        "Carte ou événements",
-        "Illustration ou animation sur mesure",
-        "Bases du référencement"
-      ],
-      "timeline": "3 à 4 semaines"
-    },
-    "es": {
-      "name": "Signature",
-      "audience": "Restaurantes, eventos, turismo",
-      "includes": [
-        "Hasta 8 páginas",
-        "2–3 idiomas",
-        "Reserva",
-        "Carta o eventos",
-        "Ilustración o animación a medida",
-        "Bases de SEO"
-      ],
-      "timeline": "3–4 semanas"
-    }
-  },
-  {
-    "id": "experience",
-    "group": "business",
-    "order": 4,
-    "price": {
-      "amount": 6000,
-      "from": true,
-      "per": "once",
-      "quoted": true
-    },
-    "en": {
-      "name": "Custom: tools, games, experiences",
-      "audience": "Cultural projects, brands, festivals, businesses with a specific need",
-      "includes": [
-        "Web app or internal tool",
-        "Browser game",
-        "Interactive or immersive experience (like Vagari)"
-      ],
-      "timeline": "6+ weeks"
-    },
-    "fr": {
-      "name": "Sur mesure : outils, jeux, expériences",
-      "audience": "Projets culturels, marques, festivals, entreprises avec un besoin précis",
-      "includes": [
-        "Application web ou outil interne",
-        "Jeu dans le navigateur",
-        "Expérience interactive ou immersive (comme Vagari)"
-      ],
-      "timeline": "6 semaines ou plus"
-    },
-    "es": {
-      "name": "A medida: herramientas, juegos, experiencias",
-      "audience": "Proyectos culturales, marcas, festivales, negocios con una necesidad concreta",
-      "includes": [
-        "Aplicación web o herramienta interna",
-        "Juego en el navegador",
-        "Experiencia interactiva o inmersiva (como Vagari)"
-      ],
-      "timeline": "6 semanas o más"
-    }
-  },
-  {
-    "id": "artist-portfolio",
-    "group": "artist",
-    "order": 5,
-    "price": {
-      "amount": 1200,
-      "from": true,
-      "per": "once",
-      "quoted": false
-    },
-    "en": {
-      "name": "Artist portfolio",
-      "audience": "Emerging and mid-career artists",
-      "includes": [
-        "Portfolio",
-        "Works",
-        "Bio",
-        "CV",
+        "1 page, with your content",
+        "Designed for phones first",
         "Contact",
-        "2 languages"
+        "Domain and hosting in your name"
       ],
-      "timeline": "2 weeks"
+      "timeline": "1–2 weeks"
     },
     "fr": {
-      "name": "Portfolio d’artiste",
-      "audience": "Artistes émergents et en milieu de carrière",
+      "name": "Essentiel",
+      "audience": "Vous avez vos textes et vos photos",
       "includes": [
-        "Portfolio",
-        "Œuvres",
-        "Biographie",
-        "CV",
+        "1 page, avec vos contenus",
+        "Pensé d’abord pour le mobile",
         "Contact",
-        "2 langues"
+        "Domaine et hébergement à votre nom"
       ],
-      "timeline": "2 semaines"
+      "timeline": "1 à 2 semaines"
     },
     "es": {
-      "name": "Portfolio de artista",
-      "audience": "Artistas emergentes y de mitad de carrera",
+      "name": "Essentiel",
+      "audience": "Tienes tus textos y tus fotos",
       "includes": [
-        "Portfolio",
-        "Obras",
-        "Biografía",
-        "CV",
+        "1 página, con tu contenido",
+        "Pensada primero para el móvil",
         "Contacto",
-        "2 idiomas"
+        "Dominio y alojamiento a tu nombre"
+      ],
+      "timeline": "1–2 semanas"
+    }
+  },
+  {
+    "id": "complet",
+    "order": 3,
+    "featured": true,
+    "price": { "amount": 1500, "from": false, "quoted": false },
+    "en": {
+      "name": "Complet",
+      "audience": "You don’t have time to write it",
+      "includes": [
+        "A 1-hour interview",
+        "I write the copy",
+        "I choose and edit your photos",
+        "Up to 5 pages",
+        "Basic SEO",
+        "Google Business profile check",
+        "Domain and hosting in your name"
+      ],
+      "timeline": "2 weeks"
+    },
+    "fr": {
+      "name": "Complet",
+      "audience": "Vous n’avez pas le temps de l’écrire",
+      "includes": [
+        "Un entretien d’une heure",
+        "J’écris les textes",
+        "Je choisis et retouche vos photos",
+        "Jusqu’à 5 pages",
+        "Référencement de base",
+        "Vérification de votre fiche Google Business",
+        "Domaine et hébergement à votre nom"
+      ],
+      "timeline": "2 semaines"
+    },
+    "es": {
+      "name": "Complet",
+      "audience": "No tienes tiempo para escribirla",
+      "includes": [
+        "Una entrevista de 1 hora",
+        "Escribo los textos",
+        "Elijo y retoco tus fotos",
+        "Hasta 5 páginas",
+        "SEO básico",
+        "Revisión de tu ficha de Google Business",
+        "Dominio y alojamiento a tu nombre"
       ],
       "timeline": "2 semanas"
     }
   },
   {
-    "id": "archive",
-    "group": "artist",
-    "order": 6,
-    "price": {
-      "amount": 5000,
-      "from": true,
-      "per": "once",
-      "quoted": false
-    },
+    "id": "complet-photos",
+    "order": 4,
+    "price": { "amount": 2400, "from": false, "quoted": false },
     "en": {
-      "name": "Archive & viewing room",
-      "audience": "Established artists, galleries, foundations",
+      "name": "Complet + photos",
+      "audience": "You need images too",
       "includes": [
-        "Searchable archive",
-        "Private viewing rooms",
-        "Inquiries",
-        "3 languages"
+        "Everything in Complet",
+        "A half-day photo shoot (Toulouse area)",
+        "A contact or booking form"
       ],
-      "timeline": "6+ weeks"
+      "timeline": "2–3 weeks"
     },
     "fr": {
-      "name": "Archive et salon de visionnage",
-      "audience": "Artistes confirmés, galeries, fondations",
+      "name": "Complet + photos",
+      "audience": "Il vous faut aussi des images",
       "includes": [
-        "Archive consultable",
-        "Salons de visionnage privés",
-        "Demandes de renseignements",
-        "3 langues"
+        "Tout ce qu’il y a dans Complet",
+        "Une demi-journée de photos (région toulousaine)",
+        "Un formulaire de contact ou de réservation"
       ],
-      "timeline": "6 semaines ou plus"
+      "timeline": "2 à 3 semaines"
     },
     "es": {
-      "name": "Archivo y sala de visionado",
-      "audience": "Artistas consolidados, galerías, fundaciones",
+      "name": "Complet + fotos",
+      "audience": "También necesitas imágenes",
       "includes": [
-        "Archivo con buscador",
-        "Salas de visionado privadas",
-        "Consultas",
-        "3 idiomas"
+        "Todo lo de Complet",
+        "Media jornada de fotos (zona de Toulouse)",
+        "Un formulario de contacto o de reservas"
       ],
-      "timeline": "6 semanas o más"
+      "timeline": "2–3 semanas"
     }
   },
   {
-    "id": "care",
-    "group": "care",
-    "order": 7,
-    "price": {
-      "amount": 90,
-      "from": false,
-      "per": "month",
-      "quoted": false
-    },
+    "id": "custom",
+    "order": 5,
+    "price": { "amount": 0, "from": false, "quoted": true },
     "en": {
-      "name": "Care",
-      "audience": "Any client after launch",
-      "includes": [
-        "Hosting",
-        "Updates",
-        "Backups",
-        "Small edits"
-      ],
-      "timeline": "Monthly"
+      "name": "Custom",
+      "audience": "An idea that fits no package: a tool, a game, an interactive experience (like Vagari)",
+      "includes": ["Scoped together"]
     },
     "fr": {
-      "name": "Care",
-      "audience": "Tout client après la mise en ligne",
-      "includes": [
-        "Hébergement",
-        "Mises à jour",
-        "Sauvegardes",
-        "Petites modifications"
-      ],
-      "timeline": "Mensuel"
+      "name": "Sur mesure",
+      "audience": "Une idée qui ne rentre dans aucune offre : un outil, un jeu, une expérience interactive (comme Vagari)",
+      "includes": ["Défini ensemble"]
     },
     "es": {
-      "name": "Care",
-      "audience": "Cualquier cliente tras el lanzamiento",
-      "includes": [
-        "Alojamiento",
-        "Actualizaciones",
-        "Copias de seguridad",
-        "Pequeños cambios"
-      ],
-      "timeline": "Mensual"
-    }
-  },
-  {
-    "id": "care-content",
-    "group": "care",
-    "order": 8,
-    "price": {
-      "amount": 240,
-      "from": true,
-      "per": "month",
-      "quoted": false
-    },
-    "en": {
-      "name": "Care + content",
-      "audience": "Clients who publish",
-      "includes": [
-        "Care",
-        "Up to 4 publications a month"
-      ],
-      "timeline": "Monthly"
-    },
-    "fr": {
-      "name": "Care + contenu",
-      "audience": "Clients qui publient",
-      "includes": [
-        "Care",
-        "Jusqu’à 4 publications par mois"
-      ],
-      "timeline": "Mensuel"
-    },
-    "es": {
-      "name": "Care + contenido",
-      "audience": "Clientes que publican",
-      "includes": [
-        "Care",
-        "Hasta 4 publicaciones al mes"
-      ],
-      "timeline": "Mensual"
+      "name": "A medida",
+      "audience": "Una idea que no encaja en ninguna oferta: una herramienta, un juego, una experiencia interactiva (como Vagari)",
+      "includes": ["Lo definimos juntos"]
     }
   }
 ]

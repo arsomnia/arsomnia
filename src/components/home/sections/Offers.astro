@@ -1,5 +1,6 @@
 ---
-// 6. Offers: Essentiel, Signature, Care. Prices come from src/content/offers.json only.
+// 6. Offers: three packages and a custom card. Prices come from src/content/offers.json only.
+// The free call has no card: it is step 1 of "How it works" and the booking link under the form.
 import Section from '../../ui/Section.astro';
 import Card from '../../ui/Card.astro';
 import Button from '../../ui/Button.astro';
@@ -11,7 +12,7 @@ type Props = { lang: Lang };
 const { lang } = Astro.props;
 const t = useTranslations(lang);
 
-const shown = ['essentiel', 'signature', 'care'];
+const shown = ['essentiel', 'complet', 'complet-photos', 'custom'];
 const offers = (await getOffers(lang)).filter((offer) => shown.includes(offer.id));
 const home = localizePath('/', lang);
 ---
@@ -20,20 +21,30 @@ const home = localizePath('/', lang);
 	<ul class="offers" role="list">
 		{
 			offers.map((offer) => (
-				<li>
-					<Card title={offer.name} tone="paper" id={`offer-${offer.id}`}>
+				<li class:list={{ 'offers__wide': offer.price.quoted }}>
+					<Card
+						title={offer.name}
+						tone="paper"
+						id={`offer-${offer.id}`}
+						class:list={['offer', { 'offer--featured': offer.featured }]}
+					>
+						{offer.featured && <p class="offer__tag">{t('home.offers.recommended')}</p>}
 						<p class="offer__price">{formatPrice(offer.price, lang)}</p>
 						<p class="offer__audience">{offer.audience}</p>
 						<ul class="offer__includes" role="list">
 							{offer.includes.map((item) => <li>{item}</li>)}
 						</ul>
-						{/* Monthly offers already say "/month" in the price. */}
-						{offer.price.per === 'once' && (
+						{offer.timeline && (
 							<p class="offer__timeline">
 								{t('home.offers.timeline')} {offer.timeline}
 							</p>
 						)}
-						<Button slot="footer" href={`${home}?offer=${offer.id}#contact`} variant="secondary" size="sm">
+						<Button
+							slot="footer"
+							href={`${home}?offer=${offer.id}#contact`}
+							variant={offer.featured ? 'primary' : 'secondary'}
+							size="sm"
+						>
 							{t('home.offers.cta')}
 						</Button>
 					</Card>
@@ -42,7 +53,8 @@ const home = localizePath('/', lang);
 		}
 	</ul>
 	<div class="offers__foot">
-		<Button href={localizePath('/services', lang)} variant="link" arrow>{t('home.offers.all')}</Button>
+		<p>{t('home.offers.included')}</p>
+		<p>{t('home.offers.after')}</p>
 		<p class="muted">{t('home.offers.vat')}</p>
 	</div>
 </Section>
@@ -64,6 +76,30 @@ const home = localizePath('/', lang);
 		.offers {
 			grid-template-columns: repeat(3, 1fr);
 		}
+
+		/* The custom card spans the row under the three packages. */
+		.offers > li.offers__wide {
+			grid-column: 1 / -1;
+		}
+	}
+
+	/* Recommended package: a gold rule on top (a highlight, not text). */
+	.offers :global(.offer--featured) {
+		border-color: var(--line-strong);
+		box-shadow: inset 0 3px 0 var(--gold);
+	}
+
+	.offer__tag {
+		justify-self: start;
+		width: fit-content;
+		margin-bottom: var(--space-3xs);
+		padding-bottom: 0.15rem;
+		border-bottom: 2px solid var(--gold);
+		color: var(--ink);
+		font-size: var(--step--1);
+		font-weight: 600;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
 	}
 
 	.offer__price {
@@ -108,12 +144,11 @@ const home = localizePath('/', lang);
 	}
 
 	.offers__foot {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		justify-content: space-between;
-		gap: var(--space-xs) var(--space-l);
+		display: grid;
+		gap: var(--space-2xs);
+		max-width: 46rem;
 		margin-top: var(--space-l);
+		color: var(--ink-soft);
 		font-size: var(--step--1);
 	}
 </style>

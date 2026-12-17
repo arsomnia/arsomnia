@@ -24,7 +24,7 @@ export async function getOffers(lang: Lang) {
   const entries = await getCollection('offers');
   return entries
     .sort((a, b) => a.data.order - b.data.order)
-    .map(({ id, data }) => ({ id, group: data.group, price: data.price, ...data[lang] }));
+    .map(({ id, data }) => ({ id, featured: data.featured, price: data.price, ...data[lang] }));
 }
 
 export type Offer = Awaited<ReturnType<typeof getOffers>>[number];
