@@ -1,5 +1,5 @@
 ---
-// 3. Proof strip: approved client logos (in grey) and approved testimonials, from src/data/testimonials.ts.
+// 3. Proof strip: approved client logos (original colours) and approved testimonials, from src/data/testimonials.ts.
 // In the quote's own language it is shown word for word; elsewhere a translation replaces it,
 // ending with "(Translated from French)" or similar.
 import { Image } from 'astro:assets';
@@ -62,19 +62,11 @@ const t = useTranslations(lang);
 		list-style: none;
 	}
 
-	/* Logos in grey so no brand colour competes with the page; full colour on hover. */
+	/* Logos in their original colours (Orlando's choice, 2026-12-17). */
 	.proof__logos :global(.proof__logo) {
 		width: auto;
 		height: 44px;
-		filter: grayscale(1);
-		opacity: 0.85;
 		mix-blend-mode: multiply; /* the logo file has a white background */
-		transition: filter var(--dur) var(--ease), opacity var(--dur) var(--ease);
-	}
-
-	.proof__logos :global(.proof__logo):hover {
-		filter: none;
-		opacity: 1;
 	}
 
 	.quote {
