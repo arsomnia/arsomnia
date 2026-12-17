@@ -27,8 +27,19 @@ for (const raw of art.paths as number[][]) {
 	if (raw.length === 3) d += 'h0';
 	groups.set(width, [...(groups.get(width) ?? []), d]);
 }
-const strokes = [...groups].map(([width, ds]) => ({ width: Math.max(0.45, width), d: ds.join('') }));
+// INK: the traced pen is fine; a bit thicker reads better at this size.
+const INK = 1.45;
+const strokes = [...groups].map(([width, ds]) => ({ width: +Math.max(0.7, width * INK).toFixed(2), d: ds.join('') }));
 const irises = Object.values(art.marks).map(([x, y, r]) => ({ cx: X(x), cy: Y(y), r: +(r * k).toFixed(2) }));
+
+// The eye openings (between the lids), in drawing units, measured on the trace. The irises are clipped
+// to them, so a pupil that looks up slides under the eyelid instead of leaving the eye.
+const openings = [
+	{ cx: 400, cy: 489, rx: 52, ry: 22 },
+	{ cx: 617, cy: 491, rx: 47, ry: 21 },
+].map((e) => ({ cx: X(e.cx), cy: Y(e.cy), rx: +(e.rx * k).toFixed(2), ry: +(e.ry * k).toFixed(2) }));
+// How far the pupils travel (viewBox units, x then y), read by GoldenThread.
+const reach = '4.2 1.1';
 ---
 
 <svg
@@ -39,14 +50,24 @@ const irises = Object.values(art.marks).map(([x, y, r]) => ({ cx: X(x), cy: Y(y)
 	role={label ? 'img' : undefined}
 	aria-label={label}
 	aria-hidden={label ? undefined : 'true'}
+	data-reach={reach}
 >
+	<defs>
+		{
+			openings.map((e, i) => (
+				<clipPath id={`portrait-eye-${i}`}>
+					<ellipse cx={e.cx} cy={e.cy} rx={e.rx} ry={e.ry} />
+				</clipPath>
+			))
+		}
+	</defs>
 	{strokes.map((s) => <path class="portrait-line" d={s.d} stroke-width={s.width} pathLength="1" />)}
 	{
-		irises.map((iris) => (
-			<>
+		irises.map((iris, i) => (
+			<g clip-path={`url(#portrait-eye-${i})`}>
 				<circle class="portrait-pupil portrait-iris" cx={iris.cx} cy={iris.cy} r={iris.r} />
 				<circle class="portrait-pupil" cx={iris.cx} cy={iris.cy} r={+(iris.r * 0.42).toFixed(2)} />
-			</>
+			</g>
 		))
 	}
 </svg>
@@ -92,7 +113,7 @@ const irises = Object.values(art.marks).map(([x, y, r]) => ({ cx: X(x), cy: Y(y)
 	.portrait-iris {
 		fill: none;
 		stroke: var(--ink);
-		stroke-width: 0.6;
+		stroke-width: 0.8;
 	}
 
 	.portrait-sketch.is-pending .portrait-line {

@@ -629,6 +629,8 @@
 			const ox = box.left + (box.width - 200 * k) / 2;
 			const oy = top + (box.height - 250 * k) / 2;
 			const ease = 1 - Math.exp(-dt * 10);
+			// el retrato puede fijar cuánto se mueven las pupilas (data-reach="x y")
+			const [rx, ry] = (portrait.dataset.reach ?? '4.6 2.5').split(' ').map(Number);
 			for (const p of pupils) {
 				let tx = 0;
 				let ty = 0;
@@ -637,8 +639,8 @@
 					const dy = target.y - (oy + p.cy * k);
 					const d = Math.hypot(dx, dy) || 1;
 					const reach = Math.min(1, d / 90);
-					tx = (dx / d) * 4.6 * reach;
-					ty = (dy / d) * 2.5 * reach;
+					tx = (dx / d) * rx * reach;
+					ty = (dy / d) * ry * reach;
 				}
 				p.ox += (tx - p.ox) * ease;
 				p.oy += (ty - p.oy) * ease;
