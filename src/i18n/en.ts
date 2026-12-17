@@ -32,7 +32,7 @@ export const en = {
     hero: {
       eyebrow: 'Independent studio · Toulouse',
       title: 'From notebook to *screen*.',
-      subtitle: 'Websites that live up to what you do, for venues, events and artists. I write the words, take the photos and build the site. It takes two hours of your time.',
+      subtitle: 'Your work and your creations, shown the way you see them. Two hours of your time is all it takes.',
       cta_primary: "Let's talk",
       cta_secondary: 'See projects',
     },

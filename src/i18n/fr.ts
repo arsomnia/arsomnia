@@ -33,7 +33,7 @@ export const fr = {
     hero: {
       eyebrow: 'Studio indépendant · Toulouse',
       title: 'Du carnet à *l’écran*.',
-      subtitle: 'Des sites à la hauteur de ce que vous faites, pour les lieux, les événements et les artistes. J’écris les textes, je prends les photos, je construis le site. Vous y passez deux heures.',
+      subtitle: 'Votre travail et vos créations, montrés tels que vous les voyez. Deux heures de votre temps suffisent.',
       cta_primary: 'Parlons-en',
       cta_secondary: 'Voir les projets',
     },
