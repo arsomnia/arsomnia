@@ -16,14 +16,19 @@ interface Props {
 	lang?: Lang;
 	/** Use the title as is (no " — arsomnia, Toulouse" suffix). */
 	rawTitle?: boolean;
+	/** Share image (1200×630) under public/. Defaults to the home image of the page's language. */
+	ogImage?: string;
 }
 
-const { title, description, lang = getLangFromUrl(Astro.url), rawTitle = false } = Astro.props;
+const { title, description, lang = getLangFromUrl(Astro.url), rawTitle = false, ogImage } = Astro.props;
 const t = useTranslations(lang);
 const site = Astro.site ?? new URL('https://arsomnia.dev');
 const fullTitle = rawTitle ? title : `${title} — arsomnia, Toulouse`;
 const canonical = new URL(Astro.url.pathname, site).href;
 const ogLocale = { fr: 'fr_FR', en: 'en_GB', es: 'es_ES' }[lang];
+// Regenerate with scripts/og-images.sh.
+const ogImageUrl = new URL(ogImage ?? `/og/home-${lang}.png`, site).href;
+const ogImageAlt = `arsomnia · ${t('home.meta.title')}`;
 ---
 
 <!doctype html>
@@ -53,6 +58,11 @@ const ogLocale = { fr: 'fr_FR', en: 'en_GB', es: 'es_ES' }[lang];
 		<meta property="og:title" content={fullTitle} />
 		<meta property="og:description" content={description} />
 		<meta property="og:url" content={canonical} />
+		<meta property="og:image" content={ogImageUrl} />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta property="og:image:alt" content={ogImageAlt} />
+		<meta name="twitter:card" content="summary_large_image" />
 		<slot name="head" />
 	</head>
 	<body>

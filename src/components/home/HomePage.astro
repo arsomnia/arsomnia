@@ -12,14 +12,48 @@ import Testimonials from './sections/Testimonials.astro';
 import AboutPreview from './sections/AboutPreview.astro';
 import Faq from './sections/Faq.astro';
 import Contact from './sections/Contact.astro';
-import { useTranslations, type Lang } from '../../i18n/utils';
+import { site } from '../../config';
+import { getOffers } from '../../lib/content';
+import { localizePath, useTranslations, type Lang } from '../../i18n/utils';
 
 type Props = { lang: Lang };
 const { lang } = Astro.props;
 const t = useTranslations(lang);
+
+// Structured data for search engines (brief §8). Every value comes from config.ts and offers.json.
+const amounts = (await getOffers(lang)).map((o) => o.price.amount).filter((n) => n > 0);
+const euros = (n: number) => `€${n.toLocaleString('en')}`;
+const jsonLd = {
+	'@context': 'https://schema.org',
+	'@type': 'ProfessionalService',
+	name: site.name,
+	url: new URL(localizePath('/', lang), site.url).href,
+	description: t('home.meta.description'),
+	logo: new URL('/arsomnia_logo.png', site.url).href,
+	image: new URL(`/og/home-${lang}.png`, site.url).href,
+	email: site.email,
+	telephone: site.legal.phone.replaceAll(' ', ''),
+	address: {
+		'@type': 'PostalAddress',
+		streetAddress: site.legal.street,
+		postalCode: site.legal.postalCode,
+		addressLocality: site.city,
+		addressRegion: 'Occitanie',
+		addressCountry: 'FR',
+	},
+	areaServed: [
+		{ '@type': 'City', name: 'Toulouse' },
+		{ '@type': 'AdministrativeArea', name: 'Occitanie' },
+		{ '@type': 'Country', name: 'France' },
+	],
+	availableLanguage: ['fr', 'en', 'es'],
+	priceRange: `${euros(Math.min(...amounts))}–${euros(Math.max(...amounts))}`,
+	founder: { '@type': 'Person', name: site.owner },
+};
 ---
 
 <Layout lang={lang} title={t('home.meta.title')} description={t('home.meta.description')}>
+	<script slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 	<GoldenThread />
 	<Hero lang={lang} />
 	<Proof lang={lang} />

@@ -1,0 +1,144 @@
+---
+// Dev-only: the 1200×630 share image of the home, one per language (/og, /en/og, /es/og).
+// scripts/og-images.sh screenshots it into public/og/home-<lang>.png. Never built in production.
+import '@fontsource-variable/fraunces';
+import '@fontsource-variable/inter';
+import '../../styles/tokens.css';
+import '../../styles/base.css';
+import { Image } from 'astro:assets';
+import logo from '../../assets/arsomnia-logo.png';
+import { drawing, inkStrokes } from '../../lib/ink';
+import { useTranslations, type Lang } from '../../i18n/utils';
+
+export function getStaticPaths() {
+	if (import.meta.env.PROD) return [];
+	return [
+		{ params: { locale: undefined }, props: { lang: 'fr' as Lang } },
+		{ params: { locale: 'en' }, props: { lang: 'en' as Lang } },
+		{ params: { locale: 'es' }, props: { lang: 'es' as Lang } },
+	];
+}
+
+const { lang } = Astro.props as { lang: Lang };
+const t = useTranslations(lang);
+const [before, accent = '', after = ''] = t('home.hero.title').split('*');
+const strokes = inkStrokes();
+---
+
+<!doctype html>
+<html lang={lang}>
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="robots" content="noindex" />
+		<title>OG image</title>
+	</head>
+	<body>
+		<main class="og">
+			<div class="og__text">
+				<p class="og__eyebrow">{t('home.hero.eyebrow')}</p>
+				<h1 class="og__title">
+					{before}<span class="accent">{accent}<svg
+							class="accent-line"
+							viewBox="0 0 100 12"
+							preserveAspectRatio="none"
+							aria-hidden="true"
+							><path d="M2 8.5C18 4.5 34 9.5 52 6.5S84 3.5 98 7" /></svg
+						></span>{after}
+				</h1>
+				<p class="og__brand">
+					<Image src={logo} alt="" width={44} height={44} />
+					<span>arsomnia<span class="og__domain">.dev</span></span>
+				</p>
+			</div>
+			<svg class="og__art" viewBox={`0 0 ${drawing.w} ${drawing.h}`} aria-hidden="true">
+				<g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+					{strokes.map((s) => <path stroke-width={s.width} d={s.d} />)}
+				</g>
+			</svg>
+		</main>
+	</body>
+</html>
+
+<style>
+	:global(html),
+	:global(body) {
+		width: 1200px;
+		height: 630px;
+		min-height: 0;
+		overflow: hidden;
+	}
+
+	/* The dev toolbar must not end up in the screenshot. */
+	:global(astro-dev-toolbar) {
+		display: none !important;
+	}
+
+	.og {
+		display: grid;
+		grid-template-columns: 560px 1fr;
+		align-items: center;
+		gap: 24px;
+		width: 1200px;
+		height: 630px;
+		padding: 0 56px 0 80px;
+	}
+
+	.og__eyebrow {
+		margin-bottom: 18px;
+		color: var(--ink-soft);
+		font-size: 19px;
+		font-weight: 550;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+	}
+
+	.og__title {
+		font-size: 76px;
+		font-weight: 520;
+		line-height: 1.04;
+		letter-spacing: -0.02em;
+	}
+
+	.accent {
+		position: relative;
+		white-space: nowrap;
+	}
+
+	.accent-line {
+		position: absolute;
+		left: -2%;
+		bottom: -0.12em;
+		width: 104%;
+		height: 0.24em;
+		overflow: visible;
+	}
+
+	.accent-line path {
+		fill: none;
+		stroke: var(--gold);
+		stroke-width: 5px;
+		stroke-linecap: round;
+		vector-effect: non-scaling-stroke;
+	}
+
+	.og__brand {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		margin-top: 56px;
+		font-family: var(--font-serif);
+		font-size: 30px;
+		font-weight: 600;
+	}
+
+	.og__domain {
+		color: var(--ink-soft);
+		font-weight: 400;
+	}
+
+	.og__art {
+		width: 100%;
+		max-height: 560px;
+		color: var(--ink);
+	}
+</style>
