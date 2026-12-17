@@ -80,24 +80,8 @@
     }
   },
   {
-    "id": "ai",
-    "order": 6,
-    "en": {
-      "q": "Do you use AI?",
-      "a": "Yes, for the technical parts. That gives me more time for what matters: your words, your images and the details. The design choices stay human."
-    },
-    "fr": {
-      "q": "Utilisez-vous l’IA ?",
-      "a": "Oui, pour la partie technique. Ça me laisse plus de temps pour ce qui compte : vos mots, vos images et les détails. Les choix de design restent humains."
-    },
-    "es": {
-      "q": "¿Usas IA?",
-      "a": "Sí, para la parte técnica. Así tengo más tiempo para lo que importa: tus palabras, tus imágenes y los detalles. Las decisiones de diseño siguen siendo humanas."
-    }
-  },
-  {
     "id": "remote",
-    "order": 7,
+    "order": 6,
     "en": {
       "q": "Do you work outside Toulouse?",
       "a": "Yes, remotely, in three languages. For photo shoots and interviews, I travel."
