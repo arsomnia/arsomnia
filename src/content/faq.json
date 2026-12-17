@@ -1,0 +1,98 @@
+[
+  {
+    "id": "cost",
+    "order": 1,
+    "en": {
+      "q": "How much does a website cost?",
+      "a": "From €900. I recommend Complet, at €1,500, where I write the texts. Every project gets a fixed quote after a free call."
+    },
+    "fr": {
+      "q": "Combien coûte un site ?",
+      "a": "À partir de 900 €. Je recommande Complet, à 1 500 €, où j’écris les textes. Chaque projet reçoit un devis fixe après un appel gratuit."
+    },
+    "es": {
+      "q": "¿Cuánto cuesta una web?",
+      "a": "Desde 900 €. Te recomiendo Complet, a 1.500 €, donde escribo yo los textos. Cada proyecto recibe un presupuesto cerrado tras una llamada gratuita."
+    }
+  },
+  {
+    "id": "time",
+    "order": 2,
+    "en": {
+      "q": "How long does it take?",
+      "a": "2 weeks for most sites, once we’ve done the interview."
+    },
+    "fr": {
+      "q": "Combien de temps cela prend-il ?",
+      "a": "2 semaines pour la plupart des sites, une fois l’entretien fait."
+    },
+    "es": {
+      "q": "¿Cuánto tarda?",
+      "a": "2 semanas para la mayoría de las webs, una vez hecha la entrevista."
+    }
+  },
+  {
+    "id": "texts",
+    "order": 3,
+    "en": {
+      "q": "Do I have to write the texts?",
+      "a": "No. We talk for an hour, and I write them from your answers. You read them and correct what doesn’t sound like you."
+    },
+    "fr": {
+      "q": "Dois-je écrire les textes ?",
+      "a": "Non. On parle pendant une heure, et je les écris à partir de vos réponses. Vous les relisez et corrigez ce qui ne vous ressemble pas."
+    },
+    "es": {
+      "q": "¿Tengo que escribir los textos?",
+      "a": "No. Hablamos una hora y los escribo a partir de tus respuestas. Tú los lees y corriges lo que no suene a ti."
+    }
+  },
+  {
+    "id": "owner",
+    "order": 4,
+    "en": {
+      "q": "Who owns the site?",
+      "a": "You do: domain, content and code."
+    },
+    "fr": {
+      "q": "À qui appartient le site ?",
+      "a": "À vous : le domaine, les contenus et le code."
+    },
+    "es": {
+      "q": "¿De quién es la web?",
+      "a": "Tuya: el dominio, los contenidos y el código."
+    }
+  },
+  {
+    "id": "update",
+    "order": 5,
+    "en": {
+      "q": "Can I update it myself?",
+      "a": "Yes. Or I do it for you, at a fixed price per change. No subscription."
+    },
+    "fr": {
+      "q": "Puis-je le mettre à jour moi-même ?",
+      "a": "Oui. Ou je m’en occupe pour vous, à prix fixe par modification. Pas d’abonnement."
+    },
+    "es": {
+      "q": "¿Puedo actualizarla yo mismo?",
+      "a": "Sí. O me ocupo yo, a precio fijo por cambio. Sin suscripción."
+    }
+  },
+  {
+    "id": "remote",
+    "order": 6,
+    "en": {
+      "q": "Do you work outside Toulouse?",
+      "a": "Yes, remotely, in three languages. For photo shoots and interviews, I travel."
+    },
+    "fr": {
+      "q": "Travaillez-vous en dehors de Toulouse ?",
+      "a": "Oui, à distance, en trois langues. Pour les photos et les entretiens, je me déplace."
+    },
+    "es": {
+      "q": "¿Trabajas fuera de Toulouse?",
+      "a": "Sí, en remoto y en tres idiomas. Para las fotos y las entrevistas, me desplazo."
+    }
+  }
+]

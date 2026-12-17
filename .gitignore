@@ -22,3 +22,6 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# Full-size source photos (too large for git; the site uses the cropped copies in src/assets)
+assets-incoming/buscando-a-hopper/photos/

@@ -1,0 +1,166 @@
+[
+  {
+    "id": "call",
+    "order": 1,
+    "price": { "amount": 0, "from": false, "quoted": false },
+    "en": {
+      "name": "Free call",
+      "audience": "Everyone",
+      "includes": ["30 minutes: your project, what you need, a ballpark price"],
+      "timeline": "Within the week"
+    },
+    "fr": {
+      "name": "Appel gratuit",
+      "audience": "Tout le monde",
+      "includes": ["30 minutes : votre projet, ce dont vous avez besoin, un ordre de prix"],
+      "timeline": "Dans la semaine"
+    },
+    "es": {
+      "name": "Llamada gratuita",
+      "audience": "Para todos",
+      "includes": ["30 minutos: tu proyecto, lo que necesitas, un precio aproximado"],
+      "timeline": "Dentro de la semana"
+    }
+  },
+  {
+    "id": "essentiel",
+    "order": 2,
+    "price": { "amount": 900, "from": false, "quoted": false },
+    "en": {
+      "name": "Essentiel",
+      "audience": "You have your texts and photos",
+      "includes": [
+        "1 page, with your content",
+        "Designed for phones first",
+        "Contact",
+        "Domain and hosting in your name"
+      ],
+      "timeline": "1–2 weeks"
+    },
+    "fr": {
+      "name": "Essentiel",
+      "audience": "Vous avez vos textes et vos photos",
+      "includes": [
+        "1 page, avec vos contenus",
+        "Pensé d’abord pour le mobile",
+        "Contact",
+        "Domaine et hébergement à votre nom"
+      ],
+      "timeline": "1 à 2 semaines"
+    },
+    "es": {
+      "name": "Essentiel",
+      "audience": "Tienes tus textos y tus fotos",
+      "includes": [
+        "1 página, con tu contenido",
+        "Pensada primero para el móvil",
+        "Contacto",
+        "Dominio y alojamiento a tu nombre"
+      ],
+      "timeline": "1–2 semanas"
+    }
+  },
+  {
+    "id": "complet",
+    "order": 3,
+    "featured": true,
+    "price": { "amount": 1500, "from": false, "quoted": false },
+    "en": {
+      "name": "Complet",
+      "audience": "You don’t have time to write it",
+      "includes": [
+        "A 1-hour interview",
+        "I write the copy",
+        "I choose and edit your photos",
+        "Up to 5 pages",
+        "Basic SEO",
+        "Google Business profile check",
+        "Domain and hosting in your name"
+      ],
+      "timeline": "2 weeks"
+    },
+    "fr": {
+      "name": "Complet",
+      "audience": "Vous n’avez pas le temps de l’écrire",
+      "includes": [
+        "Un entretien d’une heure",
+        "J’écris les textes",
+        "Je choisis et retouche vos photos",
+        "Jusqu’à 5 pages",
+        "Référencement de base",
+        "Vérification de votre fiche Google Business",
+        "Domaine et hébergement à votre nom"
+      ],
+      "timeline": "2 semaines"
+    },
+    "es": {
+      "name": "Complet",
+      "audience": "No tienes tiempo para escribirla",
+      "includes": [
+        "Una entrevista de 1 hora",
+        "Escribo los textos",
+        "Elijo y retoco tus fotos",
+        "Hasta 5 páginas",
+        "SEO básico",
+        "Revisión de tu ficha de Google Business",
+        "Dominio y alojamiento a tu nombre"
+      ],
+      "timeline": "2 semanas"
+    }
+  },
+  {
+    "id": "complet-photos",
+    "order": 4,
+    "price": { "amount": 2400, "from": false, "quoted": false },
+    "en": {
+      "name": "Complet + photos",
+      "audience": "You need images too",
+      "includes": [
+        "Everything in Complet",
+        "A half-day photo shoot (Toulouse area)",
+        "A contact or booking form"
+      ],
+      "timeline": "2–3 weeks"
+    },
+    "fr": {
+      "name": "Complet + photos",
+      "audience": "Il vous faut aussi des images",
+      "includes": [
+        "Tout ce qu’il y a dans Complet",
+        "Une demi-journée de photos (région toulousaine)",
+        "Un formulaire de contact ou de réservation"
+      ],
+      "timeline": "2 à 3 semaines"
+    },
+    "es": {
+      "name": "Complet + fotos",
+      "audience": "También necesitas imágenes",
+      "includes": [
+        "Todo lo de Complet",
+        "Media jornada de fotos (zona de Toulouse)",
+        "Un formulario de contacto o de reservas"
+      ],
+      "timeline": "2–3 semanas"
+    }
+  },
+  {
+    "id": "custom",
+    "order": 5,
+    "price": { "amount": 0, "from": false, "quoted": true },
+    "en": {
+      "name": "Custom",
+      "audience": "An idea that fits no package: a tool, a game, an interactive experience (like Vagari)",
+      "includes": ["Scoped together"]
+    },
+    "fr": {
+      "name": "Sur mesure",
+      "audience": "Une idée qui ne rentre dans aucune offre : un outil, un jeu, une expérience interactive (comme Vagari)",
+      "includes": ["Défini ensemble"]
+    },
+    "es": {
+      "name": "A medida",
+      "audience": "Una idea que no encaja en ninguna oferta: una herramienta, un juego, una experiencia interactiva (como Vagari)",
+      "includes": ["Lo definimos juntos"]
+    }
+  }
+]

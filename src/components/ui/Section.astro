@@ -1,0 +1,64 @@
+---
+/** A page section: heading + optional intro + content, with consistent rhythm. */
+type Props = {
+	id?: string;
+	title?: string;
+	intro?: string;
+	tone?: 'paper' | 'paper-2';
+	width?: 'wrap' | 'narrow';
+	headingLevel?: 2 | 3;
+	class?: string;
+};
+
+const { id, title, intro, tone = 'paper', width = 'wrap', headingLevel = 2, class: className } = Astro.props;
+const Heading = `h${headingLevel}` as 'h2' | 'h3';
+const headingId = title ? `${id ?? 'section'}-title` : undefined;
+---
+
+<section
+	id={id}
+	class:list={['section', `section--${tone}`, className]}
+	aria-labelledby={headingId}
+>
+	<div class:list={['wrap', { 'section--narrow': width === 'narrow' }]}>
+		{
+			(title || intro) && (
+				<header class="section__head">
+					{title && (
+						<Heading id={headingId} class="section__title">
+							{title}
+						</Heading>
+					)}
+					{intro && <p class="section__intro">{intro}</p>}
+				</header>
+			)
+		}
+		<slot />
+	</div>
+</section>
+
+<style>
+	.section {
+		padding-block: var(--space-2xl);
+	}
+
+	.section--paper-2 {
+		background: var(--paper-2);
+	}
+
+	.section--narrow {
+		max-width: calc(var(--wrap-narrow) + 2 * var(--gutter));
+	}
+
+	.section__head {
+		max-width: var(--measure);
+		margin-bottom: var(--space-xl);
+	}
+
+	.section__intro {
+		margin-top: var(--space-s);
+		color: var(--ink-soft);
+		font-size: var(--step-1);
+		line-height: 1.5;
+	}
+</style>

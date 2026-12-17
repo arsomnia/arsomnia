@@ -1,0 +1,154 @@
+---
+// 6. Offers: three packages and a custom card. Prices come from src/content/offers.json only.
+// The free call has no card: it is step 1 of "How it works" and the booking link under the form.
+import Section from '../../ui/Section.astro';
+import Card from '../../ui/Card.astro';
+import Button from '../../ui/Button.astro';
+import { getOffers } from '../../../lib/content';
+import { formatPrice } from '../../../lib/offers';
+import { localizePath, useTranslations, type Lang } from '../../../i18n/utils';
+
+type Props = { lang: Lang };
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+const shown = ['essentiel', 'complet', 'complet-photos', 'custom'];
+const offers = (await getOffers(lang)).filter((offer) => shown.includes(offer.id));
+const home = localizePath('/', lang);
+---
+
+<Section id="offers" title={t('home.offers.title')} intro={t('home.offers.line')} tone="paper-2">
+	<ul class="offers" role="list">
+		{
+			offers.map((offer) => (
+				<li class:list={{ 'offers__wide': offer.price.quoted }}>
+					<Card
+						title={offer.name}
+						tone="paper"
+						id={`offer-${offer.id}`}
+						class:list={['offer', { 'offer--featured': offer.featured }]}
+					>
+						{offer.featured && <p class="offer__tag">{t('home.offers.recommended')}</p>}
+						<p class="offer__price">{formatPrice(offer.price, lang)}</p>
+						<p class="offer__audience">{offer.audience}</p>
+						<ul class="offer__includes" role="list">
+							{offer.includes.map((item) => <li>{item}</li>)}
+						</ul>
+						{offer.timeline && (
+							<p class="offer__timeline">
+								{t('home.offers.timeline')} {offer.timeline}
+							</p>
+						)}
+						<Button
+							slot="footer"
+							href={`${home}?offer=${offer.id}#contact`}
+							variant={offer.featured ? 'primary' : 'secondary'}
+							size="sm"
+						>
+							{t('home.offers.cta')}
+						</Button>
+					</Card>
+				</li>
+			))
+		}
+	</ul>
+	<div class="offers__foot">
+		<p>{t('home.offers.included')}</p>
+		<p>{t('home.offers.after')}</p>
+		<p class="muted">{t('home.offers.vat')}</p>
+	</div>
+</Section>
+
+<style>
+	.offers {
+		display: grid;
+		gap: var(--space-m);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.offers > li {
+		display: grid;
+	}
+
+	@media (min-width: 900px) {
+		.offers {
+			grid-template-columns: repeat(3, 1fr);
+		}
+
+		/* The custom card spans the row under the three packages. */
+		.offers > li.offers__wide {
+			grid-column: 1 / -1;
+		}
+	}
+
+	/* Recommended package: a gold rule on top (a highlight, not text). */
+	.offers :global(.offer--featured) {
+		border-color: var(--line-strong);
+		box-shadow: inset 0 3px 0 var(--gold);
+	}
+
+	.offer__tag {
+		justify-self: start;
+		width: fit-content;
+		margin-bottom: var(--space-3xs);
+		padding-bottom: 0.15rem;
+		border-bottom: 2px solid var(--gold);
+		color: var(--ink);
+		font-size: var(--step--1);
+		font-weight: 600;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+	}
+
+	.offer__price {
+		font-family: var(--font-serif);
+		font-size: var(--step-2);
+		font-weight: 500;
+		line-height: 1.1;
+		color: var(--ink);
+	}
+
+	.offer__audience {
+		color: var(--ink);
+	}
+
+	.offer__includes {
+		display: grid;
+		gap: 0.3rem;
+		margin: var(--space-2xs) 0 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.offer__includes li {
+		position: relative;
+		padding-left: 1.1rem;
+	}
+
+	/* Small gold mark instead of a bullet: a highlight, not text. */
+	.offer__includes li::before {
+		content: '';
+		position: absolute;
+		left: 0;
+		top: 0.65em;
+		width: 0.45rem;
+		height: 2px;
+		background: var(--gold);
+	}
+
+	.offer__timeline {
+		margin-top: var(--space-2xs);
+		font-size: var(--step--1);
+	}
+
+	.offers__foot {
+		display: grid;
+		gap: var(--space-2xs);
+		max-width: 46rem;
+		margin-top: var(--space-l);
+		color: var(--ink-soft);
+		font-size: var(--step--1);
+	}
+</style>

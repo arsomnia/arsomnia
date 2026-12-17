@@ -1,0 +1,221 @@
+---
+// One project, as on /work and the home "Selected work". Data: the `projects` collection.
+import { Image, Picture } from 'astro:assets';
+import InkFragment from './InkFragment.astro';
+import Todo from './ui/Todo.astro';
+import type { Project } from '../lib/content';
+import { useTranslations, type Lang } from '../i18n/utils';
+
+type Props = { project: Project; lang: Lang; headingLevel?: 2 | 3 };
+const { project, lang, headingLevel = 3 } = Astro.props;
+const t = useTranslations(lang);
+const Heading = `h${headingLevel}` as 'h2' | 'h3';
+
+const { slug, name, kind, sector, location, summary, url, testimonial, images } = project;
+const desktop = images?.desktop;
+const mobile = images?.mobile;
+const logo = images?.logo; // when the client prefers no screenshots
+const meta = [sector, location].filter(Boolean).join(' · ');
+---
+
+<article class="project" id={slug}>
+	<div class:list={['project__media', { 'project__media--ink': !desktop }]}>
+		{
+			desktop ? (
+				<Picture
+					src={desktop}
+					alt=""
+					formats={['avif', 'webp']}
+					widths={[480, 720, 1080]}
+					sizes="(min-width: 900px) 45vw, 92vw"
+					width={1080}
+					fallbackFormat="jpg"
+					class="project__desktop"
+					loading="lazy"
+					decoding="async"
+				/>
+			) : logo ? (
+				<Image src={logo} alt={name} width={logo.width} class="project__logo" loading="lazy" decoding="async" />
+			) : (
+				<>
+					<InkFragment name="boots" class="project__ink" />
+					<Todo label={`screenshots for ${name}`} class="project__todo" />
+				</>
+			)
+		}
+		{
+			mobile && (
+				<Picture
+					src={mobile}
+					alt=""
+					formats={['avif', 'webp']}
+					widths={[140, 280]}
+					sizes="140px"
+					width={280}
+					fallbackFormat="jpg"
+					class="project__mobile"
+					loading="lazy"
+					decoding="async"
+				/>
+			)
+		}
+	</div>
+
+	<div class="project__body">
+		<p class="project__meta">
+			<span class:list={['project__tag', `project__tag--${kind}`]}>{kind === 'client' ? t('project.client') : t('project.studio')}</span>
+			{meta && <span>{meta}</span>}
+		</p>
+		<Heading class="project__name">{name}</Heading>
+		<p class="project__summary">{summary}</p>
+		{
+			testimonial &&
+				(testimonial.placeholder ? (
+					<Todo label={testimonial.quote} />
+				) : (
+					<blockquote class="project__quote">
+						<p>“{testimonial.quote}”</p>
+						{(testimonial.name || testimonial.role) && (
+							<footer>{[testimonial.name, testimonial.role].filter(Boolean).join(', ')}</footer>
+						)}
+					</blockquote>
+				))
+		}
+		{
+			url && (
+				<a class="project__link" href={url} target="_blank" rel="noopener">
+					{t('project.visit')} <span aria-hidden="true">↗</span>
+				</a>
+			)
+		}
+	</div>
+</article>
+
+<style>
+	.project {
+		display: grid;
+		gap: var(--space-m);
+		align-content: start;
+	}
+
+	/* Desktop screenshot with the phone one overlapping its bottom-right corner. */
+	.project__media {
+		position: relative;
+		aspect-ratio: 16 / 10;
+		margin-right: 7%;
+		margin-bottom: 6%;
+	}
+
+	.project__media :global(.project__desktop) {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		object-position: top;
+		border: 1px solid var(--line-strong);
+		background: var(--paper-2);
+	}
+
+	.project__media :global(.project__mobile) {
+		position: absolute;
+		right: -7%;
+		bottom: -6%;
+		width: 24%;
+		height: auto;
+		aspect-ratio: 390 / 844;
+		object-fit: cover;
+		object-position: top;
+		border: 1px solid var(--ink);
+		border-radius: 10px;
+		box-shadow: 0 10px 24px rgb(22 21 19 / 0.18);
+		background: var(--paper);
+	}
+
+	.project__media--ink {
+		display: grid;
+		place-items: center;
+		padding: 6%;
+		border: 1px solid var(--line);
+		background: var(--paper-2);
+	}
+
+	.project__media--ink :global(.project__logo) {
+		width: min(60%, 250px);
+		height: auto;
+		mix-blend-mode: multiply; /* logo files may have a white background */
+	}
+
+	.project__media--ink :global(.project__todo) {
+		position: absolute;
+		top: var(--space-xs);
+		left: var(--space-xs);
+	}
+
+	.project__media--ink :global(.project__ink) {
+		max-width: 72%;
+		max-height: 100%;
+	}
+
+	.project__body {
+		display: grid;
+		gap: var(--space-xs);
+		justify-items: start;
+	}
+
+	.project__meta {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.35rem 0.75rem;
+		color: var(--ink-soft);
+		font-size: var(--step--1);
+	}
+
+	.project__tag {
+		padding: 0.1rem 0.5rem;
+		border: 1px solid var(--ink);
+		color: var(--ink);
+		font-weight: 550;
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+		font-size: 0.75rem;
+	}
+
+	.project__tag--client {
+		background: var(--ink);
+		color: var(--paper);
+	}
+
+	.project__name {
+		font-size: var(--step-2);
+	}
+
+	.project__summary {
+		color: var(--ink-soft);
+		max-width: 34rem;
+	}
+
+	.project__quote {
+		margin: var(--space-2xs) 0;
+		padding-left: var(--space-s);
+		border-left: 2px solid var(--gold);
+	}
+
+	.project__quote footer {
+		margin-top: 0.25rem;
+		color: var(--ink-soft);
+		font-size: var(--step--1);
+	}
+
+	.project__link {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.35em;
+		min-height: 2.75rem;
+		font-weight: 550;
+	}
+
+	.project__link:hover {
+		text-decoration-color: var(--gold);
+		text-decoration-thickness: 2px;
+	}
+</style>

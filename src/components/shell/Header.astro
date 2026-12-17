@@ -1,0 +1,267 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../../assets/arsomnia-logo.png';
+import Button from '../ui/Button.astro';
+import LangSwitch from './LangSwitch.astro';
+import { localizePath, useTranslations, type Lang } from '../../i18n/utils';
+
+type Props = { lang: Lang };
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+// One page at launch: the nav points to sections of the home (brief §11.1).
+// Written with the home path so the links also work from the legal page.
+const home = localizePath('/', lang);
+const items = [
+	{ href: `${home}#work`, label: t('nav.work') },
+	{ href: `${home}#offers`, label: t('nav.offers') },
+	{ href: `${home}#about`, label: t('nav.about') },
+];
+---
+
+<header class="site-header">
+	<div class="wrap header-inner">
+		<a href={localizePath('/', lang)} class="brand">
+			<Image src={logo} alt="" width={36} height={36} densities={[1, 2]} class="brand-mark" loading="eager" />
+			<span class="brand-name">arsomnia</span>
+		</a>
+
+		<nav class="nav-desktop" aria-label={t('a11y.nav')}>
+			<ul role="list">
+				{
+					items.map((item) => (
+						<li>
+							<a href={item.href}>{item.label}</a>
+						</li>
+					))
+				}
+			</ul>
+		</nav>
+
+		<LangSwitch lang={lang} class="lang-desktop" />
+
+		<Button href={`${home}#contact`} size="sm" class="header-book">{t('nav.book')}</Button>
+
+		<button class="menu-btn" type="button" popovertarget="site-menu" aria-label={t('nav.menu')}>
+			<svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
+				<path d="M2 6.5h18M2 11h18M2 15.5h18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path>
+			</svg>
+		</button>
+	</div>
+
+	<!-- Mobile menu: native popover, so it opens and closes (Esc, outside tap) without JS. -->
+	<div id="site-menu" class="menu-panel" popover>
+		<div class="menu-top">
+			<span class="menu-title">{t('nav.menu')}</span>
+			<button class="menu-close" type="button" popovertarget="site-menu" popovertargetaction="hide" aria-label={t('a11y.close')}>
+				<svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
+					<path d="M4 4l14 14M18 4L4 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path>
+				</svg>
+			</button>
+		</div>
+		<nav aria-label={t('a11y.nav')}>
+			<ul role="list" class="menu-list">
+				{
+					items.map((item) => (
+						<li>
+							<a href={item.href}>{item.label}</a>
+						</li>
+					))
+				}
+			</ul>
+		</nav>
+		<LangSwitch lang={lang} class="menu-lang" />
+	</div>
+</header>
+
+<script>
+	// A tap on an anchor in the mobile menu scrolls the page, but the popover would stay open on top of it.
+	const menu = document.getElementById('site-menu');
+	menu?.addEventListener('click', (event) => {
+		if ((event.target as Element).closest('a[href*="#"]')) menu.hidePopover();
+	});
+</script>
+
+<style>
+	.site-header {
+		position: sticky;
+		top: 0;
+		z-index: 1000;
+		background: rgb(243 240 232 / 0.94);
+		border-bottom: 1px solid var(--line);
+	}
+
+	@supports (backdrop-filter: blur(8px)) {
+		.site-header {
+			background: rgb(243 240 232 / 0.82);
+			backdrop-filter: blur(8px);
+		}
+	}
+
+	.header-inner {
+		display: flex;
+		align-items: center;
+		gap: var(--space-xs);
+		min-height: var(--header-h);
+	}
+
+	.brand {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.6rem;
+		min-height: 2.75rem;
+		margin-right: auto;
+		color: var(--ink);
+		text-decoration: none;
+		font-family: var(--font-serif);
+		font-size: 1.3rem;
+		font-weight: 600;
+		letter-spacing: -0.01em;
+	}
+
+	.brand-mark {
+		width: 34px;
+		height: 34px;
+		filter: brightness(0);
+	}
+
+	/* Mobile: mark only, the name stays for screen readers. */
+	.brand-name {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip: rect(0 0 0 0);
+		white-space: nowrap;
+	}
+
+	.nav-desktop,
+	.header-inner :global(.lang-desktop) {
+		display: none;
+	}
+
+	.menu-btn,
+	.menu-close {
+		display: inline-grid;
+		place-items: center;
+		width: 2.75rem;
+		height: 2.75rem;
+		padding: 0;
+		border: 1px solid transparent;
+		background: none;
+		color: var(--ink);
+		cursor: pointer;
+	}
+
+	.menu-btn:hover,
+	.menu-close:hover {
+		border-color: var(--line-strong);
+	}
+
+	/* --- Mobile menu panel --- */
+	.menu-panel {
+		position: fixed;
+		inset: 0 0 auto auto;
+		width: min(100%, 22rem);
+		height: 100vh;
+		height: 100dvh;
+		margin: 0;
+		padding: var(--space-xs) var(--gutter) var(--space-l);
+		border: 0;
+		border-left: 1px solid var(--line);
+		background: var(--paper);
+		color: var(--ink);
+		overflow-y: auto;
+	}
+
+	.menu-panel::backdrop {
+		background: rgb(22 21 19 / 0.25);
+	}
+
+	.menu-panel:popover-open {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-l);
+	}
+
+	.menu-top {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		min-height: calc(var(--header-h) - var(--space-xs));
+	}
+
+	.menu-title {
+		font-size: var(--step--1);
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--ink-soft);
+	}
+
+	.menu-list a {
+		display: block;
+		padding: var(--space-xs) 0;
+		border-bottom: 1px solid var(--line);
+		font-family: var(--font-serif);
+		font-size: var(--step-2);
+		text-decoration: none;
+	}
+
+	.menu-panel :global(.menu-lang) {
+		margin-left: -0.75rem;
+	}
+
+	/* --- Desktop --- */
+	@media (min-width: 900px) {
+		.header-inner {
+			gap: var(--space-m);
+		}
+
+		.brand-name {
+			position: static;
+			width: auto;
+			height: auto;
+			overflow: visible;
+			clip: auto;
+		}
+
+		.nav-desktop {
+			display: block;
+		}
+
+		.nav-desktop ul {
+			display: flex;
+			gap: clamp(0.75rem, 2vw, 2rem);
+			margin: 0;
+		}
+
+		.nav-desktop a {
+			display: inline-flex;
+			align-items: center;
+			min-height: 2.75rem;
+			color: var(--ink-soft);
+			text-decoration: none;
+			font-weight: 500;
+		}
+
+		.nav-desktop a:hover {
+			color: var(--ink);
+		}
+
+		.nav-desktop a:hover {
+			text-decoration: underline;
+			text-decoration-color: var(--gold);
+			text-decoration-thickness: 2px;
+			text-underline-offset: 0.3em;
+		}
+
+		.header-inner :global(.lang-desktop) {
+			display: flex;
+		}
+
+		.menu-btn,
+		.menu-panel {
+			display: none !important;
+		}
+	}
+</style>

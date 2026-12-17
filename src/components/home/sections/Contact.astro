@@ -1,0 +1,200 @@
+---
+// 11. Contact. A plain Formspree POST: works without JS.
+// With JS, ?type=artist and ?offer=<id> (from the Who and Offers sections) preselect the form.
+import Section from '../../ui/Section.astro';
+import Button from '../../ui/Button.astro';
+import { site } from '../../../config';
+import { getOffers } from '../../../lib/content';
+import { useTranslations, type Lang } from '../../../i18n/utils';
+
+type Props = { lang: Lang };
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+// Option values stay in English and stable: ?type=artist must keep working in every language.
+const types = ['restaurant', 'event', 'outdoor', 'artist', 'other'];
+// Budget values are readable in the Formspree email: "900-1500" means €900–1,500.
+const budgets = ['under-900', '900-1500', '1500-2500', 'over-2500', 'unsure'];
+
+/** The budget range an offer's price falls in. €1,500 counts as "1,500–2,500". Quoted offers: none. */
+const budgetFor = ({ amount, quoted }: { amount: number; quoted: boolean }) => {
+	if (quoted || amount === 0) return '';
+	if (amount < 900) return 'under-900';
+	if (amount < 1500) return '900-1500';
+	if (amount <= 2500) return '1500-2500';
+	return 'over-2500';
+};
+// Offers a visitor can arrive with, for the preselect script. Names and prices come from offers.json.
+const offers = Object.fromEntries(
+	(await getOffers(lang)).filter((o) => o.id !== 'call').map((o) => [o.id, { name: o.name, budget: budgetFor(o.price) }]),
+);
+---
+
+<Section id="contact" title={t('home.contact.title')} intro={t('home.contact.intro')} width="narrow" tone="paper-2">
+	<form class="form" action={site.formEndpoint} method="POST" data-offers={JSON.stringify(offers)}>
+		<input type="hidden" name="_subject" value={`arsomnia: new project (${lang.toUpperCase()})`} />
+		<input type="hidden" name="language" value={lang} />
+		<input type="hidden" name="offer" value="" />
+		<p class="form__offer field--wide" hidden>{t('home.contact.offer')} <strong></strong></p>
+		<!-- Honeypot: humans never see or fill this. -->
+		<div class="form__trap" aria-hidden="true">
+			<label for="contact-gotcha">Leave empty</label>
+			<input type="text" id="contact-gotcha" name="_gotcha" tabindex="-1" autocomplete="off" />
+		</div>
+
+		<div class="field">
+			<label for="contact-name">{t('home.contact.name')}</label>
+			<input id="contact-name" name="name" type="text" autocomplete="name" required />
+		</div>
+		<div class="field">
+			<label for="contact-email">{t('home.contact.email')}</label>
+			<input id="contact-email" name="email" type="email" autocomplete="email" required />
+		</div>
+		<div class="field">
+			<label for="contact-type">{t('home.contact.type')}</label>
+			<select id="contact-type" name="type">
+				<option value="">{t('home.contact.choose')}</option>
+				{types.map((value) => <option value={value}>{t(`home.contact.t_${value}`)}</option>)}
+			</select>
+		</div>
+		<div class="field">
+			<label for="contact-budget">{t('home.contact.budget')}</label>
+			<select id="contact-budget" name="budget">
+				<option value="">{t('home.contact.choose')}</option>
+				{budgets.map((value) => <option value={value}>{t(`home.contact.b_${value.replaceAll('-', '_')}`)}</option>)}
+			</select>
+		</div>
+		<div class="field field--wide">
+			<label for="contact-when">
+				{t('home.contact.when')} <span class="muted">({t('home.contact.optional')})</span>
+			</label>
+			<input id="contact-when" name="when" type="text" placeholder={t('home.contact.when_ph')} />
+		</div>
+		<div class="field field--wide">
+			<label for="contact-message">{t('home.contact.message')}</label>
+			<textarea id="contact-message" name="message" rows="6" placeholder={t('home.contact.message_ph')} required
+			></textarea>
+		</div>
+
+		<div class="form__actions field--wide">
+			<Button type="submit" arrow>{t('home.contact.submit')}</Button>
+			<Button href={site.bookingUrl} variant="link">{t('home.contact.call')}</Button>
+		</div>
+	</form>
+</Section>
+
+<script>
+	// Preselect from the URL. Only values that exist in the form are accepted.
+	const form = document.querySelector<HTMLFormElement>('#contact form');
+	if (form) {
+		const params = new URLSearchParams(location.search);
+		const type = params.get('type');
+		const typeSelect = form.querySelector<HTMLSelectElement>('#contact-type');
+		if (type && typeSelect && [...typeSelect.options].some((o) => o.value === type)) typeSelect.value = type;
+
+		const offers: Record<string, { name: string; budget: string }> = JSON.parse(form.dataset.offers ?? '{}');
+		const id = params.get('offer');
+		const offer = id && Object.hasOwn(offers, id) ? offers[id] : undefined;
+		if (id && offer) {
+			form.querySelector<HTMLInputElement>('input[name="offer"]')!.value = id;
+			const budget = form.querySelector<HTMLSelectElement>('#contact-budget');
+			if (budget && offer.budget) budget.value = offer.budget;
+			const line = form.querySelector<HTMLElement>('.form__offer');
+			if (line) {
+				line.querySelector('strong')!.textContent = offer.name;
+				line.hidden = false;
+			}
+		}
+	}
+</script>
+
+<style>
+	.form {
+		display: grid;
+		gap: var(--space-m);
+	}
+
+	@media (min-width: 640px) {
+		.form {
+			grid-template-columns: 1fr 1fr;
+		}
+
+		.field--wide {
+			grid-column: 1 / -1;
+		}
+	}
+
+	.field {
+		display: grid;
+		gap: 0.4rem;
+	}
+
+	label {
+		font-weight: 550;
+		font-size: var(--step--1);
+	}
+
+	input,
+	select,
+	textarea {
+		width: 100%;
+		min-height: 3rem;
+		padding: 0.7rem 0.85rem;
+		border: 1px solid var(--ink-soft);
+		border-radius: 0;
+		background: var(--paper);
+		color: var(--ink);
+		/* ≥ 16px so iOS does not zoom in on focus */
+		font-size: max(1rem, var(--step-0));
+		line-height: 1.4;
+	}
+
+	textarea {
+		resize: vertical;
+	}
+
+	select {
+		appearance: none;
+		padding-right: 2.5rem;
+		background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23161513' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
+		background-repeat: no-repeat;
+		background-position: right 0.9rem center;
+		cursor: pointer;
+	}
+
+	input::placeholder,
+	textarea::placeholder {
+		color: #6b655b; /* 5.1:1 on paper */
+	}
+
+	input:focus-visible,
+	select:focus-visible,
+	textarea:focus-visible {
+		outline: 2px solid var(--ink);
+		outline-offset: 1px;
+		border-color: var(--ink);
+	}
+
+	.form__actions {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--space-s) var(--space-l);
+		margin-top: var(--space-2xs);
+	}
+
+	.form__offer {
+		margin: 0;
+		padding-left: var(--space-s);
+		border-left: 2px solid var(--gold);
+		color: var(--ink);
+	}
+
+	.form__trap {
+		position: absolute;
+		left: -9999px;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+	}
+</style>

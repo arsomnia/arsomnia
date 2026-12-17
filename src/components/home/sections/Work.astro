@@ -1,0 +1,55 @@
+---
+// 5. Work: every published project, clients first (one page at launch, brief §11.1).
+import Section from '../../ui/Section.astro';
+import ProjectCard from '../../ProjectCard.astro';
+import { getProjects } from '../../../lib/content';
+import { useTranslations, type Lang } from '../../../i18n/utils';
+
+type Props = { lang: Lang };
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+const projects = (await getProjects(lang))
+	.sort((a, b) => Number(b.kind === 'client') - Number(a.kind === 'client') || a.order - b.order);
+// With an odd count the first card runs full width, so 3 cards still make a complete layout.
+const featureFirst = projects.length % 2 === 1;
+---
+
+<Section id="work" title={t('home.work.title')} intro={t('home.work.intro')}>
+	<ul class:list={['work', { 'work--feature': featureFirst }]} role="list">
+		{
+			projects.map((project) => (
+				<li>
+					<ProjectCard project={project} lang={lang} />
+				</li>
+			))
+		}
+	</ul>
+</Section>
+
+<style>
+	.work {
+		display: grid;
+		gap: var(--space-2xl) var(--space-xl);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	@media (min-width: 900px) {
+		.work {
+			grid-template-columns: repeat(2, 1fr);
+		}
+
+		/* Feature: first card spans the row, image left and text right. */
+		.work--feature > li:first-child {
+			grid-column: 1 / -1;
+		}
+
+		.work--feature > li:first-child :global(.project) {
+			grid-template-columns: 1.4fr 1fr;
+			align-items: center;
+			gap: var(--space-xl);
+		}
+	}
+</style>
