@@ -18,9 +18,23 @@ const ox = (VB_W - art.w * k) / 2;
 const X = (x: number) => +(x * k + ox).toFixed(1);
 const Y = (y: number) => +(y * k).toFixed(1);
 
+// A hint of a smile, like in the photo: the mouth lines (inside SMILE.box, drawing units) have their
+// corners lifted by up to SMILE.lift, rising with the square of the distance from the mouth's centre.
+const SMILE = { cx: 501, half: 54, lift: 4, box: [440, 712, 562, 760] };
+const inMouth = (raw: number[]) => {
+	const [x0, y0, x1, y1] = SMILE.box;
+	for (let i = 1; i < raw.length; i += 2) {
+		if (raw[i] < x0 || raw[i] > x1 || raw[i + 1] < y0 || raw[i + 1] > y1) return false;
+	}
+	return true;
+};
+const smile = (raw: number[]) =>
+	raw.map((v, i) => (i > 0 && i % 2 === 0 ? v - SMILE.lift * Math.min(1, ((raw[i - 1] - SMILE.cx) / SMILE.half) ** 2) : v));
+
 // One <path> per pen width, as in lib/ink.ts.
 const groups = new Map<number, string[]>();
-for (const raw of art.paths as number[][]) {
+for (const traced of art.paths as number[][]) {
+	const raw = inMouth(traced) ? smile(traced) : traced;
 	const width = Math.round(raw[0] * 0.82 * k * 20) / 20;
 	let d = `M${X(raw[1])} ${Y(raw[2])}`;
 	for (let i = 3; i < raw.length; i += 2) d += `L${X(raw[i])} ${Y(raw[i + 1])}`;
