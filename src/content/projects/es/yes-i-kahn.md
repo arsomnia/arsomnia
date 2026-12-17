@@ -3,8 +3,8 @@ name: "Yes I Kahn"
 order: 2
 kind: client
 sector: "Eventos y cultura"
-year: 2023
-summary: "Desde 2023 publico los artículos y las noticias de eventos en su web, y la mantengo al día."
+year: 2024
+summary: "Desde 2024 publico sus artículos y noticias de eventos, y mantengo la web viva."
 url: "https://www.yes-i-kahn.com/"
 testimonial:
   quote: "TODO: testimonial from Yes I Kahn (waiting)"
