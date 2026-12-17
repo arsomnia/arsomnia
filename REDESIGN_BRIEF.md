@@ -7,6 +7,11 @@ components `CadavreExquis` (hero drawing) and `GoldenThread` (gold dot animation
 This brief is the source of truth for the redesign. Work in phases (bottom of the file),
 one phase per session, plan first, code after approval.
 
+> **⚠ Revision 2026-12-17 — read §11 first.** §11 (end of this file) overrides anything above
+> that it contradicts: launch scope (one page + legal), offers and prices (no Care plans),
+> hero subline, FAQ, form budgets, and the remaining phases. Sections marked
+> _(superseded 2026-12-17)_ are kept for history only.
+
 ---
 
 ## 1. Why we are redesigning
@@ -52,7 +57,7 @@ AI: never in the hero. One honest FAQ answer (see copy).
 - English copy below is the master. Translate FR and ES naturally (not literally); French
   lines given below are final and must be used as written.
 
-## 4. Sitemap
+## 4. Sitemap _(superseded 2026-12-17 for launch: one page + legal, see §11.1)_
 
 | Path | Page |
 | --- | --- |
@@ -81,13 +86,14 @@ then the studio projects; the layout must look complete with 3 cards.
 
 ## 5. Homepage, in order
 
-1. **Header** — logo · Projects · Services · Artists · About · FR/EN/ES · button "Let's talk".
+1. **Header** _(superseded 2026-12-17, see §11.1)_ — logo · Projects · Services · Artists · About · FR/EN/ES · button "Let's talk".
    FR: Projets · Offres · Artistes · À propos · « Parlons-en ». ES: Proyectos · Servicios · Artistas · Sobre mí · « Hablemos ».
 2. **Hero** (short: eyebrow + H1 + one line + two short buttons. No name, no price in the hero.)
    - Eyebrow (small caps, above H1): FR « Studio indépendant · Toulouse » · EN "Independent studio · Toulouse" · ES "Estudio independiente · Toulouse"
    - H1 FR: « Du carnet à l'écran. » (gold hand-drawn underline under « l'écran »)
    - H1 EN: "From notebook to screen."
    - H1 ES: "Del cuaderno a la pantalla."
+   - _(Line superseded 2026-12-17, see §11.2. H1 and eyebrow unchanged.)_
    - Line FR: « Sites, outils, jeux et expériences interactives pour lieux, événements et artistes. »
    - Line EN: "Websites, tools, games and interactive experiences for venues, events and artists."
    - Line ES: "Webs, herramientas, juegos y experiencias interactivas para espacios, eventos y artistas."
@@ -106,10 +112,10 @@ then the studio projects; the layout must look complete with 3 cards.
 5. **Selected work** — "Recent work" + keep "Don't take my word for it: open them and look around."
    Up to 4 project cards, clients first (same card as /work). Link "All projects →" to /work.
    No Apps/Websites filter.
-6. **Offers** — "Clear packages, clear prices" / « Des offres claires, des prix clairs ».
+6. **Offers** _(superseded 2026-12-17, see §11.3)_ — "Clear packages, clear prices" / « Des offres claires, des prix clairs ».
    Cards: Essentiel €1,500 · Signature from €3,000 · Care from €90/month. Link "All offers, including for artists →".
    Line: "Every project starts with a fixed quote. No hourly surprises."
-7. **How it works** (replaces "How I work" AND the "Simplicity • Speed • Creativity" band):
+7. **How it works** _(superseded 2026-12-17, see §11.4)_ (replaces "How I work" AND the "Simplicity • Speed • Creativity" band):
    1. A free 30-minute call. You tell me about your place or your project. I tell you what I'd build and roughly what it costs.
    2. A fixed quote within 48 hours. Scope, price and timeline, in writing.
    3. Design and build, 2 to 4 weeks. You see progress every week, on a real link.
@@ -118,14 +124,14 @@ then the studio projects; the layout must look complete with 3 cards.
 9. **About preview** — real photo (placeholder until provided) + "Hi, I'm Orlando. I write, I take photos,
    and I build websites. arsomnia comes from ars, art, and insomnia: the ideas that keep you awake.
    You explain your project once, to one person, in French, English or Spanish." → "More about me".
-10. **FAQ** (accordion, `<details>`):
+10. **FAQ** _(superseded 2026-12-17, see §11.5)_ (accordion, `<details>`):
     - How much does a website cost? — From €1,500. Every project gets a fixed quote after a free call.
     - How long does it take? — 2 to 4 weeks for most sites.
     - Who owns the site? — You do: domain, content and code.
     - Can I update it myself? — Yes, or I do it for you on a care plan.
     - Do you use AI? — I use AI tools to build faster, which keeps prices fair. Design decisions, your images and your words stay human.
     - Do you work outside Toulouse? — Yes, remotely, in three languages.
-11. **Contact** — "Tell me about your project" / « Parlez-moi de votre projet ».
+11. **Contact** _(budget options superseded 2026-12-17, see §11.6)_ — "Tell me about your project" / « Parlez-moi de votre projet ».
     Keep: "Half-formed is fine. I reply within 24 hours."
     Fields: name · email · project type (Restaurant / hospitality, Event / culture, Outdoor / tourism,
     Artist / gallery, Other) · budget (Under €1,500, €1,500–3,000, €3,000–6,000, Over €6,000, Not sure yet)
@@ -133,7 +139,7 @@ then the studio projects; the layout must look complete with 3 cards.
     (booking URL in config, placeholder for now). Support `?type=artist` and `?offer=signature` query params to preselect.
 12. **Footer** — arsomnia · Toulouse · email · Mentions légales · Confidentialité · SIRET (placeholder) · language switch.
 
-## 6. Other pages
+## 6. Other pages _(postponed 2026-12-17: only the legal page ships at launch; /artists is reconsidered on 2027-02-14; the /services offer table is superseded by §11.3. See §11)_
 
 **/artists**
 - H1 EN: "Your work deserves more than a template." FR: « Votre œuvre mérite mieux qu'un template. »
@@ -213,7 +219,7 @@ Keep: paper texture, near-black ink line drawings, gold accent, the exquisite co
 - Projects are labelled honestly: Client vs Studio project.
 - Don't use Edward Hopper painting reproductions in new assets until rights are checked.
 
-## 10. Phases (one session each; plan first, then code)
+## 10. Phases (one session each; plan first, then code) _(phases 3–5 superseded 2026-12-17, see §11.10)_
 
 - **Phase 0 — Audit & setup.** Read the repo. Create branch `redesign`. Set up i18n routing, dictionaries,
   content collections (projects, offers, faq). No visual change yet. Done when `/`, `/en/`, `/es/` build.
@@ -227,3 +233,148 @@ Keep: paper texture, near-black ink line drawings, gold accent, the exquisite co
   JSON-LD, sitemap, hreflang, analytics slot.
 - **Phase 5 — QA.** Mobile and desktop screenshots of every page, Lighthouse, contrast check, reduced motion,
   broken links, form test. Fix, then open a PR / deploy preview.
+
+---
+
+## 11. Revision 2026-12-17 — align with the business plan, ship one page
+
+Why: a review of the site on 2026-12-17 found that it speaks to three audiences at once, that its prices
+contradict Orlando's business plan (and include a monthly Care plan, which he doesn't want to sell), and that
+the header links to six pages that don't exist yet. Orlando decided:
+prices = the plan's 3 tiers, no subscription; launch = one page + legal; artists = a card only for now;
+hero = keep the H1, new subline (no "âme"/"soul").
+
+**What does NOT change:** the paper texture, ink drawings, gold accent, Fraunces/Inter, CadavreExquis,
+GoldenThread, layout and section order. The look stays exactly as it is.
+
+**Budget:** 15 hours in total for everything in §11, including QA. Target: live by **2027-01-03**.
+No new animation or drawing work before launch (the CadavreExquis melt is finished as it is).
+If something doesn't fit the budget, cut it and list it under "After launch" (§11.11).
+
+### 11.1 Launch scope: one page + legal
+- Ship the home page (fr, en, es) and one legal page. No /work, /services, /artists, /about, /contact pages.
+- **Header nav** → section anchors on the home: Projets `#work` · Offres `#offers` · À propos `#about`
+  · FR/EN/ES · button « Parlons-en » `#contact`. Remove "Artistes" from the nav.
+  EN: Projects · Offers · About · "Let's talk". ES: Proyectos · Ofertas · Sobre mí · « Hablemos ».
+  (Give the Offers section the `#offers` id if it doesn't have it.)
+- **Links to remove or redirect** (no link may point to a page that doesn't exist):
+  - Who › Artists card "Pour les artistes →" → becomes « Parlons de votre travail → » pointing to
+    `#contact` with the type preselected to Artist / gallery (`?type=artist#contact`).
+  - Who › "Projets sur mesure →" → `#offers` (the custom card).
+  - Work › "Tous les projets →" → remove; show every published project on the home.
+  - About › "En savoir plus sur moi →" → remove (keep the drawing/photo toggle).
+  - Offers › "Toutes les offres, y compris pour les artistes →" → remove.
+- **Legal page** `/mentions-legales`, same slug in every locale (`/en/mentions-legales`, `/es/mentions-legales`),
+  as in §4: legal notice AND privacy policy on one page, two sections with ids
+  (`#mentions`, `#confidentialite`). Footer links point to those anchors. Values come from `src/config.ts`
+  (owner, status micro-entrepreneur, SIRET, 31000 Toulouse, email, host = GitHub Pages / GitHub, Inc.).
+  Privacy: the form collects name, email, project type, budget, timing and message, sent through Formspree,
+  used only to reply to the request; kept for **2 months**, then deleted (confirmed by Orlando 2026-12-17);
+  and how to ask for deletion (email). It's legally required for a French business site (LCEN, art. 6).
+- Run a link check on the build: zero 404s.
+
+### 11.2 Hero (H1 unchanged)
+- Eyebrow and H1 unchanged: « Du carnet à l'écran. » / "From notebook to screen." / « Del cuaderno a la pantalla. »
+- **New subline** (it names the buyer and the promise; no "tools, games"; no "âme"/"soul"):
+  - FR: « Des sites à la hauteur de ce que vous faites, pour les lieux, les événements et les artistes.
+    J'écris les textes, je prends les photos, je construis le site. Vous y passez deux heures. »
+  - EN: "Websites that live up to what you do, for venues, events and artists. I write the words,
+    take the photos and build the site. It takes two hours of your time."
+  - ES: « Webs a la altura de lo que haces, para espacios, eventos y artistas. Escribo los textos,
+    hago las fotos y construyo la web. Tú le dedicas dos horas. »
+  - Alternative if the first one is too long at 375px (H1 + subline + primary button must stay above the fold):
+    FR « Pour les lieux, les événements et les artistes. J'écris les textes, je prends les photos,
+    je construis le site : vous y passez deux heures. »
+- Update the home meta description to match (no "outils, jeux").
+
+### 11.3 Offers and prices (replaces §5.6 and the §6 /services table)
+Store them in `src/content/offers.json` (prices written once). Remove the offers `signature`, `experience` (replace),
+`artist-portfolio`, `archive`, `care`, `care-content`. Keep the files' history in git, not on the site.
+
+| Offer (id) | For | Includes | Price | Timeline |
+| --- | --- | --- | --- | --- |
+| Free call (`call`) | Everyone | 30 min: your project, what you need, a ballpark price | Free | Within the week |
+| Essentiel (`essentiel`) | You have your texts and photos | 1 page, your content, mobile-first, contact, domain and hosting in your name | €900 | 1–2 weeks |
+| **Complet** (`complet`) — highlight as the recommended one | You don't have time to write it | 1-hour interview, **I write the copy**, I choose and edit your photos, up to 5 pages, basic SEO, Google Business profile check, domain and hosting in your name | €1,500 | 2 weeks |
+| Complet + photos (`complet-photos`) | You need images too | Everything in Complet + a half-day photo shoot (Toulouse area) + a contact or booking form | €2,400 | 2–3 weeks |
+| Custom (`custom`) | An idea that fits no package: tool, game, interactive experience (like Vagari) | Scoped together | Quoted | Quoted |
+
+Under the cards, one line, no card: **Changes after launch: on demand, at a fixed price per task, agreed before I start.
+No subscription.** FR: « Après la mise en ligne : des modifications à la demande, à prix fixe par tâche, annoncé avant
+de commencer. Pas d'abonnement. » ES: « Después del lanzamiento: cambios a demanda, a precio fijo por tarea, acordado
+antes de empezar. Sin suscripción. »
+- Every package includes: one round of changes, and fixes for 30 days after launch. Payment: 50% upfront, 50% at launch.
+- Section line unchanged: "Every project starts with a fixed quote. No hourly surprises."
+- **Replace "Prix HT." / "Prices excl. VAT."** with: FR « TVA non applicable : le prix affiché est le prix final. »
+  EN "No VAT added: the price shown is the final price." ES « Sin IVA: el precio indicado es el precio final. »
+  (Orlando is under franchise en base; his invoices carry "TVA non applicable, art. 293 B du CGI".)
+- Each card button → `#contact` with `?offer=<id>` preselect (existing behaviour).
+
+### 11.4 How it works (replaces §5.7)
+1. **A free 30-minute call.** You tell me about your place or your project. I tell you what I'd do and roughly what it costs.
+2. **A fixed quote within 48 hours.** Scope, price and timeline, in writing.
+3. **One hour of interview.** I ask the questions and write your texts from your answers. If needed, a half-day photo shoot.
+4. **Design and build in 2 weeks.** You see progress on a real link and give feedback once.
+5. **Launch.** Fixes are included for 30 days. After that, changes on demand at a fixed price. No subscription.
+
+FR: 1. « Un appel gratuit de 30 minutes. » 2. « Un devis fixe sous 48 heures. » 3. « Une heure d'entretien. »
+« Je pose les questions et j'écris vos textes à partir de vos réponses. Si besoin, une demi-journée de photos. »
+4. « Conception et réalisation en 2 semaines. » 5. « Mise en ligne. » « Corrections incluses pendant 30 jours. Ensuite,
+des modifications à la demande, à prix fixe. Pas d'abonnement. » Translate the rest naturally.
+
+### 11.5 FAQ (replaces §5.10)
+- How much does a website cost? — From €900. Most clients choose Complet, at €1,500, where I write the texts. Every project gets a fixed quote after a free call.
+- How long does it take? — 2 weeks for most sites, once we've done the interview.
+- **New:** Do I have to write the texts? — No. We talk for an hour, and I write them from your answers. You read them and correct what doesn't sound like you.
+- Who owns the site? — You do: domain, content and code. (unchanged)
+- Can I update it myself? — Yes. Or I do it for you, at a fixed price per change. No subscription.
+- Do you use AI? — **Rewrite:** "Yes, for the technical parts. That gives me more time for what matters: your words, your images and the details. The design choices stay human." FR « Oui, pour la partie technique. Ça me laisse plus de temps pour ce qui compte : vos mots, vos images et les détails. Les choix de design restent humains. » ES « Sí, para la parte técnica. Así tengo más tiempo para lo que importa: tus palabras, tus imágenes y los detalles. Las decisiones de diseño siguen siendo humanas. »
+  (Never say AI makes it faster or cheaper.)
+- Do you work outside Toulouse? — Yes, remotely, in three languages. For photo shoots and interviews, I travel. (small addition)
+
+### 11.6 Contact form
+- Budget options → Under €900 · €900–1,500 · €1,500–2,500 · Over €2,500 · Not sure yet.
+  FR « Moins de 900 € · 900 – 1 500 € · 1 500 – 2 500 € · Plus de 2 500 € · Je ne sais pas encore ».
+- `?offer=` preselect must accept the new ids (`essentiel`, `complet`, `complet-photos`, `custom`).
+- Everything else unchanged.
+
+### 11.7 Who I work with
+- Keep the title and the 4 cards (artists stay as a card; the /artists page is reconsidered on 2027-02-14).
+- Events card: replace "published for you every month" (sounds like a subscription) with
+  "published for you whenever you need". FR « …publiés pour vous quand vous en avez besoin. »
+- Restaurants card: don't use the toothy creature next to "as warm as your dining room". Use a calmer
+  existing drawing until Orlando draws the fork-headed one.
+- The "custom" line stays, its link goes to `#offers`.
+
+### 11.8 Projects (facts must be exactly true: rule §9)
+- **Yes I Kahn:** client **since 2024** (confirmed by Orlando 2026-12-17). Change `year: 2023` → `year: 2024` in the
+  three locale files and the sentence to "Since 2024, I publish their articles and event news, and keep the site running."
+  FR « Depuis 2024, je publie leurs articles et leurs actualités d'événements, et je fais vivre le site. »
+  ES « Desde 2024 publico sus artículos y noticias de eventos, y mantengo la web viva. »
+- **Tikibike:** the first site dates from **2020** (confirmed by Orlando 2026-12-17). Stays `draft: true` until the redesign
+  is live. When publishing, set `year` to the redesign's launch year and make the sentence literally true:
+  "I built their first site in 2020 and redesigned it in <launch year>." FR « J'ai créé leur premier site en 2020 et je
+  l'ai refait en <année>. » ES « Creé su primera web en 2020 y la rediseñé en <año>. »
+- **Buscando a Hopper:** the card shows a placeholder drawing in production. Either add a screenshot with **no Hopper
+  paintings** in view, or set it to `draft: true` for launch. Hopper died in 1967, so his paintings remain under
+  copyright in the EU until the end of 2037; crediting him doesn't make reproducing them legal (not legal advice).
+- **Testimonials / proof:** when Florence Kahn approves her text, show it in the Proof strip and on the Yes I Kahn card,
+  word for word as approved. Nothing before that.
+
+### 11.9 Small fixes
+- Email: when Orlando has set up `hello@arsomnia.dev` (or similar), change `src/config.ts`. TODO for Orlando, not for code.
+- About text: unchanged ("I write, I take photos, and I build websites, tools and games…").
+
+### 11.10 Remaining phases (replace §10 phases 3–5)
+- **Phase 3' — Copy and offers** (§11.2–11.8): FR/EN/ES. Build passes.
+- **Phase 4' — One-page shell and legal** (§11.1): anchor nav, links fixed, legal page, form preselects.
+  Minimal SEO only: unique title + meta description per locale, hreflang (exists), JSON-LD `ProfessionalService`,
+  sitemap, one OG image for the home.
+- **Phase 5' — QA and ship:** screenshots at 375 and 1440 in 3 locales, link check (0 × 404), contrast,
+  reduced motion, one real form test, Lighthouse. Merge `redesign` → `main` and deploy.
+
+### 11.11 After launch (not now)
+- /work, /about, /services as separate pages, only if visitors need them.
+- /artists landing page and artist offers: decided on **2027-02-14**, based on whether conversations with
+  artists showed budget.
+- Tikibike before/after card (when the redesign is live), more testimonials, per-card drawings.
